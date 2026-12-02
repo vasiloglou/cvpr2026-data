@@ -1,0 +1,19 @@
+# MuM: Multi-View Masked Image Modeling for 3D Vision
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37717
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+We're presenting MUM, multi -view masked image modeling for 3D vision at CVPR 2026. MUM is a scalable self -supervised learning objective for 3D vision. It's super simple. We take masked auto -encoders, who's been very successful by learning representations from pure RGB images by masking patches.
+and recreating their RGB values. We extend this to arbitrarily many views and have a lightweight alternator attention decoder that jointly propagates information between the frames and then learns by reconstructing the frames. We find that
+Mom is super super simple because we can train on large sequences of use for for our final model we train on two randomly sampling between two and 24 views during training and as you can see in the plot below the training
+Markers are super stable going down nicely during training and we don't have the problem that Croco which we see as a predecessor to our work which does this something similar but for two views with we that they require quite a high co-visibility between these two views thus enforcing
+the data that they have to already have some type of annotations to understand whether two frames are co-visible or not. As we sample up to 24 frames
+It's super simple and we can just, for many data sets, both video data sets and scene data sets, we can just randomly sample views from the scene and if you take 24 of them you will have sufficient co-visibility. Another advantage of our objective is that even if you have no co-visibility, let's say you mess up and you randomly sample from...
+from different data sets, and they have really no composability, then the objective just falls back to the masked autoencoders objective. So the most of the work is done by the VIT or Vision Transformer encoders, which are what we extract or what's the kind of final product of our representation learning. And the only the multi -view information is propagated in the
+the decoder which is more lightweight and which we discard for most of our downstream use cases. MOM beats the recently released DINO v3 in many of our 3d vision tasks that we evaluate. One perfect task for MOM
+is uh, before reconstruction from arbitrarily many views, this is uh the CVPR two two thousand twenty five best paper VGT uh and uh we change uh there and try different encoders. Um in the VGT they use uh DINO-V2, we try out DINO-V3, KROKO-V2 and MUM. Uh but in a slightly smaller setup with a frozen encoder and uh
+uh less uh compute resources so uh but in that context a mom outperforms DynaV3 and also in a full Roma which is a feature matcher dense feature matcher we replace the frozen encoder which is an original Roma is DynaV2 we replace that with a mom and we see improved results so um and as well as other tasks that we evaluated in the paper
+paper. All in all, MUM is a super scalable, super simple SSL objective that you can train for however long you want. You don't have to worry about co-visibility sampling. You can sample long sequences from either videos or scene data and have a good mix, no need for any labels, just find a bunch of frames and train on them. And this makes
+The model learn in the attention map of the decoder, which has this global attention between all the different frames, you can see that the attention map kind of lights up for matching regions in the clock here, even though I'm kind of covering that part. So that's mom looking forward to seeing our poster and please feel free to ask us any questions there or send us an email.

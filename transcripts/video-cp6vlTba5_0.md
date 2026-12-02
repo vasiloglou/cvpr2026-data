@@ -1,0 +1,22 @@
+# LaSM: Layer-wise Scaling Mechanism for Defending Pop-up Attack on GUI Agents
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/38041
+
+> Transcript of the talk's recording (gemini_youtube_url_transcription), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hello everyone. I am Zihe Yen from Shanghai Jiao Tong University. Today I will present our work, LaSM, Layer-wise Scaling Mechanism for defending pop-up attacks on GUI agents. In this work, we investigate why GUI agents are vulnerable to malicious pop-up attacks and propose a lightweight training-free defense mechanism called LaSM.
+
+GUI agents are becoming increasingly important for mobile and desktop automation. However, they are highly vulnerable to pop-up attacks. Malicious pop-ups can mislead the agent into unsafe actions, such as clicking harmful buttons or leaking sensitive information. These attacks are challenging because pop-ups often have diverse appearances, ambiguous semantics, and strong inducement ability. More importantly, previous work mainly treats the model as a black box. It remains unclear what GUI agents actually attend to when facing pop-ups. Therefore, in this work, we first analyze the internal attention behavior of GUI agents and then design a training-free defense mechanism.
+
+We begin with attention visualization across different layers. From the heatmaps, we observe that shallow layers mainly focus on low-level visual patterns, while deeper layers gradually attend to task-relevant regions, such as the close button or confirm button. We further compare layer-wise cosine similarities between successful and failed cases. Interestingly, in deeper layers, especially around layers 21 to 26, attention patterns begin to diverge significantly. This suggests that deeper semantic layers play a critical role in final decision-making, and subtle attention shifts may directly affect whether the agent closes or follows the malicious pop-up.
+
+Based on this observation, we propose LaSM. The key idea is very simple. We selectively scale the projection matrices in both attention and MLP modules within specific layers. Instead of scaling all layers, we progressively narrow the scaling range to identify the most effective semantic layers. Our visual analysis shows two important findings. First, mid-level semantic layers are crucial for vision-language alignment and safety reasoning. Second, scaling very high-level layers may damage semantic aggregation and lead to attention drift. Therefore, LaSM only scales carefully selected layers with a small coefficient, typically around 1.1. This design is lightweight, training-free, and fully plug-and-play.
+
+We evaluate LaSM on 12 different pop-up styles across multiple GUI agents. Our experiments reveal three key findings. First, instruction-relevant pop-ups are much more dangerous than irrelevant ones because they semantically align with the user query. Second, visual saliency alone does not determine robustness. Different models may behave very differently even on visually similar pop-ups. Third, LaSM consistently improves robustness across different models and defense settings. For example, on Qwen2-VL-7B, LaSM significantly improves defense success rate under both overlay and inductive attacks. It also generalizes well to other backbones, such as OS-Atlas and LLaMA-3.2-Vision.
+
+We further analyze robustness in multi-step GUI tasks. Even when pop-ups appear at different positions, such as top, middle, or bottom, LaSM still consistently improves task success rate. We also analyze failure cases. The first failure type happens when the interface is extremely minimal and the pop-up dominates the entire screen. The second failure type occurs during text input, where the model may ignore the pop-up because it focuses too heavily on typing behavior. These findings help us better understand the remaining limitations of current GUI agents.
+
+We additionally perform ablation studies. Interestingly, scaling only attention weights or only MLP weights performs even worse than no defense. This shows that both modules must be jointly adjusted to maintain stable internal representations. Finally, we analyze hidden state angular differences across layers. The results further confirm that semantic divergence mainly emerges in specific middle-to-deep layers, which supports the design motivation of LaSM.
+
+Thank you.

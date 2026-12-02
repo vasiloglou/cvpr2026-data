@@ -1,0 +1,8 @@
+# Clay-to-Stone: Phase-wise 3D Gaussian Splatting for Monocular Articulated Hand-Object Manipulation Modeling
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/38611
+
+> Transcript of the talk's recording (youtube_caption_auto), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Our work models articulated hand object manipulation from moninocular videos going beyond simple grasping. Frequent component motions introduce strong visual changes and make shape recovery ambiguous. We address this with a clay to stone progressive dualphase framework. Clay phase enables fine grain geometric modulation guided by semantic consistency while stone phase imposes rigidity to stabilize articulated structures and estimate motion parameters. Then we present a quick qualitative highlight. Using only the clay phase produces renderings that appear visually similar from the camera view but lead to severe geometric inconsistencies under novel viewpoints. In contrast, enforcing constraints with the stone phase from the outset often results in suboptimal geometry and unreliable articulation. Meanwhile, baseline methods suffer from geometric distortions and texture blurring when handling large deformations of articulated components. Next, we show the reconstructed object point clouds and the articulation structures. In most cases, our method recovers physically plausible articulation and 3D geometry. Finally, we present renderings of several full manipulation sequences showing the robustness of our method under continuously varying motion states.

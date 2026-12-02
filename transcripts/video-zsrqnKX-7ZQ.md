@@ -1,0 +1,21 @@
+# BrepGaussian: CAD reconstruction from Multi-View Images with Gaussian Splatting
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37810
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Today I'll introduce our work, Hybrid Reconstruction from Multi-view images with Gaussian Splating. The goal of this work is to reconstruct editable CAD models directly from multi-view images. This task is important because CAD models are widely used in engineering, design, manufacturing, simulation and digital twins.
+Most existing car reconstruction methods require dense point clouds as input. In practice, obtaining such point clouds is often expensive and difficult. If the point cloud is noisy, incomplete, or poorly segmented, the final CAD model can be inaccurate. Our key idea is to avoid using point cloud as input.
+Instead, we start from multi -view RGB images and using Gaussian flattening to learn both the 3D geometry and semantic structure of the object. In this way, images are not only used to recover shape but also to provide usable information about edges, surface, patches, and geometric.
+Primitive The overall pipeline of our method is as follows. Given multiview images of a cat model object, we first extract 2D aids, maps and pet masks from each view.
+The 2D curves contain both important information about object boundaries and surface regions. Then we project this information into 3D through our Gaussian-Splatting framework.
+Our method uses a two-stage training strategy. In the first stage, we train the Gaussian representation with each zoom region. This helps the module learn the object geometry and identify important sub-boundaries. As a result, we can obtain each well-point representation from the learned Gaussian. In the second stage, we focus on patch learning.
+We've raised the basic geometry and train pad instance features on Gaussian representation. This design is important because it prevents the pad learning process from changing or damaging the reconstructed geometry. It also makes the learned pad labels more stable and consistent across different views.
+After training, we extract labeled points from the Gaussian representation. These points contain both geometric information and semantic labels, including edge labels and page labels. Based on this information, we perform primitive fitting. For surface regions, we fit parametric primitives such as planes, cylinders, and spheres.
+For these reasons, we extract lines and curves. Finally, the fitted primitives are optimized and assembled into a complete B-Rep CAD model. Compared with a mesh, a B-Rep model is more suitable for real CAD application because it explicitly represents surface.
+curves, edges and topology. Therefore, our output is not only visually similar to the object, but also editable and comparable with down-screen CAM workflows. Our experimental results show that BeWave Gaussian produce this cleaner path segmentation, more accurate edge and curve.
+Extraction and molecularly the characterization compared with previous methods. So quantitative examples demonstrate that all methods can cover different types of objects, including objects with planar faces, curved surface, holes and sharp boundaries.
+The quantitative results further demonstrate the effectiveness of our method in patch segmentation and edge segmentation. Peer-reviewed Gaussian achieves strong performance compared with point-based baselines. In CAD reconstruction, our method produces accurate surface lines and curved and final meshes.
+Even though it not takes multi -view images as input, in summary, the regression shows Gaussian splatting can be used for more than novel view synthesis. By combining multi-view image proofs, Gaussian representation, semantic learning and primitive fitting, we can reconstruct
+Editable BeavWinkScan modules directly from images. This produces a promising direction for image-based visual engineering and automatic scan reconstruction. Thank you for your watching.

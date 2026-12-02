@@ -1,0 +1,8 @@
+# Towards Storytelling Animations: Joint Synthesis of Human and Camera Motions
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36922
+
+> Transcript of the talk's recording (gemini_youtube_url_transcription), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Welcome to our video demonstration. We present our work on storytelling animations. Old methods generate human motions and camera paths separately. This causes bad framing. Characters often move out of the camera view. We propose a new joint diffusion model. It generates two character motions and camera trajectories together. The camera actively interacts with the characters. We have two key innovations. First, we use a toric space coordinate system. Absolute 3D coordinates make composition hard. Instead, toric space uses screen projection coordinates. This directly optimizes the cinematic framing. Second, we introduce a pairwise interaction module. We treat the two characters and the camera as three separate entities. Our module connects them during generation. It captures fine character interactions, like handshakes. It also links character movements with camera viewpoints. We trained our model on a large mixed dataset. It contains over 7,200 clips from real movies and virtual simulations. Our method achieves state-of-the-art performance. It produces high-fidelity motions and smooth cinematic shots. Next, please enjoy the visual demonstration of our generated results.

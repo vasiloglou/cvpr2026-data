@@ -1,0 +1,17 @@
+# Multi-Modal Representation Learning via Semi-Supervised Rate Reduction for Generalized Category Discovery
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37404
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Here is a presentation of our work on generalized category discovery named SSR squared GCD. Generalized category discovery or GCD is an open set recognition problem. In GCD, we have label data from known classes and unlabeled data mixed with known and novel classes. The goal of GCD is to categorize unlabeled data.
+Recently, multimodal GTT methods leverage information or cues from the textural modality to facilitate knowledge transfer between old and new classes. These methods use vision language models such as CLIP to generate text for visual data. However, they have some limitations.
+First, the widely used semi supervised contrastive losses in G_C_D_ leads to imbalanced compression, that is, representations of known classes are over compressed while those of novel classes lack supervision signals and thus remain under compressed.
+Besides, some multimodal GCD methods over -emphasized intermodal alignment while ignoring intermodal structure of learned representations.
+So in this paper we propose a unified framework with two core components. To generate high quality initial text representations, we first retrieve top k similar text and attributes from the prompts, then aggregate them with adaptive weights. This strategy named RTA enriches semantic information of generated representations.
+The core of our framework is the semi-supervised ray reduction objective derived from the principle of maximal coding ray reduction to learn structured representations. Here the loss consists of three terms. First, the total coding ray term to globally expand all embeddings. Second, the supervised compression term to compress embeddings of labeled samples.
+And just self-supervised compression term that uses pseudo labels to compress embeddings of unlabeled samples. To effectively train our framework, we deploy dual-branch classifiers to produce pseudo labels and adopt a two -stage training pipeline. During the warm-up stage, we use supervised rate reduction to stabilize the representation learning and cluster the learned representations from each modality.
+During the alignment stage, we apply the full SSR squared loss and additional coding loss to align ClassBS predictions between the visual and textual modalities. This strategy prevents early pseudo -label mistakes from misleading the optimization of the self-supervised compression term. Finally, we evaluate our method on eight generic and fine-grained data sets.
+Our method reduces the rank gap between known and novel classes, avoiding imbalanced compression. For representation learning, overemphasizing intermodal alignment may result in intramodal misalignment. By contrast, our proposed SSR squared objective encourages intramodal alignment while not harming the intermodal alignment.
+This is because the downstream clustering algorithms is built on the assumption that the intramodal embeddings of augmented data pairs should be close enough to be assigned to the same cluster. According to this, our method outperforms GCD counterparts on seven benchmarks. Thanks for your listening.

@@ -1,0 +1,26 @@
+# PET-DINO: Unifying Visual Cues into Grounding DINO with Prompt-Enriched Training
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37473
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hello everyone, today I'm excited to present our work titled PET Dino: unifying visual cues into grounding Dino with prompt-enriched training. In the rapidly evolving field of computer vision, open-set object detection aims to identify objects beyond a fixed set of categories. Our research introduces a unified framework that harmonizes both visual and text prompts, enabling a more versatile and robust.
+Detection system. We will present this work in five parts: background and motivation, key contributions, methodologies, experimental results and conclusion.
+Current open -sand detectors primarily rely on text prompts. However, we face several critical challenges. First, text often fails to capture the nuance visual details of specialized domains or complex objects. Second, for long-tail categories, high-quality image-text pairs are extremely scarce. Third, existing visual prompting methods are often very
+Complex requiring multi-stage optimizations.
+Our work makes four primary contributions. First, we propose a unified framework that supports both visual and text prompts. Second, we develop the AFVPC module, an efficient component for visual signal injection. Third, we introduce two innovative training strategies, Intra-Batch Parallel Promoting and Dynamic Memory Driven Promoting.
+Finally, PATD not demonstrates remarkable data efficiency, achieving state-of-the-art results with significantly less training data than its competitors.
+Let's look at the architecture. PTDNO is built up on an inheritance -based philosophy, leveraging the pretrained weight of grounding DINO to retain strong semantic understanding. The framework supports three detection loads: the text prompt load, the exemplar-guided load, and the global concept load.
+The core of our visual processing is the allengement-friendly visual promote generation module. Unlike traditional methods that extract features from the backbone, AFWPZ extracts them from the enhanced image features. By sharing parameters with the text branch's feature enhancer, it ensures that visual prompts are naturally aligned with the high level features.
+was the mantik space of the text branch. This design along contributed a significantly 4.8 AP improvement in our visual eye evaluations.
+To bridge the gap between training and inference, we introduce the intra-batch parallel promoting strategy. During training, we don't just use prompts from the same image, we utilize visual promotes from other images within the same batch. This simulates exemplar guided and cross-image scenarios in real time.
+The impact was dramatic. Our visual-aided performance jumped from 12.5 AP to 37 .2 AP, proving that diverse promoting joining training is key to robust open set performance. We also implemented dynamic memory-driven promoting. We maintained a visual cue bank that stores and updates visual prompts for each category throughout the training process.
+By using a cream-based mechanism to replace old prompts with fresh ones, the model learns from a constantly involving and diverse set of visual examples. This further boosts our performance. Compared to previous leaders like T-Rex 2 and CPT, PDT now consistently sets new benchmarks. Furthermore, we didn't sacrifice text performance.
+Our abrasion studies confirmed the effectiveness of our strategies. First, the AF-APC module significantly improved the performance of both VisualEye and VisualG prompts. For the Chinese strategies, we conducted more detailed abrasion experiments.
+From low to and low-thread, we can see that the IBP and DMD training strategies are very effective for visual G. Finally, by combining AFVP G with both training strategies, we achieve the best results.
+Our approach adopts an inheritance -based strategy differing from multi-stage development methods. We conducted comparative experiments between training a model from scratch and inheriting a pre-trained model. After 12 epochs, the performance of the model trained from scratch has already stabilized.
+Whereas inheriting the pre-trained M-M grounding Dino achieves a higher upper bound, this indicates that text-promoted pre-training excels at leveraging global high-level semantic representations.
+We comprehensively showcase the capabilities of PT Dino across diverse scenarios by using various type of prompts. In conclusion, empowered by our strategies, PT Dino effectively adapts to diverse application scenarios shown in high accuracy and low burst generalization.
+In conclusion, PET dino successfully unifies visual and text promoting into a single and effective framework. Through the FVPG module and our innovative IPP and DMD training strategies, we have pushed the boundaries of open set object detection. We have shown that inheriting from strong text-based models and enriching them with visual promos.
+is a powerful path forward. Thank you for your attention.

@@ -1,0 +1,8 @@
+# EmoThinker: Advancing Visual-Acoustic Emotion Analysis via Structural Token Selection and Chain-of-Thought Reasoning
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36359
+
+> Transcript of the talk's recording (gemini_youtube_url_transcription), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+In real human communication, emotions are not always obvious. A subtle facial expression, a shift in tone, or even a conflict between what we see and what we hear can completely change how an emotion should be understood. Existing multimodal emotion analysis methods often fuse video and audio directly. However, this creates two major challenges. First, emotional cues are sparse, and important facial signals can be diluted by irrelevant background information. Second, visual and acoustic cues are often asynchronous, making it difficult for models to explain the logic behind an emotional judgment. To address these challenges, we propose EmoThinker. It uses structural token selection to focus on key facial regions while preserving useful background context. For audio, it extracts emotion-rich acoustic evidence, such as tone, rhythm, and speaking style. More importantly, we introduce the chain of emotion thought dataset, which enables the model to reason step-by-step, first analyzing visual cues, then acoustic cues, and finally resolving any cross-modal conflicts. Experiments across multiple benchmarks show that EmoThinker achieves state-of-the-art performance while producing clearer and more interpretable reasoning.

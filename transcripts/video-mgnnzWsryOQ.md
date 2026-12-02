@@ -1,0 +1,19 @@
+# PhysSkin: Real-Time and Generalizable Physics-Based Animation via Self-Supervised Neural Skinning
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39227
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+In this video, we'll introduce PhysX skin, real-time and generalizable physics-based animation via self-supervised neural skinning. Subspace physics-based animation is an effective method for accelerating animation computations. Works represented by CROM learn subspace to full space mapping for a single object by fitting neural networks to motion sequences from physical simulators, but they have limited generalization ability to unseen motion patterns.
+Neurophysics based skinning methods learn neural skinning eigenmodes as a physics informed subspace mapping, which enables them to accommodate arbitrary motion patterns. However, their generalization remains limited due to their per object network design.
+Recent neural rigging and skinning methods can infer animation ready skeletons and skinning weights directly from geometry, but they rely heavily on expert annotated datasets and lack physical constraints, limiting their ability to model physically consistent deformations. Skinning based methods offer an effective way to construct subspace mappings. However, existing neural skinning approaches still lack a framework that achieves both strong generalization and physical consistency.
+These limitations motivate a central question: How can we learn a physics-consistent deformation subspace mapping that generalizes across diverse 3D shapes and discretizations directly from static geometries, without relying on expert annotated data? To address this challenge, we introduce PhysSkin, a generalizable physics-informed neural skinning framework for object animation.
+The framework is learned directly from static 3D geometries via physics-informed self-supervision without any annotated data. Once trained, PhysSkin can be applied in a feedforward manner to perform neural skinning for diverse 3D shapes and discretizations, enabling real-time physics-based animation.
+Our framework employs a skinning-based representation to model full-space 3D object deformations within a reduced-order subspace, where handle transformations are represented as subspace coordinates and linear blend skinning serves as the subspace mapping that produces the final deformations. Building on this skinning-based representation, the implicit time integrator derived from Newtonian dynamics converges efficiently, enabling real-time physics-based animation.
+To generalize the skinning-based subspace representation across different 3D shapes and various spatial discretizations, we propose a new neural skinning fields autoencoder that is mesh-free, discretization agnostic, and spatially continuous.
+Finally, to train our neural skinning field's autoencoder without any annotated data, we introduce a novel physics-informed self -supervised learning strategy designed to enforce physical plausibility while ensuring numerical stability. Now, we will show our real-time physics-based animation results. Here is a real-time GUI demo of FISkin showing smooth and natural mesh deformations.
+Beyond mesh -based animations, FISkin can also operate seamlessly within 3D Gaussian splatting. Let's now look at real-time physics-based animation results with 3DGS. Now we will show our self-supervised neural skinning results. We first present the neural skinning results on the RigNet dataset.
+Next, we move on to the shape-net dataset to further demonstrate the generalization ability of our method.
+Finally, we compare Fizzskin with state-of-the-art neural skinning methods, showing our framework's outstanding performance.
+Thanks for watching!

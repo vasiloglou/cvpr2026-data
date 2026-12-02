@@ -1,0 +1,16 @@
+# ReFAct: Empowering Multimodal Web Agents with Visual and Context Focusing
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37958
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Today I will present Refact, a framework for multimodal web agents. The central claim is that robust agents need active control over both visual attention and textual context. Refact introduces focusing actions so the agent can look at the right image region and manage long retrieved evidence more reliably.
+The motivating problem is a failure of perception and retrieval. With a noisy image, a salient but irrelevant region can dominate the first image search. Once the agent retrieves evidence for the wrong entity, later reasoning is built on a false factual basis. So the agent needs an explicit mechanism to focus before it searches.
+refact adds focusing actions to the standard observe, reason, act loop. The first action is visual grounding, which selects the relevant image region before image search. The second is defocus, which archives long-retrieved content so the active context remains clean. The third is refocus, which retrieves the archived evidence exactly when the agent needs it later.
+This slide summarizes the framework without relying on dense figure text. The visual bottleneck is that image search should operate on the target region rather than the full image. The context bottleneck is that web retrieval produces long and noisy pages. ReFact addresses both. Focus before retrieval and recover exact evidence only when needed.
+To evaluate this behavior, the paper introduces grounded VQA. The data set contains 1,500 training examples and 317 evaluation examples and is designed around the ground-retrieve -reason chain. The key point is that the question cannot be answered reliably from the full image alone. The agent must first localize the grounded entity, then retrieve external knowledge.
+And finally reason over the retrieved evidence. Refact seven b is based on q n two point five v l seven b instruct. The r l stage primarily optimizes active visual grounding. The training objective is to learn when visual grounding is necessary, not just how to generate an answer.
+The Policy Samples trajectories, receives a correctness reward from an LLM judge, and receives a format reward for executable tool use. GRPO then updates the agent policy without a separate critic model.
+The results highlight the value of focusing on grounded V_Q_A. Refact7b scores 51.3 on level 1 and 37.5 on level 2, leading the open source grounded V_Q_A results in the table. Compared to the 7b react baseline, the improvements are 45.2 points and 33.9 points. This shows that the gains concentrate exactly where grounding and visual noise.
+Noise matter most. The robustness results explain why focusing matters. When the target is small and the image is noisy, standard agents become brittle. Refact is more stable because it can actively choose the relevant evidence. The final takeaway is that future multimodal web agents should not passively consume all context. They should actively focus, store, and recover evidence.

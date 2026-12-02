@@ -1,0 +1,28 @@
+{
+  "audience_subtitle": "Conference-wide synthesis for leadership review",
+  "audience_title": "CVPR 2026 Executive Readout",
+  "field_thesis": "CVPR 2026's executive readout distills the conference-wide synthesis into the signals, evidence, and decisions that matter for research leadership.",
+  "general_questions": [
+    "What changed in the field once AI progress became a systems problem?",
+    "Which conference-wide signals should change technical leadership decisions?",
+    "Where do evaluation, safety, efficiency, science, and openness create operating constraints?",
+    "What should teams fund, gate, and watch next?"
+  ],
+  "opening_anchor_policy": {
+    "preferred_opening_evidence": [
+      "analysis/executive_summary.md",
+      "analysis/trend_report.md",
+      "topic-level analysis reports"
+    ],
+    "rules": [
+      "Use the audience_title for the title slide.",
+      "Start from conference-wide questions before topic-specific mechanisms.",
+      "Keep executive claims traceable to public source links."
+    ]
+  },
+  "presentation_id": "executive_summary_short",
+  "retrieval_title": "CVPR 2026 Executive Readout",
+  "schema_version": 1,
+  "source_analysis_path": "analysis/executive_summary.md",
+  "topic_id": "executive_summary_short"
+}

@@ -1,0 +1,20 @@
+# Brewing Stronger Features: Dual-Teacher Distillation for Multispectral Earth Observation
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39466
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hi, my name is Filip Wolf and I'm going to present you our work Brewing Stronger Features: A Dual Teacher Distillation for Multispectral Earth Observation, which I performed together with my colleague Lars Rolich and my supervisor Luca Ceauvin Zaitz. Let's first give a short introduction to Earth Observation Foundation Models.
+Our main motive is to train an informative feature space for downstream earth observation tasks on large amounts of unlabeled earth observation data. One specialty of this data is that it comes from various platforms like satellite and drone and also comes in many different modalities like RGB and multispectral. We observe a few key problems of the current state of the art.
+EFM's try to do everything but sort of end up excelling at nothing. In fact, we show that off-the-shelf large VFMs like Dino V3 are actually better at earth observation RGB tasks compared to recent EFMs, while these same EFMs are often suboptimal on multispectral tasks.
+You also notice a heavy reliance on masked image modeling-based methods, which is not in line with wider trends in computer vision which rely more and more on contrastive-based methods like DINO. Finally, most exhibit poor dense task performance and focus on tasks like classification.
+We showed its trade-off between multi -spectral and RGB performance in this graph, where we can see a clear negative trend. The closest method to buck this is sub-diffuser, but is almost expected because it is so large. However, our method is really an outlier here, and we will show how we did it.
+So we name our method Geo Distillation for Earth Observation.
+Our aim is to train a unified multi-spectral and RGB space without compromising a single modality. We do this by training a multi-spectral dino-like model while simultaneously distilling a large off -the-shelf VFM for strong RGB performance. This together with careful data curation and augmentation leads to state-of-the-art results.
+In addition, we do this with a swing-based backbone for increased dense task performance. We use high-resolution RGB data from a UAV combined with the popular Sentinel-2 data for multispectral. We use heavy augmentations on RGB data and weaker ones on multispectral.
+We give the RGB data to the VFM since it is specialized for such data, while our other teacher gets the multispectral data. Student sees both types of data to learn a strong unified feature space.
+Here we can see that massed image modelling based methods like Copernicus FM produce noisy and not that well semantically separable feature spaces, while methods, contrasted methods like Dino V3 produce excellent feature spaces. Our method looks much closer to Dino V3 than it does to MIM based methods.
+We show state -of-the-art results on several optical and multispectral segmentation data sets and our qualitative results also confirm this with both correct and sharp results on optical and multispectral data sets. We also show great improvements in change detection performance especially on multispectral data sets and again the qualitative results again confirm this.
+So what have we learned from all of this? We showed that careful distillation is needed to reach a strong and unified feature space without compromising a single modality. We showed that using contrastive and dyna-like methods needs less training, less data, and more fine-tuning than MIM-based methods and is also more aligned with the distillation objective.
+We also saw that high resolution input data for training helps on high resolution downstream data sets, and we showed that the exact VFM is less important. Thank you for your attention.

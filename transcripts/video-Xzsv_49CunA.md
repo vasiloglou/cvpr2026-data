@@ -1,0 +1,8 @@
+# AdaSVD: Singular Value Decomposition with Adaptive Mechanisms for Large Multimodal Models
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37629
+
+> Transcript of the talk's recording (gemini_youtube_url_transcription), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Despite its appeal, existing SVD compression methods face two fundamental challenges that become especially severe at high compression ratios. Challenge 1: Uncompensated Truncation Error. SVD truncation discards the smallest singular values, leaving a residual low-rank approximation error that is never corrected. This error accumulates across layers and degrades model performance significantly at compression ratios above 50%. Challenge 2: Uniform Compression Ignores Layer Importance. Applying the same compression ratio to every transformer layer is suboptimal. Different layers contribute differently to the model's output, forcing uniform compression wastes capacity on less critical layers while over-compressing important ones. Insight: AdaSVD addresses both challenges with two adaptive mechanisms: adaComp (adaptive compensation) and adaCR (adaptive compression ratio). AdaSVD generalizes across model families and scales. To validate generalizability, AdaSVD is evaluated on four LLM families at a 60% compression ratio on WikiText-2 perplexity (lower is better). AdaSVD consistently achieves the lowest perplexity across all model families, with especially pronounced improvements on LLaMA2-7B and Vicuna-7B where SVD-LLM still struggles.

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "cvpr2026 public data release cvpr2026-v1.0.0"
+message: "If you use this dataset, please cite this public release."
+type: dataset
+date-released: "2026-12-02"
+authors:
+  - name: "Conference Pipeline Team"
+version: "cvpr2026-v1.0.0"
+year: 2026
+url: "https://github.com/vasiloglou/cvpr2026-data"

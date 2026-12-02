@@ -1,0 +1,27 @@
+{
+  "corpus_version": {
+    "inventory_sha256": "78d8ec4c6ae91a01ef23294613da9f8070ebc99a01a5d23b0649d410fee350d1",
+    "label": "cvpr2026-inventory-78d8ec4c6ae9"
+  },
+  "papers": {
+    "by_track": {
+      "findings": 937,
+      "main": 4065,
+      "workshop": 1662
+    },
+    "total": 6664
+  },
+  "talks": {
+    "admitted": 2231,
+    "by_kind": {
+      "unspecified": {
+        "admitted": 2231,
+        "display": "Unspecified",
+        "excluded": 0,
+        "listed": 2231
+      }
+    },
+    "excluded": {},
+    "listed": 2231
+  }
+}

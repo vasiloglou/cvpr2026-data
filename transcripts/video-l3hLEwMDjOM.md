@@ -1,0 +1,21 @@
+# Decoupled Residual Denoising Diffusion Models for Unified and Data Efficient Image-to-Image Translation
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36193
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+This is the video report of our CVPR 2026 accepted paper, Decoupled Residual Denoising Diffusion Models for Unifying and Data Efficient Image-to-Image Translation.
+First I'm going to introduce the research background of this work. The application scenarios of image -to-image translation is broad, including image restoration, super-resolution and style translation, etc. Traditional approaches prefer GAN, while recent methods like diffusion models has better generation quality and diversity. However, there is a core challenge faced by unified image-to-image translation.
+The multitask and multi-domain has domain gap and it is very difficult to obtain paired training data. So from the right-hand side is the T_SNE visualization of domain gaps across different image-to-image translation tasks. We can see that the gap is huge.
+So, in order to solve this, through our research, we discover a key finding: Gaussian noise can serve as a domain harmonizer. Preposition 3.1 proves that random noise bursts originally sharp high-frequency information of the image, thereby reducing the distance of different degradation tasks in the representation space.
+Experiment results also show that after injecting fixed intensity noise, the overlap between the source and target domains in the feature space increases significantly. In that way, Gaussian noise can serve as a domain harmonizer.
+So traditional methods remove both noise and residuals at each step. So such domain coordination effect brought by noise is weakened. Models have difficulty in establishing a stable mapping relationship between different domains.
+So now I'm going to show you the pipeline of this DRDD framework. We can understand DRDD from two perspective: forward process and reverse process. In the forward process DRDD decouples the traditional singled forward diffusion process into two sequential and independent process. First is noise diffusion which is injecting Gaussian noise into the target image and second one is the residual diffusion.
+Conducting a target to source transition within the noisy domain. As for the reverse process, the order is reversed: starting from a noisy carrying image, we first remove residual and then denoising. This is the detailed formula for forward process. In stage one, we do stochastic noise diffusion, and in stage two we do deterministic residual diffusion.
+This is the detailed formula of reversed process: In stage one, we start from a noisy carrying image, and then we denoise the image, resulting in a clean sample.
+We evaluate the performance of our model on five unified multitask image restoration tasks on all-in-one setting. The tasks we choose includes low -light enhancement, denoising, de-blurring, and de-hazing. As we can see from the main figure, our DRDTD demonstrates superior or competitive performance compared to recent models.
+especially in perception metrics. Besides, the latency and the parameter cost is also low.
+We also evaluate our model on composite degradation tasks where one image has more than one kinds of degradation. DRDD achieves the best or tied best results on most degradation types and has the highest average SSIM. In extremely challenging composite degradation scenarios, the advantage of DRDD is most significant, demonstrating its robustness in handling complex degradation.
+Extrusion conflicts. This is the visual results. We show low-light enhancement, de-blurring, inpainting and super-resolution. Performance on low-light enhancement show that comparing to methods such as the FuIR-DRDD, such as the FuIR-DRDD more effectively suppresses noise while enhancing brightness.
+The results of the deblurring shows that DRT can more accurately recover the loss of edges and details caused by motion blur. The results on the inpainting and super resolution shows that our models also behave well.

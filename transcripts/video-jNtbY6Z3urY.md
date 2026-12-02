@@ -1,0 +1,19 @@
+# TeHOR: Text-Guided 3D Human and Object Reconstruction with Textures
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39427
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+We present TAHER: Text Guided three d Human and Object Reconstruction with Textures. This work is being presented at cvpr two thousand twenty six. Our main goal is to reconstruct three d human and object from a single image by capturing their complex interactions.
+This task serves as a corner stone for human behavior understanding enabling applications such as robotics and digital content creation. Driven by its promising potential, joint three d human object reconstruction has seen significant recent progress. Most existing methods first estimate human object contact information from an image and utilize it as the primary signal for the reconstruction.
+While contact driven reconstruction is powerful, it suffers from several limitations. First, it cannot capture non contact interactions. Non contact interactions, such as gazing at a Frisbee for catching it, are common situation in the real world. However, contact information fails to capture these contexts.
+Second, since the reconstruction systems rely on contact information, the reconstruction results are vulnerable to contact prediction errors. Lastly, it ignores global appearance cues of human and object. For example, in this image, the bottle should be aligned with the human's gaze, but contact information fails to account for this holistic interaction constraint.
+To address these limitations, we propose a text guided reconstruction pipeline, TAHER. Our framework uses text information that provides semantic and holistic cues that contact information cannot capture. The text descriptions are obtained by running a vision language model from the input image. Here is the overall pipeline of TAHER.
+This framework consists of two stages, reconstruction stage and h o i optimization stage. In the reconstruction stage, the framework reconstruct the three d textured human and object independently with three d Gaussian representations. After the reconstruction, we optimize the attributes of three d human Gaussians and three d object Gaussians.
+In the h o eye optimization stage, we jointly refine the three d human and object Gauzins using contact and holistic text prompts. From the contact prompt, we obtain a three d contact map based on predefined part correspondences. Then, we apply a contact loss to minimize the distance between the human and object Gauzins within the contact regions.
+Unlike the contact prompt, the holistic prompt provides semantic priors for the optimization. After rendering the three d Gaussians from a random camera viewpoint, we apply a score distillation sampling loss to the rendered images, using the holistic prompt as a driving signal.
+Since diffusion networks possess rich prior knowledge regarding human (object) interaction, this process effectively refines the Gaussians to align with the semantic meaning of the text. This visualization video shows how our framework effectively captures semantic context during optimization.
+Here is our ablation study. With the text guided optimization, we can accurately reconstruct 3D human and object by capturing semantic interactions described in text prompts. This figure shows that that the combination of contact loss and appearance loss achieve the best performance, resulting in accurate and plausible reconstructions.
+These qualitative results illustrate that our approach significantly outperforms state of the art methods. Thank you for watching the video.
+You can find more details about our work by scanning the QR codes.

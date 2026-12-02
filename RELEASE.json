@@ -1,0 +1,37 @@
+{
+  "bundle_id": "cvpr2026-v1.0.0",
+  "cdn_base_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026",
+  "checksum_file": "CHECKSUMS.json",
+  "conference": "cvpr2026",
+  "export_manifest_sha256": "3adbd06a28d620046f8e710ee0b3485df4f289000eddc818351e24a305dba554",
+  "family_licenses": {
+    "podcasts": "MIT",
+    "presentation_control": "MIT",
+    "presentation_manifest": "MIT",
+    "presentation_markdown": "MIT",
+    "presentation_payloads": "MIT",
+    "presentation_pdfs": "MIT",
+    "reader_catalog": "CC-BY-4.0",
+    "reader_text": "MIT",
+    "transcripts": "CC-BY-NC-ND-4.0"
+  },
+  "hf_dataset_url": "https://huggingface.co/datasets/vasiloglou/cvpr2026-data",
+  "included_families": [
+    "podcasts",
+    "presentation_control",
+    "presentation_manifest",
+    "presentation_markdown",
+    "presentation_payloads",
+    "presentation_pdfs",
+    "reader_catalog",
+    "reader_text",
+    "transcripts"
+  ],
+  "public_repo_url": "https://github.com/vasiloglou/cvpr2026-data",
+  "public_site_url": "https://cvpr2026-data.pages.dev",
+  "release": {
+    "conference_name": "CVPR 2026",
+    "source_sha": "8a7e2b3e9d7e574b5b774e7bc9d7667250a34047"
+  },
+  "source_sha": "8a7e2b3e9d7e574b5b774e7bc9d7667250a34047"
+}

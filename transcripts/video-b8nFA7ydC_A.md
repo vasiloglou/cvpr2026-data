@@ -1,0 +1,20 @@
+# An Instance-Centric Panoptic Occupancy Prediction Benchmark for Autonomous Driving
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36644
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+In this video, we are delighted to introduce CARLA OCC, an instance centric panoptic occupancy prediction benchmark for autonomous driving. In camera centric perception systems, panoptic occupancy prediction task aims to jointly infer voxel wise semantics and instance identities within a unified 3D scene representation.
+However, existing benchmarks typically provide incomplete and low resolution geometries without instance annotations, limiting models capabilities for precise scene reconstruction and holistic three d understanding.
+To address these challenges, this paper presents an instance centric benchmark for the 3D panoptic occupancy prediction task. Specifically, we introduce AD Mesh, the first unified 3D mesh library tailored for autonomous driving, which integrates over 15,000 high quality 3D models with rich semantic annotations. Building upon AD Mesh, we introduce Carla OCC.
+A large scale, physically consistent panoptic occupancy data set featuring one hundred thousand annotated frames and a fine grained voxel resolution up to zero point zero five meter. Here is the overview of the proposed Admesh library and the Carla OCC generation pipeline.
+The Admesh library is constructed by extracting and reorganizing diverse 3d assets from multiple sources, including Mesh Flate, Shapenet, BuildingNet, and CarlaUE5. Subsequently, these static meshes and scene layout are further used to reconstruct dynamic scenes with both static structures and temporally aligned non rigid motions. Finally, the resulting unified scene meshes are used to record the reconstructed scenes.
+To rectify sensor artifacts and further processed with a topology aware mesh permutation strategy, could produce non overlapping panoptic occupancy labels.
+We compare the quality of occupancy ground truth with LiDAR based methods such as OCC three d s s C Bench and Carla s C. These data sets like instance level annotations and are limited by sampling density and sensor noise inevitably leading to broken surfaces and ambiguous object boundaries. In contrast, our mesh based pipeline avoids these limitations to deliver geometrically complete
+Complete reconstructions alongside accurate instant annotations. Here we show the exported 3d assets with semantic labels and the canonical walking cycle for handling non rigid movements of pedestrians. By assembling these assets, we achieve city level panoptic mesh reconstruction that highly consistent with the RGB renderings.
+Compared with point cloud-based occupancy reconstruction methods, our mesh-based occupancy generation pipeline supports arbitrary voxel resolutions as fine as zero point zero five meters while exhibiting less cross frame jittering and better physical consistency. This multi resolution capability empowers researchers to flexibly adapt their models to different computational budgets.
+PROJECTIONS Projets and application scenarios.
+As shown in the video, to enable holistic scene perception, our pipeline renders a comprehensive set of perfectly aligned data modalities. Specifically, each frame includes high fidelity rgb images with rich annotations, metric depth maps, surface normals, semantic segmentation maps, semantic lidar, and panoptic occupancy ground truth.
+Due to CARLA's simulator rendering pipeline limitations, transparent objects often suffer from depth errors and semantic label loss. To address this, we utilize ray casting to effectively recover the correct depth and semantic information.
+This successfully restores these challenging areas, particularly transparent objects like car windows, street lights and bus stops, ensuring high fidelity ground truth for the entire scene. Thank you for listening.

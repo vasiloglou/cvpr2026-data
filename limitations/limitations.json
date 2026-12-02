@@ -1,0 +1,74 @@
+{
+  "bundle_id": "cvpr2026-v1.0.0",
+  "close_record": ".planning/milestones/v5.0-CVPR 2026 Live Production-CONTEXT.md",
+  "close_record_sha256": "9dabed59b103d3108233bbfa1e5fc8092ec082fda89726814e8f0bbd8b7902a7",
+  "items": [
+    {
+      "artifacts": [],
+      "close_record_lines": [
+        1197,
+        1199
+      ],
+      "id": "cvpr2026-caption-audio-gap",
+      "kind": "accepted_gap",
+      "quote": "Those unavailable captions/audio are accepted, explicit coverage gaps rather than a blocker for the paper-led production pipeline.",
+      "summary": "Some CVPR 2026 talks published no captions, and their audio could not be fetched from a public source. They were accepted as explicit coverage gaps: those talks have no transcript in this release, and they are counted in the talk statistics."
+    },
+    {
+      "artifacts": [],
+      "close_record_lines": [
+        1269,
+        1270
+      ],
+      "id": "cvpr2026-refused-acquisition-label",
+      "kind": "refused_support_label",
+      "quote": "Support label refused: \"Acquisition stages: discover, download, transcribe\"",
+      "summary": "The acquisition stages (discover, download, transcribe) ran under earlier run ids and were admitted by Stage 6, so the production run does not certify them; that support label was refused at close."
+    },
+    {
+      "artifacts": [
+        "decks/01_multimodal_foundation_models",
+        "decks/02_generative_visual_media",
+        "decks/03_3d_spatial_geometry",
+        "decks/04_embodied_agentic_robotic_intelligence",
+        "decks/06_trustworthy_secure_vision",
+        "decks/07_medical_scientific_vision",
+        "decks/08_efficient_edge_vision",
+        "decks/09_human_centric_perception",
+        "decks/10_data_generalization_domains",
+        "decks/11_realworld_domain_deployment"
+      ],
+      "close_record_lines": [
+        1271,
+        1273
+      ],
+      "id": "cvpr2026-vision-judge-findings",
+      "kind": "accepted_finding",
+      "quote": "17 accepted vision-judge findings, the proof's ten residual risks",
+      "summary": "17 slide-level findings from the vision judge were accepted without a fix, on decks 01 (1 slide), 02 (2), 03 (1), 04 (3), 06 (1), 07 (2), 08 (1), 09 (2), 10 (2) and 11 (2)."
+    },
+    {
+      "artifacts": [],
+      "close_record_lines": [
+        1274,
+        1277
+      ],
+      "id": "cvpr2026-artifact-metadata",
+      "kind": "residual",
+      "quote": "the artifacts family (8.97% authors) is measured, not gated.",
+      "summary": "Paper titles and authors pass their floors (main papers 99.76% titles, 99.58% authors), but the non-paper artifacts family has authors for only 8.97% of its records; that family is measured, not gated."
+    },
+    {
+      "artifacts": [],
+      "close_record_lines": [
+        1408,
+        1412
+      ],
+      "id": "cvpr2026-post-close-stale-analysis",
+      "kind": "residual",
+      "quote": "The delivered analysis, decks, release bundle, proof packet and tag `v5.0-cvpr2026` are unchanged and no longer reflect the current inventory.",
+      "summary": "After close (2026-11-15), 66 recovered workshop papers were admitted to the corpus inventory by rerunning Stage 6 alone. The analysis, decks, narratives and podcasts were not rerun, so they do not use those papers; the paper catalog and statistics do include them."
+    }
+  ],
+  "source_sha256": "6134f14abe11c0260f68552918aaa70202af7c3397ec673684ee940672742089"
+}

@@ -1,0 +1,33 @@
+# Show Notes: CVPR 2026 Synthesis: When Looking Right Isn't Being Right
+
+**Source:** podcast_source.md
+**Facts covered:** 50
+
+## Topics
+
+This episode covers the CVPR 2026 Live Production Synthesis. Key points: pass traceability and 12/12 well_covered topics; the dominant theme that visually convincing output conceals functional failure; VQA drops 66 to 50-58 and pseudo-unified models; FPS-Bench 30% accuracy; OpenVision 2 memory 24.5GB to 13.8GB with batch scaling 2000 to 8000; the information-horizon token pruning finding; selective decoupling in embodied AI; concept-erasure recovery via latent-noise inversion; generalization as a systems property; physics-grounded imaging assets; and residual risks around single-source reconciliations, ASR/caption-recovery provenance, and named-but-unquantified systems. All figures cited as reported, not independently verified.
+
+## Fact Coverage
+
+### Tier 1 (Essential)
+
+- Traceability status is **pass** across all **12** topics, and the coverage report classifies all 12 ...
+- The single most consistent finding across the source pack is that **visually convincing output repea...
+- In `analysis/01_multimodal_foundation_models.md`, architectural unification is shown to be distinct ...
+- For research leadership the implication is direct: **benchmarks that reward appearance are actively ...
+- A second strong conclusion spans foundation models, generation, and efficiency. Contrastive pre-trai...
+- *...and 14 more*
+
+### Tier 2 (Important)
+
+- Coverage and traceability status.** All twelve topic reports are classified `well_covered` (12 of 12...
+- The single most important pattern running across all twelve topic reports is a shift away from *plau...
+- In `analysis/02_generative_visual_media.md`, the executive summary reframes the field's central chal...
+- The same reframing appears in autonomous driving. `analysis/11_realworld_domain_deployment.md` argue...
+- Computational imaging states the same principle most bluntly. `analysis/12_imaging_society_arts.md` ...
+- *...and 26 more*
+
+### Tier 3 (Supporting)
+
+
+### Tier 4 (Comprehensive)

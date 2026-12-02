@@ -1,0 +1,20 @@
+# Dynamic Momentum Recalibration in Online Gradient Learning
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/38236
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hi, everyone. In this video, I will present our work, Dynamic Momentum Recalibration in Online Gradient Learning. This work focuses on improving gradient -based optimization with adaptive momentum. In this presentation, we will cover four main sections, motivation, the gradient estimation dilemma, the SGDF method, and experiments.
+Standard momentum methods rely on fixed coefficients, which can trap the optimizer in a trade-off between bias and variance. Excessive smoothing increases bias, while trusting noisy gradients increases variance. The figure one shows that conventional SGD exhibits high gradient variance, causing unstable updates, while momentum variants reduce variance but may increase bias.
+In stochastic optimization, a fundamental challenge is the gradient bias -variance tradeoff. We unify prominent momentum strategies into a single framework using the update formula M_t equals beta M_t minus 1 plus U_g_t, and theta t equals theta t minus 1 minus alpha M_t, where U scales the current gradient.
+This formula encapsulates EMA where U equals one minus beta and classical momentum where U equals one. For any gradient estimator G hat T, the mean square error can be decomposed into bias squared and variance. By reformulating momentum in continuous time, we can derive upper bounds for bias and variance given in formulas three and four.
+The key finding is that static choices of U and beta lock the estimator into a rigid tradeoff, limiting adaptability.
+Table 1 compares bias and variance bounds for different momentum estimators. SGD has zero bias but relatively high variance. EMA reduces variance but as the momentum coefficient approaches 1, bias grows. Classical momentum reduces responsiveness and both bias and variance can explode. This illustrates the dilemma. Reducing variance structurally increases bias.
+Our main question is, can we design an adaptive game that dynamically balances trust between historical momentum and the current gradient based on uncertainty?
+SGDF reframes gradient estimation as a signal processing task using the minimum mean square error principle to dynamically fuse historical momentum with the current gradient. The estimated gradient is a linear interpolation between the bias-corrected momentum and the noisy gradient. The optimal gain K_T is derived to minimize the variance of the estimated gradient.
+Intuitively, SGDF shifts trust toward historical momentum under high noise and favors new observations when they are reliable, stabilizing training.
+The SGDF algorithm iteratively updates parameters by first computing the stochastic gradient, updating the momentum and variance estimates, calculating the adaptive gain kt, and then updating the filtered gradient. This procedure repeats until convergence, producing stable and reliable parameter updates.
+We evaluate SGDF across multiple CNN architectures on CIFAR-10 and CIFAR-100 data sets. Figure 2 shows that SGDF consistently converges faster and achieves higher accuracy than standard SGD while remaining competitive with other state-of-the-art optimizers.
+We evaluate SGDF across CNN architectures and vision transformers on ImageNet and other benchmark data sets. Table 2 shows that SGDF consistently outperforms standard SGD and achieves competitive or better results compared to state-of-the-art optimizers.
+SGDF is extensible. It can replace first moment estimates in Atom leading to filter Atom and can also be applied to sign-based optimizers and Muon showing its general applicability. This shows SGDF is not just a single optimizer, but a general gradient refinement strategy that can be integrated into different optimization frameworks. Thank you for watching. This concludes our presentation.

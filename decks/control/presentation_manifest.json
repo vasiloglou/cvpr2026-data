@@ -1,0 +1,76 @@
+{
+  "generator": "conference_pipeline.publishing.reader_families",
+  "presentations": [
+    {
+      "id": "01_multimodal_foundation_models",
+      "presentation_type": "topic-deep-dive",
+      "title": "01_multimodal_foundation_models"
+    },
+    {
+      "id": "02_generative_visual_media",
+      "presentation_type": "topic-deep-dive",
+      "title": "02_generative_visual_media"
+    },
+    {
+      "id": "03_3d_spatial_geometry",
+      "presentation_type": "topic-deep-dive",
+      "title": "03_3d_spatial_geometry"
+    },
+    {
+      "id": "04_embodied_agentic_robotic_intelligence",
+      "presentation_type": "topic-deep-dive",
+      "title": "04_embodied_agentic_robotic_intelligence"
+    },
+    {
+      "id": "05_video_world_models",
+      "presentation_type": "topic-deep-dive",
+      "title": "05_video_world_models"
+    },
+    {
+      "id": "06_trustworthy_secure_vision",
+      "presentation_type": "topic-deep-dive",
+      "title": "06_trustworthy_secure_vision"
+    },
+    {
+      "id": "07_medical_scientific_vision",
+      "presentation_type": "topic-deep-dive",
+      "title": "07_medical_scientific_vision"
+    },
+    {
+      "id": "08_efficient_edge_vision",
+      "presentation_type": "topic-deep-dive",
+      "title": "08_efficient_edge_vision"
+    },
+    {
+      "id": "09_human_centric_perception",
+      "presentation_type": "topic-deep-dive",
+      "title": "09_human_centric_perception"
+    },
+    {
+      "id": "10_data_generalization_domains",
+      "presentation_type": "topic-deep-dive",
+      "title": "10_data_generalization_domains"
+    },
+    {
+      "id": "11_realworld_domain_deployment",
+      "presentation_type": "topic-deep-dive",
+      "title": "11_realworld_domain_deployment"
+    },
+    {
+      "id": "12_imaging_society_arts",
+      "presentation_type": "topic-deep-dive",
+      "title": "12_imaging_society_arts"
+    },
+    {
+      "id": "executive_summary_long",
+      "presentation_type": "executive-summary",
+      "title": "CVPR 2026 Executive Readout — Extended"
+    },
+    {
+      "id": "executive_summary_short",
+      "presentation_type": "executive-summary",
+      "title": "CVPR 2026 Executive Readout"
+    }
+  ],
+  "schema_version": 1
+}

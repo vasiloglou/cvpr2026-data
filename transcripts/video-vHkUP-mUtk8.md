@@ -1,0 +1,15 @@
+# PC-Talk: Precise Facial Animation Control for Audio-Driven Talking Face Generation
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39419
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+In this paper, we present PC Talk (Precise Facial Animation Control) for audio-driven talking face generation.
+Our methods provide precise facial animation control through two key factors, lip audio alignment control and emotion control. We utilize implicit key point deformation as an intermediate representation. The lip audio alignment control module generates lip movement synchronized with audio, while the emotion control module synthesizes vivid emotional expression.
+Extensive experiments show that our methods demonstrate outstanding controllable ability, achieving state-of-the-art performance on HDTF and need data sets. Here we show the video results of comparison with other baselines first, and then demonstrate the precise spatial animation control in our framework. Finding a sustainable solution to our transportation funding shortfall.
+ensuring Wisconsin is protecting the dignity and health of our state's veterans who sacrificed so much for their country. If you can't afford your medications, you want a representative in Congress who will go to bat for you, because medications won't make you healthier if you can't afford to buy them. Cassio Cortez on this effective win. Her campaign was a very effective campaign and she deserves this win. But I think there were a number of factors. I think the year of the woman. I think
+Printing, in the only sense with which we are at present concerned, differs from most if not from all the arts and crafts represented in the exhibition. Printing, in the only sense with which we are at present concerned, differs from most if not from all the arts and crafts represented in the exhibition.
+Printing, in the only sense with which we are at present concerned, differs from most if not from all the arts and crafts represented in the Exhibition. to our transportation problems, how to adequately and consistently fund public education, and how to support the biggest economic engine in our state, which is our beloved UW system.
+Especially those on the west side of the State realize the impact that they have on our daily lives. Today I hope you will push back on the misguided damn beer. Printing, in the only sense with which we are at present concerned, differs from most if not from all the arts and crafts represented in the exhibition. Kids are talking by the door!
+Printing, in the only sense with which we are at present concerned, Emily and I recently went on a journey that provided us with the opportunity to cherish each other, and to be thankful for the moments that we share. Printing, in the only sense with which we are at present concerned, differs from most if not from all the arts and crafts represented in the exhibition.

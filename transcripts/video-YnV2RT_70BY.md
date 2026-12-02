@@ -1,0 +1,22 @@
+# Breaking Spurious Correlations: Uncertainty-Driven Causal Transformers for AU Detection
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37037
+
+> Transcript of the talk's recording (gemini_youtube_url_transcription), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Today, I will present our work, Breaking Spurious Correlations: Uncertainty-Driven Causal Transformers for AU Detection.
+
+AU detection is a fine-grained multi-label recognition problem. It aims to identify subtle facial muscle movements, which are often sparse, weak, and highly correlated. Most relation-based AU models learn frequent AU co-occurrence, but frequent does not always mean reliable. For example, AU6 and AU12 are usually activated together in smiling expressions, which is a meaningful relation. However, identity, lighting, pose, and personal expression habits can also create false AU links. So the issue is not just learning AU relations, but learning which relations are reliable. Some correlations reflect real facial muscle movements, while others are shortcuts from specific subjects or recording conditions. This motivates UDCT to move beyond correlation-based AU modeling and learn AU relations in an uncertainty-aware and causally debiased way.
+
+Based on this motivation, we ask one central question: How can we learn AU dependencies that remain reliable under noisy annotations, class imbalance, and dataset shift?
+
+UDCT answers this question in two key ideas. First, AU relations should not be treated as fixed correlations. Instead, we model them probabilistically, so the model can capture both the dependency strength and the uncertainty of each AU relation. Second, AU dependencies should be debiased. If a relation mainly comes from identity, pose, expression, habit, or equation condition, the model should reduce its influence rather than treat it as reliable facial evidence. Therefore, the core AU UDCT is built around two modules: uncertainty-aware AU dependency modeling and AU-specific causal deconfounding. The first module makes AU relation learning more robust to noisy and ambiguous samples, while the second module suppresses spurious AU links caused by confounders.
+
+Here is the overall framework. Given a input face image, we first use the backbone to generate AU-specific features for each AU. The main design then focuses on two key modules. First, we introduce the uncertainty-aware transformer. Instead of learning one fixed attention map between AUs, we model AU relations as attention distributions. This allows the model to capture not only which AUs are related, but also how uncertain these relations are. Second, we apply AU-specific causal deconfounding. In real data, the model may rely on biased clues such as uncertainty, pose, lighting, background, or personal expression habits. These clues may help on the training set, but they are not reliable AU evidence. Therefore, for each AU, we estimate these sample-level biased priors and then reduce their influence before the final prediction.
+
+The first key module is the uncertainty-aware transformer. We model each attention score as a Gaussian distribution rather than a single value. The mean represents the strength of the AU dependency, and the variance represents how uncertain this dependency is. With stochastic attention sampling, the model can estimate AU probabilities more reliably. We also use the uncertainty to reweight the loss.
+
+The second key module is causal deconfounding. Instead of directly learning P(Y|X), we aim to make the prediction closer to P(Y|do(X)), where the influence of confounder is reduced. In practice, we use AU-specific sample prototypes to estimate sample-level biased priors and then remove their effect before each AU prediction. The goal is to reduce false AU relations caused by subject or bias and make the model focus more on stable facial muscle movements.
+
+We evaluate UDCT on BP4D and DISFA and also test cross-domain generalization from BP4D to DISFA. The cross-domain result further supports the point. The ablation study also confirms the contribution of each module. On DISFA, UDCT achieves best average F1, and this is meaningful because DISFA is smaller and more imbalanced, so it better tests robustness. On BP4D, our result is competitive. We also show the visualization results. Thank you.

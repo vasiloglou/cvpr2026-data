@@ -1,0 +1,16 @@
+# MPL: Match-guided Prototype Learning for Few-shot Action Recognition
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36569
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hello everyone, and welcome to my poster. Today I am very excited to present our paper In Analyzing the Traditional Paradigm in Few -Shot Action Recognition, we identified two critical bottlenecks. The first is weak semantic correspondence. Existing prototypes are usually learned through implicit sample interactions without explicit.
+ALIGNMENT BETWEEN THE QUERY AND SUPPORT PAIRS. Consequently, their class representativeness is limited. They tend to absorb a massive amount of irrelevant static background noise, leading to severe shortcut learning. The second bottleneck is mechanism incompatibility, the independent design of prototype learning and the matching strategy.
+Create an inherent gap between the learned representations and the actual matching mechanisms. To solve these two problems, we propose match guided prototype learning. Our core philosophy is to use the matching process itself to actively guide the construction of the prototypes. We introduce a pre match interaction.
+So that the support features are dynamically calibrated by the query video before the final prototype is even formed. To achieve this, our framework relies on two major technical designs: the first is the multi granularity matching mechanism. We use emedge to compute a correspondence. Video label similarities as a global semantic anchor.
+Simultaneously we use k match, a fine grained, frame level mechanism that utilizes attention to extract only the most relevant action frames while filtering out redundant background frames. The second major design is our cross shot attention aggregator. When fusing scarce samples, the variance in background is huge.
+Instead of pulling each support video in isolation, r c s a module uses "self attention" to span across all different shots of the same class. It dynamically clusters high value features in adjacent frames, forcing the model to: capture shared intra class action, patterns and completely ignore varying static backgrounds.
+Finally, we conducted extensive evaluations on four standard benchmarks. As shown in the performance table, our MPL framework achieves outstanding results across the board, whether using the traditional ResNet fifty or a modern multimodal Clip ViT backbone, MPL consistently outperforms previous top methods.
+Furthermore, our visualizations at the bottom provide clear geometric proof. Compare to previous methods where feature clusters are loose and overlapping, our m p l method produces feature distributions with exceptional intra class compactness and clear inter class margins. To conclude, our m p l framework:
+Effectively bridges the gap between representation, learning and matching; delivering highly robust and discriminative prototypes for few shot action recognition. Thank you very much for listening. The q r code for our Open Source Project is at the bottom right, and I would be happy to answer any questions you might have.

@@ -1,0 +1,8 @@
+# Diagnose, Correct, and Learn from Manipulation Failures via Visual Symbols
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/38126
+
+> Transcript of the talk's recording (youtube_caption_auto), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+This work will introduce V failback, a novel framework that enables robots to diagnose, correct, and learn from manipulation failures via visual symbols. In the real world, robots fail constantly, but failure data remains largely underutilized. Why? Because manually describing complex errors with text is inefficient and vague, making it nearly impossible for robots to learn from these mistakes. To solve this, V failback uses explicit visual symbols like 3D arrows and spatial markers. This transforms abstract corrections into intuitive visual prompts. It allows human annotators to label data efficiently and provides robots with direct actionable guidance. We present the V failback data set containing over 5,000 real world trajectories and 58,000 VQA pairs. Based on this, we established V failback bench, a comprehensive benchmark to evaluate failure diagnosis and correction capabilities. Our fine-tuned V failback 8B achieves soda performance. RV Fayback 8B acts as a visual supervisor, automatically drawing corrective symbols via generating codes in real time. In real world experiments, integrating this visual guidance improved the VLA model's success rate. V Failback bridges the critical gap between failure analysis and policy learning. Our code, data set, and models will be all open source. Visit our project page to explore more.

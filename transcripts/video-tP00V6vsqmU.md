@@ -1,0 +1,18 @@
+# Cross-Instance Gaussian Splatting Registration via Geometry-Aware Feature-Guided Alignment
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36830
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+We present Gaussian Splitting Alignment. This work was done in Ben-Gurion University of the Negev in Israel by Roy Amoyal, a PhD student, and also Povizhion of Professor Owen Pfeiffer, jointly with Chaim Baskin. This work was accepted to CVPR 2026. Our full name of our method is Gaussian Instance Gaussian Splitting and Distortion Variometry-Aware Feature-Guided Alignment.
+Our method is the first method that effectively can align two different models within the same category under the full similarity transformation. This is considered really outcast because different models can be reconstructed in different scales and different coordinate systems because of the 3D reconstruction.
+As you can see in the left, we successfully aligned two different boats, even under extreme pre-initialization, just like difference of five scale difference and 180 degree rotation difference. In the right you can see application of our method, we can align different models and then we do an object consistent, geometric consistent object replacement in different scenes.
+Here you can see the overview of our method. Following the preprocessing, we are building two 3DGS models. Each model contains a radiance field, which are the colors, and a feature field, which are the features. Then, while using those features to guide our restoration in two steps, color restoration followed by final restoration, which, as you can see, align the white card to the black card.
+Here we can see in the preprocesses form method we used grounding segmentation, which can extract out the masks for the objects and the features that we choose are called viewpoint guided spherical masks. Following by feature 3DGS we can build our 3DGS models with features in a way that the features won't
+Distract the geometric of our models. The geometric part is only optimized by the original loss of the Gaussian splitting and given the Gaussians, now the features that each one contains need to best explain the original noisy feature map. The original ICP is really sensitive to the initialization and cannot
+and estimate scale because of the heuristic of the closest point. It breaks when just a scale. We modify that part with feature guided ICP that also estimate a similarity transformation using a combination of two and close transformations.
+We also visualize the original inverse radiance field polar which optimized only a color. As you can see, after some mathematical formulations, we can derive our final loss which optimize two models using rendering of the two feature fields of the two models.
+Here you can see an overview of our method. This is the iterative approximation solver, which is the basic. And here you can see our formulation for the inverse radial field.
+Our method achieves near-perfect results of same object obfuscation. As you can see here in the third, the two chairs are perfectly aligned so you can distinguish between those two while in the other baselines you can see that they are not perfectly aligned. Here you can see the results for the cross -instance obfuscation. As you can see, all the other baselines cannot even...
+get a reasonable results, but our method is actually capable of doing that. This is okay, there are no design for that. We also provide a scale estimation analysis which we get a perfect scale estimation. Thank you.

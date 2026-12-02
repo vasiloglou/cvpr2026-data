@@ -1,0 +1,20 @@
+# VABench: A Comprehensive Benchmark for Audio-Video Generation
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39684
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+v a bench -a comprehensive benchmark for audio video generation. PART one-INTRODUCTION Video generation is evolving toward synchronous audio video models, for example, v o three, SORA two, yet no systematic benchmark exists for joint evaluation. Existing works lack comprehensive dimensions and overlook critical multimodal coupling, such as emotion, synergy, rhythm coordination.
+And spatial acoustics. We propose via bench, a benchmark for three tasks across seven categories. It introduces fifteen fine grained metric state, expert based and seven MLLM based to assess synchronization, lip sync and cross modal alignment, plus dedicated stereo dual channel evaluation for spatial audio.
+Our contributions are: one) a benchmark with fifteen metrics; two) a diverse taxonomy, testing physical logic and emotional context ; three) the first stereo evaluation in video generation benchmarks. Part two: v a Bench. We include three task categories:
+Text to audio video generation, image to audio video generation, stereophonic audio generation, and seven content categories. We employ a dual path strategy to build a high fidelity data set spanning seven categories. Both pipelines utilize llms and vlms to generate structured prompts and qa pairs.
+Followed by rigorous human verification to ensure semantic accuracy and audio -visual consistency. two, comprehensively assess generated content. We propose a dual track framework combining specialized precision with holistic understanding. In total, we designed fifteen detailed dimensions designed for evaluation.
+We also evaluated the stereophonic performance of generated audio based on human check and nine core acoustic metrics. The picture bellow demonstrates the framework of v a bench.
+PART three -EXPERIMENTS We evaluated t to a v and i to a v on v a bench using two system types: end to end (a v models), vao three) one two point five (Sora two) and decoupled v plus a models combining a video generator (cDance), one two point two (playing with an audio model, think sound) (M m audio). On the right side are some samples of the generated videos.
+Nose
+Among AV models, VO3 leads in overall performance. Sora2 in realism and One2.5 in synchronization, yet no model excels in all three. M-Audio generally outperforms ThinkSound, though ThinkSound has lip-sync advantages. Kling is the top vision model, and Kling plus MM audio is the strongest V plus A combination. Overall, integrated AV models capture cross-modal synergies better.
+But V plus A remains viable. In i two a v, a v models, mirror t two, a v trends, c dense leads among pure vision models, and c dense plus m m audio achieves top results. Integrated a v still outperforms v a for joint analysis.
+Eye to A_V_s -stronger visual constraints narrow performance gaps; some V_ plus a combination surpass A_V_ models in alignment; while A_V_ retained advantages in T_ two A_V_ Expressiveness gaps shrink, and fine grained semantics become more balanced; overall trends remain consistent. The results confirm the structural advantage of end-to-end A_V_ models.
+Audio provides spatial and material cues that enhance realism and coherence, especially in lip-sync and virtual scenes, something pure vision models cannot match. For stereo AV generation, VON2.5 offers high fidelity but narrow soundstage. SORA too provides wide spatial field via phase offsets with unstable localization. Veo3 achieves the most balanced stereo structure.
+Overall, consistent stereo generation remains absent, though Veil three and Sora two hint at spatial cues in training data. The results, shown in the picture, demonstrate a strong correlation between via bench and human preferences across dimensions. Thank you for listening.

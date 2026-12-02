@@ -1,0 +1,22 @@
+# MetricHMSR: Metric Human Mesh and Scene Recovery from Monocular Images
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39874
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+We propose MeTricHMSR, a novel approach for MeTric human mesh and scene recovery from monocular images. The MeTricHMSR is capable of recovering MeTricScale, reconstructing human scene meshes, and estimating globally consistent 3D trajectories through independent per -frame processing.
+The field of human and scene mesh recovery is confronted with several key challenges: the inherent difficulty in perceiving metric 3D information, the prevalent use of complex pipelines composed of multiple interdependent modules, and the limited capacity for fine-grained feature understanding. To address these challenges, we propose the Bounding Camera Ray Map and a human MOE. This paper makes the following key contributions:
+First, we propose metric h m s r, a novel framework for metric human mesh and scene recovery. Second, we propose metric h m r, which incorporates a bounding ray map and human m o e to recover a metric human mesh. Third, we present the human guided metric depth refinement module that leverages human mesh priors to achieve precise metric depth estimation.
+Fourth, metric HMSR achieves soda in both human mesh recovery and metric depth estimation.
+Our framework takes a single image as input. We first generate the bounding ray map from the full perspective projection intrinsics, which serves as a key prior. The human MOE module is then employed to achieve feature disentanglement and specialized understanding, leading to a metric human mesh recovery. Building upon this, we introduce a human-guided metric depth refinement module that leverages these human mesh priors to achieve precise
+and globally consistent metric depth estimation. Bounding Raymap
+The three d Human Pose is intrinsically linked to camera intrinsics and bounding box position in perspective projection. Motivated by this connection, we propose the bounding ray map as an explicit representation for recovering metric three d human information. Human m o e Human m o e consists of a patch m o e and a global m o e. Each submodule is composed of several m o e blocks.
+Every MOE block includes one ray expert, one shared image expert, and four rooted image experts.
+Patch MOE is used for allocation and specialized processing of patches. As evidenced by the routing heatmap of the deepest MOE layer 4 image feature on 3DPW, different experts exhibit specialization in handling patches corresponding to different body parts. Global MOE is used for the allocation and specialized processing of entire images. The upper section shows the allocation of bounding boxes.
+by a shallow moire layer, while the lower section shows the assignment of different data samples to a deep moire layer. Human Guided Metric Depth Refinement Building upon Map Anything, we leverage metric human meshes prior to perform pixel level depth refinement, ultimately obtaining more accurate metric depth.
+Here, we present the results of metric human mesh and scene recovery from single images.
+Here we demonstrate the results of our metric depth estimation from a monocular image. It is evident that our output achieves closer proximity to the true scale than that of UNIDEPTH. We present the temporal consistency of metric h m r using ground truth depth as the reference.
+Here, we demonstrate the results of our 3D trajectory estimation. Although these methods all employ per frame processing, which can introduce temporal jitter, it is evident that our approach is clearly superior to other methods in 3D trajectory estimation.
+In summary, we propose Metric HMSR, a novel approach for metric human mesh and scene recovery from monocular images. Metric HMSR can regress human pose, metric shape, 3D trajectory, as well as metric 3D scene from a single image. We proposed a novel bounding ray map and human MOE. We achieve more accurate monocular metric depth estimation.
+We have achieved soda in multiple tasks. In the future, we will utilize rich Internet data, annotating it with metric h m s r to fuel the development of metric human scene understanding. Thank you for your time.

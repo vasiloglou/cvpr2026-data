@@ -1,0 +1,8 @@
+# SketchRevive: Fine-Grained Pixel-to-Vector Sketch Completion with Diffusion-Prior-Guided Multimodal LLMs
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/37334
+
+> Transcript of the talk's recording (youtube_caption_auto), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+In this paper, we propose sketch Reva, a two-stage method for fine grain pixel to vector sketch completion. Given a partial sketch from paper, whiteboard or tablet and a category prompt, unlike prior work that struggles with input format and visual integrity, we generate coherent stroke distributions with high fidelity detail, enabling interactive editing and scene composition. Our method includes a diverse media stroke level sketch data set and a two-stage framework. A diffusion model for pixel level completion guided by a line distribution head and multimodal large language model inject stage one prior for structure aware refinement and vectorization. Providing an open domain creative agent for interactive creation and artistic design. We construct a prototype system that supports interactive completion on PC and tablet. Users can draw directly on the canvas and speak a target category &gt;&gt; sketch or giraffe. &gt;&gt; Press completion for complete vector sketch. Users can continue adding, deleting, deforming, moving, and recoloring strokes. Users can also upload a photo of sketch from paper or a whiteboard. and compose multiple sketch objects into a scene. More completion examples and stroke editing operations are shown as follows. Thank you.

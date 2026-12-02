@@ -1,0 +1,20 @@
+# InstructMix2Mix: Consistent Sparse-View Editing Through Multi-View Model Personalization
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/36409
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hi, I'll present our CVPR 2026 paper, Instruct Mix-to-Mix. We tackle the problem of consistent sparse view editing by personalizing a multi-view model. Here is the short version. Instruct Mix-to-Mix edits a sparse set of views of a 3D scene given a textual instruction. The core idea is score distillation sampling with a twist.
+Instead of consolidating edits into a NURF or 3D Gaussian splats, we distill 2D image editor into a three trained multi-view diffusion model. The model's learned 3D prior compensates for the lack of views, ensuring the edits remain consistent across the sparse set.
+Here you can see several examples. On the left column are the input original views. The middle and right columns show our results for various text instructions. The edits faithfully follow the prompt while remaining highly consistent across all viewpoints. Our method decomposes the classic SDS framework into five distinct stages.
+To use a multiview diffusion model as the student rather than a standard nerf, we had to make key changes to the pipeline. We will now dive into these stages. Let's start with the first stage, the student query. We begin with a set of noisy latent frames. Instead of running a slow full sampling trajectory, we use our multiview diffusion student to make a single step prediction.
+This gives us an immediate, efficient approximation of the clean frames. Next is the student-teacher alignment stage. To prepare the frames for the teacher, we map the latents using a simple bilinear interpolation.
+This aligns the dimensions directly and bypasses the computationally expensive process of decoding and re-encoding the images to the teacher's latent space. Next is the perturbation stage, where we add noise to the aligned frames. Standard SDS uses a uniform random time step.
+But this risks pushing early student predictions out of distribution for the teacher model. Instead, we propose a novel stochastic teacher-forced schedule. As distillation progresses, this schedule allows for lower teacher time steps while safely keeping the frames within the teacher's natural distribution.
+Next is the teacher prediction stage, where the 2D teacher processes the frames as a batch. Standard self-attention processes these frames independently. It is efficient, but ignores cross-view consistency. On the other hand, extended attention forces consistency across the batch, but is computationally expensive.
+We need a solution that gives us the efficiency of self-attention along with the cross-batch consistency of extended attention. To solve this, we propose a novel approach called random cross-view attention. In every distillation iteration, we pick one frame at random.
+denoted here as kappa, and make all the other frames in the batch attend to it. This way, we achieve cross-view consistency while retaining the exact same computational complexity as standard self-attention. Randomizing the chosen frame in every iteration ensures we don't overcommit to any specific view, maintaining overall quality.
+Finally, in the student update stage, we use the teacher's prediction to compute the SDS loss. This loss is back-propagated to update the weights of our multi-view student model directly. This completes one iteration and the process loops back, refining the student step-by-step until the edits are fully consistent.
+Here you can see the consistency advantage in struct mix to mix presents over alternatives, where baselines often produce inconsistent edits or fail completely, instruct mix to mix produces high quality multi-view consistent edits. Thanks for listening.
+For additional visualizations in our code, please visit our project page.

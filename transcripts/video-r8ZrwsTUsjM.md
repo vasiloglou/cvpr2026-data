@@ -1,0 +1,18 @@
+# Adapting In-context Generation for Enhanced Composed Image Retrieval
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/39552
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+I am honored to present our CVPR work entitled Adapting Incompact Generation for Enhanced Composed Image Retrieval. We name our method DAIG. I will introduce task definition, research motivation, method framework and final results briefly.
+First, let's look at the composed image retrieval task, or CIR in short. Here is a typical example. We have one reference image on the left, and a two different target image on the right. With the same reference image, different modification tasks lead to totally different retrieval targets. For the first target, the prompt is "Be a same breed dog with its puppy running.
+For the second one, if changes to two dogs of the same breed on the floor, it clearly shows the core challenge. The model must fully understand both visual content from the reference image and the semantic changes con conveyed by text in instructions so as to retrieve uh accurate matched images. Conventional CRR methods are mostly
+i based on clip, they inc encode images and text features to form composed queries and conduct feature matching in the
+A shared embedding space, however, of these approaches highly depends on manually labeled triplet data, including reference image, a modification text, and target image. Such annotated data is costly and hard to collect, which becomes the main bottleneck we want to break through.
+Now I talk about our motivation. Existing in-context generation can synthesise text image data automatically, yet pre-trained generative models like domain and type and other task presentation causing biased and low-quality synthetic uh samples. To solve this problem we propose domain adaptive in-context generation DAG. We use few -shot
+Real data to fine-tune the generative model via flow matching and in-context manner and adopt lightweight CRL for efficient training. Our adapted model can generate diverse, reasonable, CRR synthetic triplets fitting different real-world scenarios, such as fashion domain and real -life domain.
+Our overall framework contains three main parts. First, we perform in-context generative tuning to inject domain knowledge and CR attacks prior into pre-trained models. Second, we combine RM and our tuned generator to produce massive high -quality synthetic CR triplets. Third, we adopt two-stage training, robust pre-training on synthetic data and fine-grained
+brain uh real world adaptation on limited labelled data to improve retrieval capability. We conduct experiments on two mainstream benchmarks, fashion IQ and the CIRR. The results demonstrate that the LRG brings consistent performance gains over strong baselines such as
+A clip for CR, a clip for CR and the S_P_R_C_ our method performs exceptionally well in field-shots scenarios. Even using only thirty two labelled triplets we can achieve great improvement and out perform previous few-shots CRR methods, besides evaluation studies uh validate that our module in our design is efficient.
+effective. Uh in conclusion, our work proves that task and domain adaptive synthetic triplets can effectively boost composing image retrieval mo models, achieving promising results and both low data and full supervised settings. Uh that's all for my presentation. Thank you.

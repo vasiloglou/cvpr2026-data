@@ -1,0 +1,22 @@
+# Quota-Calibrated Fine-Grained Alignment with Context-Aware Marginals for Text-based Person Retrieval
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/40166
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+Hello, everyone. This video presents QC Align, quota-calibrated fine-grained alignment with context-aware marginal for text-based person retrieval. The task is to retrieve the correct pedestrian image from a gallery using a natural language query. The main challenge is fine-grained word-region alignment, phrases such as dark pants, white shoes, or carried.
+The carried bag should be matched to the correct visual regions. q c Align is a parameter free training regularizer that improves many to many alignment, estimates adaptive matching quotas, and introduces zero inprints overhead. Existing fine grained alignment often matches the wrong region.
+For example, the phrase dark pants may be aligned to a dark jacket or background because the model follows a shortcut color cue. This comes from two limitations. First, rigid one-to-one matching is too restrictive since one word can correspond to multiple regions and one region can relate to multiple words.
+Second-Attention normalization only makes rates sum to one -it cannot prevent mass from collapsing onto shortcut cues such as color or background. Therefore the core question is not only how similar two units are, but how much matching capacity each word and region should carry. Q c align decouples capacity estimation from transport allocation.
+First, "Dual Encoders Extract Visual Patches and Textual Tokens." Second, "The a m e estimates adaptive marginal quotas from cross modal context, producing non uniform importance distributions for both modalities." Third, "q c t solves a synchorn optimal transport problem under these marginal constraints.
+In short, q c Align first estimates which units are discriminative, then assigns matching quotas, and finally transports matching mass between words and regions under these quotas, came to decide which units deserve more matching capacity; it introduces no extra learnable parameters.
+It derives importance from cross modal attention, and is used only during training, so inference remains unchanged.
+Discriminate foreground patches and specific attribute tokens receive higher quotas, while background regions stopwords and weak cues receive lower quotas. Because each token and patch is scored by cross modal consistency, the estimated marginals are context aware rather than independent statistics.
+q c t performs many to many alignment under the marginales estimated by c a m e. It first builds a cost matrix where each element measures word region dissimilarity. The transport plan minimizes total cost with entropy regularization while satisfying the quota constraints.
+Thus the model cannot put arbitrary mass on only a few short cut regions or frequent words. The sink horn formulation makes optimization efficient and differentiable, and sink horn divergence helps avoid collapsed transport solutions. Experiments show consistent improvements.
+On c u h k p e d e s i c f g p e d e s and r s t p read, q c align improves both the non clip baseline and the clip based baseline. The largest single gain is plus four point six percent rank one on r s t p read.
+We also evaluate cross data set generalization in all four transfer settings to see a line improve strong baselines such as irrae and c a d a . These results indicate the quota calibrated alignment learns more transferable semantic correspondences instead of relying on data set specific shortcut correlations.
+Qualitative results further support the method. Compared with the baseline, QCLINE produces more focused attention on described regions, such as the down jacket, capris, boots and luggage. Retrieval examples also show better compositionality, because multiple attributes can anchor their corresponding regions.
+Since K-Me and QCT are used only during training, the deployed model is identical to the original backbone and adds no inference latency. To summarize, QC Align formulates fine-grained retrieval alignment as quota-controlled many-to -many optimal transport.
+It is parameter free, plug and play, and zero overhead at inference. Thank you for watching.

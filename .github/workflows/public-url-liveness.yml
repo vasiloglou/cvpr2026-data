@@ -1,0 +1,48 @@
+name: Public URL liveness
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  public-url-liveness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Check public URLs
+        shell: python
+        run: |
+          import json
+          import re
+          import sys
+          import urllib.error
+          import urllib.request
+          from pathlib import Path
+          pattern = re.compile(r'(?:https?)://[^\s"\'<>`]+')
+          urls = set()
+          for path in Path('.').rglob('*'):
+              if not path.is_file() or '.git' in path.parts:
+                  continue
+              try:
+                  text = path.read_text(encoding='utf-8')
+              except UnicodeDecodeError:
+                  continue
+              urls.update(url.rstrip('.,;:)]}`') for url in pattern.findall(text))
+          results = []
+          for url in sorted(urls):
+              request = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'conference-pipeline-public-liveness/1.0'})
+              try:
+                  with urllib.request.urlopen(request, timeout=15) as response:
+                      status = int(response.status)
+              except urllib.error.HTTPError as exc:
+                  status = int(exc.code)
+              except Exception:
+                  status = None
+              results.append({'url': url, 'status': 'passed' if status == 200 else 'failed', 'http_status': status})
+          failed = [item for item in results if item['status'] == 'failed']
+          Path('public-url-liveness-receipt.json').write_text(json.dumps({'status': 'failed' if failed else 'succeeded', 'checked_count': len(results), 'failed_count': len(failed), 'results': results, 'secret_values_recorded': False}, indent=2) + '\n', encoding='utf-8')
+          sys.exit(1 if failed else 0)

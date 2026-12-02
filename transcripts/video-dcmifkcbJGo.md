@@ -1,0 +1,28 @@
+# Robust Remote Sensing Image–Text Retrieval with Noisy Correspondence
+
+- Kind: Poster
+- Talk page and recording: https://cvpr.thecvf.com/virtual/2026/poster/38498
+
+> Transcript of the talk's recording (asr_fallback), made by speech recognition or taken from the host's captions. It may contain errors. The words are the speakers'; listen to the recording on the talk's page before quoting it.
+
+As a pivotal task that bridges remote visual and linguists' tick understanding, remote sensing image text retrieval (RSI-TRA) has attracted considerable research interest in REE.
+Since years, however, almost all our excitron methods implete, itly assume that image text pairs are matched perfectly. In practice, acquiring a large set of well aligned data pairs is often prohibitively expensive or even infeasible. In addition, we also notice that the remote sensing data sets
+For example, are a sight and truly contain some inaccurate or mismatched in age text descriptions based on the above observations we reveal an important but untouched problem in our eyesightra that is noisy correspondence and see.
+To overcome these hard lineaments, we propose a novel robust remote sensing image age text retrieval (Arasa to paradigm that designs a self pace learning strategy to mimic human cognitive learning patterns there by learning from easy to hard from multi modal data within scene specifically we first divide all train and sample pairs into three
+Three categories based on the loss, magnitude of each pair, that is, clean sample pairs, ambigu, as sample pairs, and noisy sample pairs, then we re spectively estimate the reliability of each training pair by assigning a weight to each pair based on the values of the loss. Further, we respectively design a new multi modal
+Modal, self paced function to dynamically regulate the training's quantum weights of the samples, thus establishing a progressive learning process finally for noisy sample pairs, we present a robust triplet loss to dynamically adjust the soft margin based on semantic similarity, thereby enhancing the robustness against noisy sample pairs.
+Xeno's noise Extensive experiments on three popular benchmark data sets demonstrate that the proposed rrser significantly outperforms the state of the art meth odds, especially in high noise rates.
+Experimental results on the three data sets are reported in Tab. one, Tab. two, and Tab. three respectively. From these results, we could observe that, one, the RSR method demon-strates comprehensively leading performance and acceptive noise robustness across all three data sets; two, as the
+Noise rate increases sharply from twenty per cent. to eighty per cent.; the retrieval, performance of all baseline methods declines substantially on the data sets with synthetic n c. However, r r Razicher maintains relatively high performance with its stability far surpassing other methods under the extreme noise.
+A scenario, that is, eighty per cent., three, in specific retrieval tasks, are as it achieves, the highest scores on key metrics, such as R one, which stems from its cognitive learning strategy. Our R R zeta could f effectively avoid the misleading of noisy pairs and enhance the distinction between positive and negative sample pairs.
+To investigate the adaptive learning behaviour of our pro post our RASIC model, we draw the density distribution of sample weights from different training epochs under our sight and data set under a 40% noise rate. During the initial training phase, the our RASIC model first assigns zero weights to hard samples.
+Treating them as "noisy pairs," thus, in the early stages of training, we can, only better identify "noisy pairs" as training progresses. We can effectively divide the training data into three subsets, that is, clean, ambiguous and noisy data. Our RARS at a grad. wolly learns all clean and ambiguous.
+Samples" from easy to "hard," thereby enhancing its ability to distinguish noisy sam pulls and improving the model s robustness to n c.
+The weight assignment strategy during training is visualized on the original eye site and data set. This strat either assigns higher weights to
+To High Quality Clean Pairs .--To effectively guide the learning process, while adaptively a l locating weights to ambiguous pairs, based on their quality, to fully exploit the useful information within the training data in contrast, noisy samples are assigned zero weight to prevent them from misleading the training.
+Through this dynamic weighting mechanism, the model utilizes the training data more robustly, leading to enhanced robustness and retrieval performance.
+To verify that the original data sets indeed contain m s match image text pairs, we employ our RASITR to analyze three widely used benchmark data sets, R_S_O_ Itemed, R_S_ Arced, and NUPUF. This analysis identifies several samples with matching noise RASITR effectively detects these mismatched sample pairs.
+The bi confirm, in the presence of noisy correspondences in the original data sets, therefore, conducting robust learning on noisy data sets holds significant importance for further improving remote sensing image text retrieval performance.
+The proposed fararsich accurately re trieves corresponding target texts.
+Given a query image on the R_sight and dataset, with most of the top five returned results being matched texts, for texts that correspond to only a single matching image, R_s it consistently ranks the core, text image first among all retrieval results. These results confirm that robust learning on dataset
+Sets with noisy cora. Spondence effectively improves remote sensing image text retrieval performance.
