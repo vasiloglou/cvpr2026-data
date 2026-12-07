@@ -2,7 +2,7 @@ This release is licensed per artifact family, as RELEASE.json records under fami
 
 ## CC-BY-4.0
 
-Families: reader_catalog.
+Families: analysis_reports, reader_catalog.
 
 License text: https://spdx.org/licenses/CC-BY-4.0.html
 
@@ -35,3 +35,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## as stated at the source (per item in each folder's index.jsonl)
+
+Families: redistributed_papers.
+
+License text: https://spdx.org/licenses/as stated at the source (per item in each folder's index.jsonl).html

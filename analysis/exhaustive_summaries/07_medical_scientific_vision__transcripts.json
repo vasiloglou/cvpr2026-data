@@ -1,0 +1,487 @@
+{
+"analysis_feed": {
+"representative_examples": [
+"CURE and MEDIC for hallucination mitigation and temporal reasoning in VLMs.",
+"COSMIC and TRIDENT for simulating cellular morphology from transcriptomics.",
+"DARK for causal debiasing in chest X-rays.",
+"MP2Gene for predicting spatial gene expression from histology.",
+"Lab OS for agentic, XR-guided physical lab execution.",
+"BHCast and physics-informed neural fields for astrophysics reconstruction."
+],
+"risks_or_caveats": [
+"VLMs are highly susceptible to expert pressure (sycophancy) and hallucination, making them dangerous if deployed without strict safety guardrails like the Clinical Safety Index.",
+"High risk of models learning spurious correlations (e.g., surgical clips mistaken for disease).",
+"The 'invisible gorilla effect' in OOD detection shows that models can miss unexpected findings in clinical settings.",
+"The reproducibility crisis in physical sciences limiting the verification of AI-generated hypotheses."
+],
+"what_to_emphasize": [
+"The transition of medical VLMs from descriptive captioning to actionable, temporally-reasoning clinical intelligence.",
+"The critical focus on pediatric AI and the dangers of applying adult-trained models to children.",
+"The rapid acceleration of programmable biology, 'AI Virtual Cells', and generative AI for molecular design.",
+"The expansion of CV4Science into astrophysics, climate modeling, and ecology, emphasizing physics-informed architectures."
+]
+},
+"category": "transcripts",
+"chunk_count": 3,
+"chunk_summaries": [
+{
+"analysis_feed": {
+"representative_examples": [
+"SleepFM for multi-organ physiological data prediction.",
+"TRIDENT and COSMIC for 'AI Virtual Cells' and morphological simulation.",
+"DARK for causal debiasing in chest X-rays.",
+"Physics-informed neural fields for 3D solar reconstruction."
+],
+"risks_or_caveats": [
+"High risk of models learning spurious correlations (e.g., surgical clips mistaken for disease).",
+"The reproducibility crisis in physical sciences limiting the verification of AI-generated hypotheses.",
+"The challenge of missing modalities in real-world clinical deployment."
+],
+"what_to_emphasize": [
+"The shift from predictive to generative and causal models in biomedicine (e.g., simulating drug effects, debiasing X-rays).",
+"The emergence of 'AI Co-Scientists' and agentic workflows that combine digital reasoning with physical lab execution (Lab OS, CRISPR GPT).",
+"The use of computer vision as a rigorous statistical measurement tool in the natural sciences."
+]
+},
+"category": "transcripts",
+"chunk_count": 3,
+"chunk_index": 1,
+"key_points": [
+"Multimodal foundation models are being tailored for specific medical and scientific domains, including SleepFM for multi-organ physiological data and LEMON for surgical vision.",
+"Generative AI is simulating complex biological processes, with models like COSMIC and TRIDENT predicting cellular morphology changes from transcriptomic and drug perturbation data.",
+"Causal inference and counterfactual reasoning (e.g., the DARK framework) are being deployed to mitigate spurious correlations and confounders in clinical imaging, such as chest X-rays.",
+"Hierarchical and multi-scale architectures (e.g., MLLM HWSI, MDCS Moame) are addressing the gigapixel resolution challenges of Whole Slide Images (WSI) by aligning local cellular features with global tissue architecture and genomic data.",
+"AI agents and 'Virtual Biotech' systems are automating scientific workflows, from target discovery to clinical trial curation, while embodied AI and XR systems (Lab OS) assist humans in physical lab environments to improve reproducibility.",
+"Computer vision serves as a critical measurement tool in the natural sciences, enabling statistical estimation of bird migration from weather radars and 3D reconstruction of the solar atmosphere using physics-informed neural fields.",
+"Robustness to missing modalities in clinical settings is being addressed through factorized context aggregation, allowing models to retrieve auxiliary information (like genomics) when only histology is available at inference."
+],
+"narrative": "The intersection of computer vision and the sciences is undergoing a profound transformation, driven by the integration of multimodal foundation models, generative AI, and causal reasoning. In the biomedical sphere, researchers are moving beyond simple classification to model complex, multi-scale biological systems. Frameworks like COSMIC and TRIDENT bridge the gap between transcriptomics and cellular morphology, enabling 'AI Virtual Cells' that simulate the effects of drug and genetic perturbations. This predictive capability is augmented by agentic systems, such as CRISPR GPT and Virtual Biotech, which automate experimental design and synthesize vast amounts of clinical and genomic data to accelerate drug discovery.\n\nIn clinical diagnostics, the focus has shifted heavily toward trustworthiness, robustness, and handling real-world data imperfections. Models frequently encounter missing modalities or domain shifts; to combat this, techniques like factorized context aggregation retrieve missing genomic or pathology report data to bolster histology-based predictions. Furthermore, the reliance of deep learning models on spurious correlations\u2014such as confusing a pacemaker with a pathology in a chest X-ray\u2014is being actively dismantled using causal inference frameworks like DARK, which decouple pathological co-occurrences from non-pathological confounders. The sheer scale of medical data, particularly gigapixel Whole Slide Images (WSI), is being managed through hierarchical models (MLLM HWSI) that process visual information from the cellular to the tissue level, aligning it with pathological language to provide evidence-grounded reasoning.\n\nBeyond medicine, computer vision is proving indispensable as a scientific measurement tool. In ecology, models analyze decades of weather radar data to track bird migration and phenology, utilizing active testing and statistical estimation to provide accurate counts with confidence intervals. In astrophysics, physics-informed neural fields are reconstructing the 3D dynamics of the solar atmosphere and heliosphere from sparse 2D satellite observations. Finally, to address the pervasive reproducibility crisis in science, embodied AI and XR systems like Lab OS are being deployed in physical laboratories, guiding human researchers through complex protocols and ensuring that experimental workflows are digitally verifiable.",
+"notable_evidence": [
+{
+"claim": "MicroFM uses physics-guided flow matching for isotropic 3D fluorescence microscopy reconstruction.",
+"source_labels": [
+"event_media_caption:-e9MDaVTHUw"
+],
+"unit_ids": [
+"event_media_caption:-e9MDaVTHUw:segment:00000",
+"event_media_caption:-e9MDaVTHUw:segment:00002"
+]
+},
+{
+"claim": "COSMIC is a cross-modal generative diffusion model linking single-cell transcriptomics and cellular morphology.",
+"source_labels": [
+"talk_003"
+],
+"unit_ids": [
+"event_media_caption:-s6XvBVlRUU:segment:00004",
+"event_media_caption:-s6XvBVlRUU:segment:00005"
+]
+},
+{
+"claim": "TRIDENT models the full perturbation-RNA-morphology pathway for drug discovery.",
+"source_labels": [
+"event_media_caption:3YFNrGNnz4g"
+],
+"unit_ids": [
+"event_media_caption:3YFNrGNnz4g:segment:00000",
+"event_media_caption:3YFNrGNnz4g:segment:00001"
+]
+},
+{
+"claim": "SleepFM integrates EEG, EKG, and EMG signals to predict risks for over 100 diseases.",
+"source_labels": [
+"talk_005"
+],
+"unit_ids": [
+"event_media_caption:-s6XvBVlRUU:segment:00036",
+"event_media_caption:-s6XvBVlRUU:segment:00037",
+"event_media_caption:-s6XvBVlRUU:segment:00040"
+]
+},
+{
+"claim": "Lab OS uses XR smart glasses and multimodal AI to guide humans in physical science labs, addressing the 70% irreproducibility rate in biomedical papers.",
+"source_labels": [
+"talk_006",
+"event_media_caption:8FIVdGMN67A"
+],
+"unit_ids": [
+"event_media_caption:-s6XvBVlRUU:segment:00057",
+"event_media_caption:-s6XvBVlRUU:segment:00058",
+"event_media_caption:-s6XvBVlRUU:segment:00059",
+"event_media_caption:8FIVdGMN67A:segment:00056",
+"event_media_caption:8FIVdGMN67A:segment:00057"
+]
+},
+{
+"claim": "The DARK framework uses counterfactual reasoning to debias chest X-ray classification from confounders like pacemakers.",
+"source_labels": [
+"event_media_caption:8AC2roAq1I8"
+],
+"unit_ids": [
+"event_media_caption:8AC2roAq1I8:segment:00000",
+"event_media_caption:8AC2roAq1I8:segment:00003",
+"event_media_caption:8AC2roAq1I8:segment:00004"
+]
+},
+{
+"claim": "MLLM HWSI hierarchically decomposes gigapixel WSIs into cells, patches, and regions, aligning them with pathology reports.",
+"source_labels": [
+"event_media_caption:7N0TG8naav0"
+],
+"unit_ids": [
+"event_media_caption:7N0TG8naav0:segment:00000",
+"event_media_caption:7N0TG8naav0:segment:00001",
+"event_media_caption:7N0TG8naav0:segment:00003"
+]
+},
+{
+"claim": "Physics-Informed Neural Fields reconstruct the 3D solar atmosphere and heliosphere from sparse satellite views.",
+"source_labels": [
+"talk_003"
+],
+"unit_ids": [
+"event_media_caption:3yHWeFwZ5NE:segment:00036",
+"event_media_caption:3yHWeFwZ5NE:segment:00037",
+"event_media_caption:3yHWeFwZ5NE:segment:00040"
+]
+}
+],
+"open_questions": [
+"How can multimodal foundation models be effectively trained and aligned in low-data regimes, which are common in specialized scientific and medical domains?",
+"What are the best methods for integrating highly heterogeneous data types, such as gigapixel images and high-dimensional genomic profiles, without losing fine-grained semantic details?",
+"How can AI systems reliably detect and correct their own reliance on spurious visual evidence in high-stakes clinical settings?",
+"Can embodied AI and XR systems be scaled across diverse scientific disciplines to standardize and verify complex experimental workflows?"
+],
+"summary": "The transcripts reveal a massive surge in the application of multimodal foundation models, generative AI, and causal reasoning to medical, biomedical, and scientific vision tasks. Key advancements include the development of specialized foundation models for diverse modalities, such as SleepFM for physiological signals, LEMON for surgical video, and SpaceLava for aerospace imagery. In cellular biology and drug discovery, generative frameworks like COSMIC, TRIDENT, and CellFlux simulate morphological changes from genetic or chemical perturbations, while AI agents (e.g., CRISPR GPT, Virtual Biotech) automate experimental design and clinical trial analysis. To address the reproducibility crisis and bridge the gap between digital reasoning and physical experimentation, systems like Lab OS employ XR smart glasses to guide human scientists. In clinical diagnostics, researchers are tackling domain shifts, missing modalities, and spurious correlations using causal inference (e.g., the DARK framework for chest X-rays), hierarchical alignment (MLLM HWSI for whole-slide images), and unsupervised domain adaptation (SHAPE). Furthermore, computer vision is increasingly utilized as a precise scientific measurement tool across disciplines ranging from ornithology (radar-based bird migration tracking) to astrophysics (physics-informed neural fields for solar reconstruction).",
+"tensions_or_contrasts": [
+"The push for massive, general-purpose foundation models versus the need for highly specialized, task-specific models (e.g., MambaLite U-Net for efficient skin lesion segmentation) that can run on edge devices.",
+"The reliance on purely observational data (which often leads models to learn spurious correlations) versus the necessity of causal inference and counterfactual reasoning to isolate true pathological signals.",
+"The gap between digital AI capabilities (hypothesis generation) and physical experimental verification, highlighting the messy, unstructured nature of real-world laboratories compared to clean datasets.",
+"The trade-off between automated AI labeling and the need for rigorous, human-in-the-loop statistical estimation to guarantee measurement accuracy in scientific domains like ecology."
+],
+"topic_id": "07_medical_scientific_vision",
+"unit_count": 231
+},
+{
+"analysis_feed": {
+"representative_examples": [
+"Proto-Agent for auditable, privacy-aware clinical reporting.",
+"Latent X2 for zero-shot drug-like antibody design.",
+"BrainCodec for cross-subject fMRI decoding without retraining."
+],
+"risks_or_caveats": [
+"The 'invisible gorilla effect' in OOD detection shows that models can miss unexpected findings in clinical settings.",
+"VLMs are highly susceptible to expert pressure and hallucination, making them dangerous if deployed without strict safety guardrails.",
+"Generative molecular designs still face significant hurdles in predicting in-vivo toxicity and complex systems biology interactions."
+],
+"what_to_emphasize": [
+"The shift from static medical image analysis to longitudinal, temporal, and interactive reasoning (e.g., MEDIC, TALAA).",
+"The critical evaluation of VLM safety in medicine, specifically the introduction of the Clinical Safety Index and the finding that current models fail stress tests.",
+"The rapid acceleration of programmable biology and generative AI for molecular design."
+]
+},
+"category": "transcripts",
+"chunk_count": 3,
+"chunk_index": 2,
+"key_points": [
+"Medical VLMs are advancing towards clinical intelligence with models like MEDIC and CURE focusing on temporal reasoning, anatomical grounding, and reducing hallucinations.",
+"Trustworthiness and safety in medical AI are being rigorously quantified using metrics like the Clinical Safety Index (CSI) and conformal uncertainty frameworks (LATA).",
+"Surgical video analysis is tackling long-context challenges, skill assessment, and retained object detection, supported by large-scale datasets like MediBench and the PHAROS AI Factory.",
+"3D and multiresolution architectures, including Surgical Gaussian Surfels and MoveIt, are improving the reconstruction and segmentation of complex biological structures.",
+"Brain decoding and neuroimaging benefit from cross-subject meta-learning (BrainCodec) and cross-modal distillation (MRI to PET for amyloid-beta detection).",
+"Generative AI is revolutionizing programmable biology, enabling zero-shot drug-like antibody design and molecular simulation at unprecedented scales.",
+"Advanced architectures like Mamba (GeoSamba, MDCS) and Mixture of Experts (SigMo, NASTO) are being adapted for efficient and robust medical image segmentation and scientific computation."
+],
+"narrative": "The integration of AI into medical and scientific vision has moved beyond basic classification and segmentation towards complex reasoning, generative design, and clinical deployment. A central tension in this transition is the reliability of large vision-language models (VLMs). While models like GPT-4o and Med-Gemini show promise, they are prone to hallucinations and 'retrieval sycophancy' under clinical pressure. To combat this, researchers are developing specialized frameworks such as CURE for curriculum-guided anatomic grounding, MEDIC for temporal disease progression tracking, and Proto-Agent for privacy-preserving, neurosymbolic report generation. Safety is being formalized through metrics like the Clinical Safety Index (CSI) and conformal prediction methods (LATA) that provide guaranteed uncertainty bounds without retraining.\n\nIn the surgical domain, the focus has shifted to long-video understanding and real-time 3D reconstruction. The Surgical Data Science Challenge for detecting retained objects highlights the need for models that can maintain context over hours of footage, while Surgical Gaussian Surfels enable real-time rendering of deformable tissues. Simultaneously, AI is accelerating fundamental scientific discovery. In structural biology, generative models are designing novel antibodies and cyclic peptides from scratch, moving biology towards an engineering discipline. Cryo-EM and fMRI analysis are benefiting from unified encoding-decoding frameworks and meta-learning, allowing for cross-subject brain decoding and high-fidelity molecular reconstruction. Across all these domains, the overarching goal is to build systems that are not only highly accurate but also interpretable, fair, and robust to the inevitable distribution shifts of real-world clinical and scientific environments.",
+"notable_evidence": [
+{
+"claim": "CURE reduces abnormality hallucinations by 67% relatively on average across six anatomical locations.",
+"source_labels": [
+"talk_001"
+],
+"unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:OlVWN0qhFhs:segment:00004",
+"event_media_caption:yt-organizer-channels-20260917-caption:OlVWN0qhFhs:segment:00005"
+]
+},
+{
+"claim": "AlphaFold achieved 1 angstrom RMSD across the held out set of targets... even the second best entry was at 3 RMSD.",
+"source_labels": [
+"talk_001"
+],
+"unit_ids": [
+"event_media_caption:r7-caption-recovery:bG9HsN4cx7w:segment:00008"
+]
+},
+{
+"claim": "Surgical Gaussian Surfels enables highly accurate real-time surgical scene rendering using Gaussian Splatting.",
+"source_labels": [
+"talk_004"
+],
+"unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:TMYRyenVdtg:segment:00027",
+"event_media_caption:yt-organizer-channels-20260917-caption:TMYRyenVdtg:segment:00031"
+]
+},
+{
+"claim": "BrainCodec achieves strong retrieval performance without additional training, generalizing across subjects and scanners.",
+"source_labels": [
+"talk_000"
+],
+"unit_ids": [
+"event_media_caption:r6-asr-fallback:mWFd_OKHCSs:segment:00000",
+"event_media_caption:r6-asr-fallback:mWFd_OKHCSs:segment:00001"
+]
+},
+{
+"claim": "When evaluated on the Clinical Safety Index (CSI), every tested medical VLM landed in the risky zone, indicating current models are not safe for deployment.",
+"source_labels": [
+"talk_000"
+],
+"unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:QSHQpBqMH5Y:segment:00001",
+"event_media_caption:yt-organizer-channels-20260917-caption:QSHQpBqMH5Y:segment:00002"
+]
+}
+],
+"open_questions": [
+"How can medical VLMs be effectively trained to handle longitudinal data and temporal reasoning without massive computational overhead?",
+"What are the best strategies for integrating multi-omics data (genomics, pathology, imaging) into unified predictive models for personalized medicine?",
+"How can we bridge the gap between in-silico molecular design and in-vivo clinical success, particularly regarding toxicity and human drug response?",
+"Can we develop standardized, universally accepted metrics for clinical AI safety that account for both diagnostic accuracy and interpretability?"
+],
+"summary": "The chunk highlights a massive expansion of foundation models, Vision-Language Models (VLMs), and generative AI into medical, biomedical, and scientific domains. A major focus is on making medical VLMs clinically safe, trustworthy, and grounded, with frameworks like CURE, MEDIC, and Proto-Agent addressing hallucination, temporal reasoning, and privacy-aware report generation. Surgical data science sees significant advancements through long-video analysis, surgical skill assessment, and novel 3D representations like Surgical Gaussian Surfels. In biomedical imaging, techniques like CryoDirect and CreoKraken push the boundaries of cryo-EM/ET reconstruction, while models like BrainCodec and NeuralFlow advance fMRI brain decoding. Furthermore, the integration of AI into scientific discovery is exemplified by programmable biology for molecular design (e.g., antibody generation) and quantum-centric supercomputing. Trustworthiness remains a critical cross-cutting theme, with rigorous evaluations of Out-of-Distribution (OOD) detection, conformal uncertainty (LATA), and fairness (FairLava) ensuring models are robust for real-world clinical deployment.",
+"tensions_or_contrasts": [
+"The trade-off between the broad capabilities of general-purpose VLMs and the strict safety, privacy, and grounding requirements of clinical environments.",
+"The tension between using large-scale synthetic data or foundation models versus the need for highly specialized, expert-annotated datasets (e.g., in surgical video analysis).",
+"The conflict between model confidence and actual reliability, where models may confidently hallucinate or succumb to user pressure (sycophancy) rather than maintaining correct diagnoses."
+],
+"topic_id": "07_medical_scientific_vision",
+"unit_count": 346
+},
+{
+"analysis_feed": {
+"representative_examples": [
+"CURE and APO for reducing hallucinations in radiology report generation.",
+"Oscar-SAC and R2-Seg for training-free out-of-distribution tumor segmentation.",
+"MP2Gene and FEAST for predicting spatial gene expression from histology.",
+"BHCast for unlocking black hole plasma dynamics from blurry images.",
+"CryoSENSE for compressive sensing in cryo-EM."
+],
+"risks_or_caveats": [
+"Over-reliance on automated metrics (e.g., BLEU, ROUGE) that fail to capture catastrophic clinical errors in generated reports.",
+"The risk of catastrophic forgetting when continually adapting models to new hospital domains or sequential data streams.",
+"The potential for AI models to confidently hallucinate abnormalities or miss critical findings under domain shift, necessitating rigorous uncertainty calibration.",
+"The danger of ignoring biological or physical constraints, leading to models that produce visually plausible but scientifically invalid results."
+],
+"what_to_emphasize": [
+"The transition of medical VLMs from descriptive captioning to actionable clinical intelligence, including temporal reasoning and hallucination mitigation.",
+"The critical focus on pediatric AI and the dangers of applying adult-trained models to children.",
+"The integration of computational pathology with spatial transcriptomics to bridge morphology and molecular biology.",
+"The expansion of CV4Science into astrophysics, climate modeling, and structural biology."
+]
+},
+"category": "transcripts",
+"chunk_count": 3,
+"chunk_index": 3,
+"key_points": [
+"Medical VLMs are advancing toward \"clinical intelligence\" by incorporating temporal reasoning, spatial grounding, and hallucination mitigation (e.g., Medic-AD, CURE, BioPrompt).",
+"Out-of-distribution generalization and test-time adaptation are critical for deploying medical segmentation models across diverse hospital settings without catastrophic forgetting (e.g., Oscar-SAC, R2-Seg, SPEGC).",
+"Computational pathology is fusing with genomics to predict spatial transcriptomics and patient survival directly from routine H&E slides, utilizing hierarchical and hyperbolic modeling (e.g., H squared SURV, MP2Gene).",
+"Pediatric AI faces severe data scarcity and domain shift challenges, as models trained on adult data frequently fail on children's scans, driving the need for specialized datasets and federated learning.",
+"Scientific vision applications are leveraging deep learning for complex physical and biological systems, including cryo-EM protein reconstruction, dark matter mapping, and climate weather emulation.",
+"Reinforcement learning and agentic frameworks (e.g., IBISAgent, MedGRPO, MorphSeek) are being adapted for medical tasks to optimize complex workflows like fine-grained segmentation and multi-dataset video understanding."
+],
+"narrative": "The intersection of computer vision with medical and scientific domains at CVPR 2026 is characterized by a maturation from isolated predictive tasks to holistic, workflow-integrated systems. In the medical sphere, the deployment of Vision-Language Models (VLMs) has exposed critical vulnerabilities, particularly regarding clinical hallucinations and overconfidence. To address this, researchers are developing sophisticated alignment and calibration techniques. Frameworks like CURE and APO utilize curriculum learning and automatic preference optimization to ground radiology reports in anatomical reality, while LATA introduces conformal uncertainty to provide reliable, set-valued predictions under domain shift. Furthermore, models like Medic-AD and BioPrompt are pushing VLMs to perform temporal reasoning, tracking disease evolution across longitudinal scans rather than analyzing single images in isolation.\n\nIn computational pathology, the focus has shifted toward uncovering the molecular mechanisms underlying tissue morphology. Methods such as MP2Gene and FEAST demonstrate the ability to predict spatial transcriptomics directly from routine H&E images, effectively bridging the gap between low-cost histology and expensive molecular profiling. This is complemented by advanced survival prediction models like H squared SURV, which leverage hyperbolic geometry to preserve the inherent hierarchical structure of multimodal medical data.\n\nA significant theme this year is the critical evaluation of AI in pediatric care. Keynotes and panels highlighted that children represent a severe distribution shift from the adult populations typically used to train foundation models. This discrepancy leads to dangerous misdiagnoses, such as misinterpreting normal infant thymus shadows as pneumonia. Addressing this requires not only new benchmarks like RDFace for rare pediatric diseases but also collaborative, privacy-preserving learning paradigms to overcome extreme data scarcity.\n\nBeyond medicine, \"CV4Science\" is demonstrating profound impact across the physical and natural sciences. In astrophysics, frameworks like BHCast and novel generative sampling methods are reconstructing black hole plasma dynamics and 3D dark matter structures from sparse, noisy observations. In structural biology, CryoSENSE and CryoHype are revolutionizing cryo-electron microscopy by enabling compressive sensing and capturing large-scale compositional heterogeneity. Meanwhile, in climate science, researchers are utilizing training dynamics and explainable AI to understand how weather emulators learn\u2014and sometimes catastrophically forget\u2014extreme events like atmospheric rivers and hurricanes. Across all these disciplines, the overarching goal is to build vision systems that respect physical laws, provide calibrated uncertainty, and deliver actionable insights for scientific discovery and clinical care.",
+"notable_evidence": [
+{
+"claim": "Grounded medical VLMs can hallucinate abnormalities, which can be mitigated by curriculum-guided multitask training that includes normal anatomy grounding.",
+"source_labels": [
+"CURE: Curriculum Guided Multitask Training for Reliable Anatomic Grounded Report Generation"
+],
+"unit_ids": [
+"00646",
+"00647",
+"00648",
+"00649"
+]
+},
+{
+"claim": "Adult-trained medical vision models frequently fail when applied to pediatric patients due to significant morphological and developmental distribution shifts.",
+"source_labels": [
+"Do our vision systems actually work for children?",
+"The Silo in the Clinic: Can AI Agents Support Pediatric Care and Child Psychology?"
+],
+"unit_ids": [
+"00596",
+"00604"
+]
+},
+{
+"claim": "Spatial transcriptomics can be accurately predicted from routine H&E histology images by modeling high-order multi-cell interactions.",
+"source_labels": [
+"MP2Gene: predicting spatial transcriptomics from histology images via high order multi-cell interaction modeling"
+],
+"unit_ids": [
+"00685",
+"00686"
+]
+},
+{
+"claim": "Conformal prediction techniques can adapt zero-shot medical VLMs to test data while preserving uncertainty guarantees without fine-tuning model weights.",
+"source_labels": [
+"LATA: Laplacian Assisted Transductive Adaptation for Conformal Uncertainty in Medical VLMs"
+],
+"unit_ids": [
+"00659",
+"00660",
+"00661"
+]
+},
+{
+"claim": "Training dynamics and checkpoint analysis can reveal catastrophic forgetting of extreme weather events in AI climate emulators.",
+"source_labels": [
+"Using Training Dynamics for Explainable AI in Climate Science"
+],
+"unit_ids": [
+"00639",
+"00640",
+"00641",
+"00642"
+]
+}
+],
+"open_questions": [
+"How can medical VLMs be reliably evaluated for clinical faithfulness and reasoning, rather than just lexical similarity to ground-truth reports?",
+"What are the most effective strategies for adapting foundation models to handle the extreme data scarcity and long-tail distributions inherent in rare diseases and pediatric care?",
+"How can we build robust 'world models' for medical imaging that inherently understand 3D anatomy and temporal disease progression from 2D scans?",
+"In scientific vision, how can models be constrained by physical laws (e.g., thermodynamics, fluid dynamics) without sacrificing the flexibility and performance of deep learning architectures?"
+],
+"summary": "The CVPR 2026 proceedings on Medical, Biomedical, and Scientific Vision highlight a massive shift towards clinically grounded, multimodal foundation models and rigorous scientific discovery. In medical imaging, researchers are moving beyond basic recognition to tackle complex clinical workflows, emphasizing temporal reasoning, out-of-distribution generalization, and the reduction of hallucinations in Vision-Language Models (VLMs) through techniques like conformal uncertainty (LATA), automatic preference optimization (APO), and curriculum-guided training (CURE). Computational pathology is increasingly integrated with genomics, with models like GeneVAR and MP2Gene bridging the gap between histology and spatial transcriptomics. Pediatric AI has emerged as a critical subfield, exposing severe distribution shifts when adult-trained models are applied to children, necessitating specialized benchmarks and privacy-preserving federated learning. Concurrently, \"CV4Science\" is expanding rapidly, applying advanced generative and 3D reconstruction techniques to diverse domains including astrophysics (black hole plasma dynamics, dark matter mapping), climate science (weather emulators), and structural biology (cryo-EM reconstruction). Across all these domains, there is a unified push for models that are not only accurate but also interpretable, physically consistent, and capable of handling extreme data scarcity and domain shifts.",
+"tensions_or_contrasts": [
+"The push for massive, generalist medical foundation models versus the clinical necessity for highly specialized, domain-adapted models that respect local hospital distributions and rare diseases.",
+"The trade-off between the expressivity of complex 3D/multimodal architectures and the strict computational and memory constraints required for real-time clinical deployment (e.g., portable ultrasound devices).",
+"The conflict between the need for large-scale pediatric data to train robust models and the stringent privacy and ethical regulations that restrict data sharing for vulnerable populations.",
+"The discrepancy between high performance on standard pixel-level metrics (like Dice or IoU) and actual clinical utility or topological correctness, prompting the development of new metrics like PRScore and SCNP."
+],
+"topic_id": "07_medical_scientific_vision",
+"unit_count": 214
+}
+],
+"generated_at": "2026-09-22T04:51:05Z",
+"input_chars": 3777451,
+"input_sha256": "2469bc1f65ebe67e30a40d5c3481d66c67af365f71ce63b0924877e159074547",
+"input_tokens": 997915,
+"key_points": [
+"Medical VLMs are transitioning to 'clinical intelligence' by incorporating temporal reasoning, anatomical grounding, and hallucination mitigation (e.g., CURE, MEDIC).",
+"Clinical safety and trustworthiness are being rigorously quantified using new metrics like the Clinical Safety Index (CSI) and conformal uncertainty frameworks (LATA).",
+"Pediatric AI faces severe data scarcity and domain shift challenges, as models trained on adult data frequently misdiagnose children due to developmental and morphological differences.",
+"Generative AI is driving programmable biology, enabling zero-shot drug-like antibody design and simulating cellular morphology changes from transcriptomic data (COSMIC, TRIDENT).",
+"Computational pathology is bridging morphology and molecular biology, using hierarchical models to predict spatial gene expression directly from routine H&E slides (MP2Gene, MLLM HWSI).",
+"Causal inference and counterfactual reasoning (e.g., the DARK framework) are being deployed to decouple true pathological signals from spurious correlations (like surgical clips) in clinical imaging.",
+"CV4Science is leveraging deep learning for complex physical systems, including 3D solar reconstruction, black hole plasma dynamics, and climate weather emulation, while embodied AI (Lab OS) assists in physical lab reproducibility."
+],
+"markdown_sha256": "fc406bd3ff13d6c52401e3e8a1c32e23eab3d9f89c2ee74c045061893fb7b923",
+"mode": "live",
+"model": "gemini-3.1-pro-preview",
+"narrative": "The intersection of computer vision and the sciences is maturing from isolated predictive tasks to holistic, workflow-integrated systems capable of complex reasoning. In the clinical sphere, the deployment of large Vision-Language Models (VLMs) has exposed critical vulnerabilities, particularly regarding clinical hallucinations, retrieval sycophancy, and overconfidence. To combat this, researchers are shifting focus toward safety and trustworthiness. Frameworks like CURE utilize curriculum-guided training to ground radiology reports in anatomical reality, while causal inference models like DARK actively dismantle spurious correlations\u2014such as confusing a pacemaker with a pathology in a chest X-ray. Furthermore, a glaring gap has been identified in pediatric AI: models trained on adult data frequently fail on children due to significant morphological shifts, necessitating specialized benchmarks and federated learning to handle extreme data scarcity.\n\nIn the biomedical and biological domains, generative AI is moving biology toward an engineering discipline. Researchers are building 'AI Virtual Cells' using frameworks like COSMIC and TRIDENT, which bridge the gap between transcriptomics and cellular morphology to simulate the effects of drug and genetic perturbations. This is complemented by advances in computational pathology, where models like MP2Gene predict spatial transcriptomics directly from low-cost H&E histology, effectively fusing morphological and molecular data. Simultaneously, generative models are designing novel antibodies and cyclic peptides from scratch, accelerating drug discovery pipelines.\n\nBeyond medicine, 'CV4Science' is demonstrating profound impact across the physical and natural sciences. Computer vision is proving indispensable as a rigorous statistical measurement tool, from tracking bird migration using decades of weather radar data to reconstructing the 3D dynamics of the solar atmosphere and black hole plasma using physics-informed neural fields. To address the pervasive reproducibility crisis in the physical sciences, embodied AI and XR systems like Lab OS are being deployed in laboratories, guiding human researchers through complex protocols and ensuring that AI-generated hypotheses can be digitally verified in messy, real-world environments.",
+"notable_evidence": [
+{
+"claim": "CURE reduces abnormality hallucinations by 67% relatively on average across six anatomical locations by using curriculum-guided multitask training.",
+"source_labels": [
+"talk_001",
+"CURE: Curriculum Guided Multitask Training for Reliable Anatomic Grounded Report Generation"
+],
+"unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:OlVWN0qhFhs:segment:00004",
+"event_media_caption:yt-organizer-channels-20260917-caption:OlVWN0qhFhs:segment:00005",
+"00646",
+"00647"
+]
+},
+{
+"claim": "When evaluated on the Clinical Safety Index (CSI), every tested medical VLM landed in the risky zone, indicating current models are not safe for deployment.",
+"source_labels": [
+"talk_000"
+],
+"unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:QSHQpBqMH5Y:segment:00001",
+"event_media_caption:yt-organizer-channels-20260917-caption:QSHQpBqMH5Y:segment:00002"
+]
+},
+{
+"claim": "Adult-trained medical vision models frequently fail when applied to pediatric patients due to significant morphological and developmental distribution shifts.",
+"source_labels": [
+"Do our vision systems actually work for children?",
+"The Silo in the Clinic: Can AI Agents Support Pediatric Care and Child Psychology?"
+],
+"unit_ids": [
+"00596",
+"00604"
+]
+},
+{
+"claim": "COSMIC is a cross-modal generative diffusion model linking single-cell transcriptomics and cellular morphology.",
+"source_labels": [
+"talk_003"
+],
+"unit_ids": [
+"event_media_caption:-s6XvBVlRUU:segment:00004",
+"event_media_caption:-s6XvBVlRUU:segment:00005"
+]
+},
+{
+"claim": "The DARK framework uses counterfactual reasoning to debias chest X-ray classification from confounders like pacemakers.",
+"source_labels": [
+"event_media_caption:8AC2roAq1I8"
+],
+"unit_ids": [
+"event_media_caption:8AC2roAq1I8:segment:00000",
+"event_media_caption:8AC2roAq1I8:segment:00003"
+]
+},
+{
+"claim": "Spatial transcriptomics can be accurately predicted from routine H&E histology images by modeling high-order multi-cell interactions.",
+"source_labels": [
+"MP2Gene: predicting spatial transcriptomics from histology images via high order multi-cell interaction modeling"
+],
+"unit_ids": [
+"00685",
+"00686"
+]
+},
+{
+"claim": "Lab OS uses XR smart glasses and multimodal AI to guide humans in physical science labs, addressing the 70% irreproducibility rate in biomedical papers.",
+"source_labels": [
+"talk_006",
+"event_media_caption:8FIVdGMN67A"
+],
+"unit_ids": [
+"event_media_caption:-s6XvBVlRUU:segment:00057",
+"event_media_caption:-s6XvBVlRUU:segment:00058",
+"event_media_caption:8FIVdGMN67A:segment:00056"
+]
+}
+],
+"open_questions": [
+"How can medical VLMs be effectively trained and aligned in low-data regimes, such as pediatric care and rare diseases, without catastrophic forgetting?",
+"What are the best methods for integrating highly heterogeneous multi-omics data (gigapixel images, high-dimensional genomic profiles) without losing fine-grained semantic details?",
+"How can AI systems reliably detect and correct their own reliance on spurious visual evidence or user sycophancy in high-stakes clinical settings?",
+"In scientific vision, how can models be constrained by physical laws (e.g., thermodynamics, fluid dynamics) without sacrificing the flexibility and performance of deep learning architectures?"
+],
+"owner_id": "analysis.exhaustive_topic_summarization",
+"provider": "gemini",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"summary": "The integration of AI into medical, biomedical, and scientific vision is undergoing a profound shift from static, predictive image analysis to generative, causal, and temporally reasoning systems. Multimodal foundation models and Vision-Language Models (VLMs) are advancing toward 'clinical intelligence' but face critical hurdles regarding safety, hallucinations, and out-of-distribution generalization, prompting the development of frameworks like CURE, DARK, and conformal uncertainty metrics (LATA). A major emerging concern is the pediatric AI gap, where adult-trained models catastrophically fail on children's scans due to severe domain shifts. Concurrently, generative AI is revolutionizing programmable biology and drug discovery through models like COSMIC, TRIDENT, and AlphaFold, while computational pathology increasingly fuses with genomics (e.g., MP2Gene) to predict spatial transcriptomics from routine histology. Beyond medicine, 'CV4Science' is expanding rapidly, utilizing physics-informed neural fields, agentic workflows (Lab OS), and advanced 3D reconstruction to tackle complex challenges in astrophysics, climate modeling, and ecology, ultimately striving for models that respect physical laws and ensure real-world reproducibility.",
+"tensions_or_contrasts": [
+"The push for massive, general-purpose VLMs versus the strict safety, privacy, and grounding requirements of clinical environments.",
+"The reliance on purely observational data (leading to spurious correlations) versus the necessity of causal inference and counterfactual reasoning to isolate true pathological signals.",
+"The assumption that adult-trained foundation models generalize universally versus the clinical reality of severe domain shifts in pediatric and rare-disease populations.",
+"The gap between digital AI capabilities (in-silico hypothesis generation) and physical experimental verification, highlighting the messy, unstructured nature of real-world laboratories.",
+"The trade-off between the expressivity of complex 3D/multimodal architectures and the strict computational constraints required for real-time clinical deployment at the edge."
+],
+"title": "Medical, Biomedical, and Scientific Vision",
+"topic_id": "07_medical_scientific_vision",
+"unit_count": 791
+}

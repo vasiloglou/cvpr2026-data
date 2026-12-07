@@ -1,0 +1,135 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 1,
+"program_tier": 10,
+"talk_corroborated": 2
+}
+},
+"generated_at": "2026-09-23T20:01:02Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"3d reconstruction",
+"reconstruction",
+"geometry",
+"and spatial intelligence",
+"and",
+"spatial",
+"intelligence",
+"03 3d spatial geometry",
+"cvpr 2026 gaussian splatting 3d reconstruction advances",
+"cvpr",
+"gaussian",
+"splatting",
+"advances",
+"cvpr 2026 novel view synthesis open-world 3d scene understanding",
+"novel",
+"view",
+"synthesis",
+"open-world",
+"scene",
+"understanding",
+"cvpr 2026 multimodal spatial intelligence and 4d dynamic world modeling",
+"multimodal",
+"dynamic",
+"world",
+"modeling"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 1048,
+"transcript_segment": 2969
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:HGlyA8DCPKU:segment:00003",
+"event_media_caption:2tY78O-CuWY:segment:00028",
+"event_media_caption:yt-organizer-channels-20260917-caption:rKv2SE4tP60:segment:00002",
+"event_media_caption:yt-site-backlog-20260917-gemini:HCMCeYEKZoI:segment:00000",
+"event_media_caption:yt-cjk-english-20260918-gemini:KyXkcofqBCI:segment:00000",
+"event_media_caption:97unJoMc6jw:segment:00068",
+"event_media_caption:r7-caption-recovery:BlpfO9nNpHU:segment:00000",
+"event_media_caption:yt-site-backlog-20260917-gemini:EQUhKdAsIOU:segment:00000",
+"event_media_caption:6ds-mz4DeaA:segment:00009",
+"event_media_caption:yt-organizer-channels-20260917-caption:iNh4LRrXfsc:segment:00065",
+"paper_abstract:41a0d42534611099b4b442c96a1c68d77e94877b6ccd567d0c7119833e98f8dd",
+"paper_abstract:675415fbe69a8142f0881c3493521f8543b3ec63138d652816017106664e4633",
+"paper_abstract:d2df6f31d7a7da30bcd50bd1223c347d64bc886ca3ed517e81c65dc7f58dbaf3",
+"paper_abstract:4d7508229df474f0402a90ff872d52dcb0acc90c931df602721b8f05c1ce02a6",
+"paper_abstract:0bb6d9cddd8c1c48be5b596cbc1b76cfe4055998541c516e3395aa4b636a833b",
+"paper_abstract:7a70890dd1965feef19211b4539fedce0a48c35a8fc94b1b43a7d530f5b7c033",
+"paper_abstract:8265651d6b77dd46a49e98ee6b5aa2601d3bff2deb1ba765914842856e619c13",
+"paper_abstract:f451e62cfa1c75abcec68d9bd66f5f49b5f8d16dfc0a124866b4826cfe0223d9",
+"paper_abstract:4e6579d07b4f40f060b83708c6e296796437b5e830534ded4d96bf21a93b6a25",
+"paper_abstract:b16427b4bb2824a51b762380323454bd73e8a37c40d652fd19c915d4b9741365"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/03_3d_spatial_geometry.json",
+"topic_sha256": "1ba21c42cb141d4a1b8e534f4a7b043038447010cbe2f6828e191207e5bbb6ae",
+"unit_count": 4017
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 7,
+"path": "storage/paper-matching/cvpr2026-live-production/03_3d_spatial_geometry/matched_papers.json",
+"priority_paper_count": 11,
+"sha256": "9186e8d891ebd14e170f23053d2e1004a38f2808865045986037bddd2b93d913",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:f74c5ed12224c21f5c3286c99b446919d08b74aeb1768f21d9c88d99eb63495b:0",
+"paper:bd8e05bca721e82c695d9d8904915435343a4a6c62137a7949fb555d16d81ffd:0",
+"paper:46e7e4373bb52aa90908103f2035b591738f2e7573e0bc353185ac034c912b32:0",
+"paper:c05a21f1f38fcd2421f709b0b2512fdbc6a95e57842388903dd9afa839850719:0",
+"paper:283312251a6396154ff001d807fb3f853b0efb903c096a9c6ceaa216a55b06a4:0",
+"paper:7546dd0c3d47c66f4119f2b59ff10b6b243e21319ead5f374d832eb3172572d8:0",
+"paper:1706fd5cf06a4deb9594f17706a2082c0bfab87745a850e95d53e41c428e6d3f:0",
+"paper:c2baf4a9f96f8b8b27157827d819fff66f4254a248c39366df241a8374b25ffc:0",
+"paper:41a0d42534611099b4b442c96a1c68d77e94877b6ccd567d0c7119833e98f8dd:0",
+"paper:a232b8c9f7f4127008421cf8de18b1b8cd11a9e32ac4873699bc701fb494e957:0",
+"paper:28be3236a7f48ba162e261877a05778797dca357a8889ca26c7b06e97b52dfed:0",
+"paper:ccda5f567ea4daf5b732703478ff584e39fd05230936d3c877b6f2d725b64129:0",
+"paper:352c139ad88004233b48d9ec1d62c97f739a3983023dd10162268ce7cf5a915b:0",
+"paper:dbd282166bbe9c0ee9ee2db711e35e1b01d71967089bfcf4227bb0c045470dc3:0",
+"paper:f2dd861ba6a46d2a7aca15ec4ed78070832f2d7b22fe84892873ef952836b10a:0",
+"paper:ff6c9d1aecac2f029c3fc1d1d156c874530983dbec003913e775ef281e77c3de:0",
+"proceedings_paper:cvf_findings:cvf_68a1d5950e7c52956341:0",
+"proceedings_paper:cvf_findings:cvf_645669f669465f43db13:0",
+"proceedings_paper:cvf_findings:cvf_8ca907197109cc17c3d6:0",
+"proceedings_paper:cvf_findings:cvf_29521b3cd020ea31dd70:0",
+"paper:211f679bb784d58956fd1890c6ff8b6a50d5031f7999c6d915c629a09602cc32:0",
+"paper:2ebda944ea5b7cd9d3d413d1c49bf1105e34b7713f7e7c434d10366add937aba:0",
+"paper:365429c7f1229df92ff8faa56587be79b8a3369e8d32334f1bb2463f07f33d2f:0",
+"paper:3f6f7dbfa695d550c7fc9617520b5584d6d774f610c23514a13f3fcc0538d5a5:0",
+"paper:499cdc931b8a37a4fcc1911a6bfa256d396f459c0f5832fa72937ebe444b8583:0",
+"paper:58861c97e10acfe32da820084a205ae82a964773b805c198df7e692bc1f1538e:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "3D Reconstruction, Geometry, and Spatial Intelligence",
+"topic_id": "03_3d_spatial_geometry"
+}

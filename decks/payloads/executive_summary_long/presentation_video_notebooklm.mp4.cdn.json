@@ -1,7 +1,7 @@
 {
-  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.0.0/decks/payloads/executive_summary_long/presentation_video_notebooklm.mp4",
+  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.1.0/decks/payloads/executive_summary_long/presentation_video_notebooklm.mp4",
   "mime_type": "video/mp4",
-  "object_key": "conferences/cvpr2026/cvpr2026-v1.0.0/decks/payloads/executive_summary_long/presentation_video_notebooklm.mp4",
+  "object_key": "conferences/cvpr2026/cvpr2026-v1.1.0/decks/payloads/executive_summary_long/presentation_video_notebooklm.mp4",
   "sha256": "26e16e991f892b9dc8726bf5336da2a45e9c27d6b0903219f9ef8e502d951505",
   "size_bytes": 76536108,
   "source_filename": "presentation_video_notebooklm.mp4"

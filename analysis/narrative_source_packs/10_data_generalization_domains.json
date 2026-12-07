@@ -1,0 +1,1075 @@
+{
+  "chunks": [
+    {
+      "abstract_window": "Paper Title: MultiCrafter: High-Fidelity Multi-Subject Generation via Disentangled Attention and Identity-Aware Preference Alignment MultiCrafter: High-Fidelity Multi-Subject Generation via Disentangled Attention and Identity-Aware Preference Alignment Tao Wu1*, Yibo Jiang 2*, Yehao Lu 1, Zhizhong Wang 3, Zeyi Huang 3, Zequn Qin 2†, Xi Li 1† 1College of Computer Science and Technology, Zhejiang University 2School of Software Technology, Zhejiang University 3Central Media Technology Institute, Huawei {taowucs, 22551262, luyehao, qinzequn, xilizju}@zju.edu.cn {endy.won, huangzeyi2}@huawei.com Single-human Multi-human Multi-objects Figure 1. MultiCrafter enables high-quality multi-subject personalization. Inputs are surrounded by squares. Abstract Multi-subject image generation aims to synthesize user- provided subjects in a single image while preserving sub- ject fidelity, ensuring prompt consistency, and aligning with human aesthetic preferences. Existing In-Context-Learning based methods are limited by their highly coupled training paradigm. These methods attempt to achieve both high sub- ject fidelity and multi-dimensional human preference align- ment within a single training stage, relying on a single, in- direct reconstruction loss, which is difficult to simultane- ously satisfy both these goals. To address this, we propose MultiCrafter, a framework that decouples this task into two *Equal contribution. †Corresponding author. distinct training stages. First, in a pre-training stage, we introduce an explicit positional supervision mechanism that effectively resolves attention bleeding and drastically en- hances subject fidelity. Second, in a post-training stage, we propose Identity-Preserving Preference Optimization, a novel online reinforcement learning framework. We feature a scoring mechanism to accurately assess multi-subject fi- delity based on the Hungarian matching algorithm, which allows the model to optimize for aesthetics and prompt alignment while ensuring subject fidelity achieved in the first stage. Experiments validate that our decoupling frame- work significantly improves subject fidelity while aligning with human preferences better. This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 36691 1. Introduction With the development of multimodal technologiesl and the large-scale adoption of Diffusion Transformers (DiT) [9, 15, 16, 33, 35, 43–47, 73–78, 84], text-to-image models have developed rapidly, driving demand for personalized generation. Multi-subject image generation, which aims to create images featuring multiple user-provided subjects, is a challenging but significant task for personalized genera- tion. This task must simultaneously satisfy two distinct and challenging objectives: (i) achieving high subject fidelity for multiple subjects, and (ii)",
+      "authors": [
+        "Tao Wu",
+        "Yibo Jiang",
+        "Yehao Lu",
+        "Zhizhong Wang",
+        "Zeyi Huang",
+        "Zequn Qin",
+        "Xi Li"
+      ],
+      "chunk_id": "paper:47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64:0",
+      "extraction_record_id": "paper:47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64",
+      "paper_title": "MultiCrafter: High-Fidelity Multi-Subject Generation via Disentangled Attention and Identity-Aware Preference Alignment",
+      "quote": "Paper Title: MultiCrafter: High-Fidelity Multi-Subject Generation via Disentangled Attention and Identity-Aware Preference Alignment MultiCrafter: High-Fidelity Multi-Subject Generation via Disentangled Attention and Identity-Aware Preference Alignment Tao Wu1*, Yibo Jiang 2*, Yehao Lu 1, Zhizhong Wang 3, Zeyi Huang 3, Zequn Qin 2†, Xi Li 1† 1College of Computer Science and Technology, Zhejiang University 2School of Software Technology, Zhejiang University 3Central Media Technology Institute, Huawei {taowucs, 22551262, luyehao, qinzequn, xilizju}@zju.edu.cn {endy.won, huangzeyi2}@huawei.com Single-human Multi-human Multi-objects Figure 1. MultiCrafter enables high-quality multi-subject perso",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: HiFi-Inpaint: Towards High-Fidelity Reference-Based Inpainting for Generating Detail-Preserving Human-Product Images HiFi-Inpaint: Towards High-Fidelity Reference-Based Inpainting for Generating Detail-Preserving Human-Product Images Yichen Liu1,* Donghao Zhou2,* Jie Wang3 Xin Gao3 Guisheng Liu3 Jiatong Li3,† Quanwei Zhang4 Qiang Lyu1 Lanqing Guo5 Shilei Wen3,§ Weiqiang Wang1,§ Pheng-Ann Heng2,§ 1University of Chinese Academy of Sciences 2The Chinese University of Hong Kong 3ByteDance 4Zhejiang University 5UT Austin Project Page:https://correr-zhou.github.io/HiFi-Inpaint Ref.Generated Image Ref.Generated ImageRef.Generated Image Ref.Generated Image Figure 1.HiFi-Inpaint enables high-fidelity reference-based inpainting.Our HiFi-Inpaint can seamlessly integrate product reference images into masked human images, generating high-quality human-product images with high-fidelity detail preservation. To avoid potential privacy and copyright concerns, we use AI-generated products and humans for presentation purposes in this paper.Zoom in for better view. Abstract Human-product images, which showcase the integration of humans and products, play a vital role in advertising, e-commerce, and digital marketing. The essential chal- lenge of generating such images lies inensuring the high- fidelity preservation of product details. Among existing paradigms, reference-based inpainting offers a targeted so- lution by leveraging product reference images to guide the inpainting process. However, limitations remain in three key aspects: the lack of diverse large-scale training data, the struggle of current models to focus on product detail preser- vation, and the inability of coarse supervision for achiev- ing precise guidance. To address these issues, we pro- poseHiFi-Inpaint, a novel high-fidelity reference-based in- painting framework tailored for generating human-product images. HiFi-Inpaint introduces Shared Enhancement At- tention (SEA) to refine fine-grained product features and Detail-Aware Loss (DAL) to enforce precise pixel-level su- *Equal contribution. †Project lead. ‡Corresponding author. pervision using high-frequency maps. Additionally, we con- struct a new dataset, HP-Image-40K, with samples curated from self-synthesis data and processed with automatic filter- ing. Experimental results show that HiFi-Inpaint achieves state-of-the-art performance, delivering detail-preserving human-product images. 1. Introduction Recent advancements in diffusion models [6, 34, 39] have revolutionized image generation, enabling the creation of diverse visual content across real-world scenarios [10, 21, 49]. Among these, generating human-product images has emerged as a practical application in industries such as ad- vertising, e-commerce, and digital marketing. This task takes textual descriptions and visual cues as inputs, generat- ing images that seamlessly integrate humans with products. By creating high-quality human-product images, this task enables the",
+      "authors": [
+        "Yichen Liu",
+        "Donghao Zhou",
+        "Jie Wang",
+        "Xin Gao",
+        "Guisheng Liu",
+        "Jiatong Li",
+        "Quanwei Zhang",
+        "Qiang Lyu",
+        "Lanqing Guo",
+        "Shilei Wen",
+        "Weiqiang Wang",
+        "Pheng-Ann Heng"
+      ],
+      "chunk_id": "paper:76679ee97070ec814b99d5bf408d3011a91922e938dd31c4e08001f4453cbedd:0",
+      "extraction_record_id": "paper:76679ee97070ec814b99d5bf408d3011a91922e938dd31c4e08001f4453cbedd",
+      "paper_title": "HiFi-Inpaint: Towards High-Fidelity Reference-Based Inpainting for Generating Detail-Preserving Human-Product Images",
+      "quote": "Paper Title: HiFi-Inpaint: Towards High-Fidelity Reference-Based Inpainting for Generating Detail-Preserving Human-Product Images HiFi-Inpaint: Towards High-Fidelity Reference-Based Inpainting for Generating Detail-Preserving Human-Product Images Yichen Liu1,* Donghao Zhou2,* Jie Wang3 Xin Gao3 Guisheng Liu3 Jiatong Li3,† Quanwei Zhang4 Qiang Lyu1 Lanqing Guo5 Shilei Wen3,§ Weiqiang Wang1,§ Pheng-Ann Heng2,§ 1University of Chinese Academy of Sciences 2The Chinese University of Hong Kong 3ByteDance 4Zhejiang University 5UT Austin Project Page:https://correr-zhou.github.io/HiFi-Inpaint Ref.Generated Image Ref.Generated ImageRef.Generated Image Ref.Generated Image Figure 1.HiFi-Inpaint enables",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/76679ee97070ec814b99d5bf408d3011a91922e938dd31c4e08001f4453cbedd.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Zhikang Xu 1,2 Qianqian Xu 3,5,* Zitai Wang 3 Cong Hua 3,4 Sicong Li 1,2 Zhiyong Yang 4 Qingming Huang 4,3,* 1Institute of Information Engineering, Chinese Academy of Sciences 2School of Cyber Security, University of Chinese Academy of Sciences 3Institute of Computing Technology, Chinese Academy of Sciences 4School of Computer Science and Technology, University of Chinese Academy of Sciences 5Beijing Academy of Artificial Intelligence {xuzhikang, lisicong}@iie.ac.cn{xuqianqian, wangzitai, huacong23z}@ict.ac.cn {yangzhiyong21, qmhuang}@ucas.ac.cn Abstract Out-of-distribution (OOD) detection seeks to identify sam- ples from unknown classes, a critical capability for deploy- ing machine learning models in open-world scenarios. Re- cent research has demonstrated that Vision-Language Mod- els (VLMs) can effectively leverage their multi-modal rep- resentations for OOD detection. However, current meth- ods often incorporateintra-modaldistance during OOD detection, such as comparing negative texts with ID labels or comparing test images with image proxies. This de- sign paradigm creates an inherent inconsistency against theinter-modaldistance that CLIP-like VLMs are opti- mized for, potentially leading to suboptimal performance. To address this limitation, we propose InterNeg, a simple yet effective framework that systematically utilizes consis- tent inter-modal distance enhancement from textual and visual perspectives. From the textual perspective, we de- vise an inter-modal criterion for selecting negative texts. From the visual perspective, we dynamically identify high- confidence OOD images and invert them into the textual space, generating extra negative text embeddings guided by inter-modal distance. Extensive experiments across mul- tiple benchmarks demonstrate the superiority of our ap- proach. Notably, our InterNeg achieves state-of-the-art performance compared to existing works, with a 3.47% re- duction in FPR95 on the large-scale ImageNet benchmark and a 5.50% improvement in AUROC on the challenging Near-OOD benchmark. Code will be available at https: //github.com/ZhikangXu0112/InterNeg. *Corresponding authors 1. Introduction Most machine learning algorithms [25, 39, 40, 58, 72] are designed based on the closed-world assumption, where train- ing and testing datasets share the same label space. How- ever, in real-world applications, models inevitably encounter samples from unknown classes, which are referred to asout- of-distribution(OOD) data. In such scenarios, models often exhibit overconfidence, misclassifying OOD data into known classes [45], posing significant risks in high-stakes scenar- ios like risk content identification, autonomous driving, and medical diagnosis [4]. Consequently, OOD detection is cru- cial for building tr",
+      "authors": [
+        "Zhikang Xu",
+        "Qianqian Xu",
+        "Zitai Wang",
+        "Cong Hua",
+        "Sicong Li",
+        "Zhiyong Yang",
+        "Qingming Huang"
+      ],
+      "chunk_id": "paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+      "extraction_record_id": "paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a",
+      "paper_title": "Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs",
+      "quote": "Paper Title: Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Zhikang Xu 1,2 Qianqian Xu 3,5,* Zitai Wang 3 Cong Hua 3,4 Sicong Li 1,2 Zhiyong Yang 4 Qingming Huang 4,3,* 1Institute of Information Engineering, Chinese Academy of Sciences 2School of Cyber Security, University of Chinese Academy of Sciences 3Institute of Computing Technology, Chinese Academy of Sciences 4School of Computer Science and Technology, University of Chinese Academy of Sciences 5Beijing Academy of Artificial Intelligence {xuzhikang, lisicong}@iie.ac.cn{xuqianqian, wa",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Mitigating Simplicity Bias in OOD Detection through Object Co-occurrence Analysis Mitigating Simplicity Bias in OOD Detection through Object Co-occurrence Analysis Boyang Dai1 Chaoqi Chen2 Yizhou Yu1,3* 1The University of Hong Kong 2Shenzhen University 3Shenzhen Loop Area Institute <redacted:email>, <redacted:email>, <redacted:email> Abstract Out-of-distribution (OOD) detection is crucial for ensur- ing the reliability of deep learning models. Existing meth- ods mostly focus on regular entangled representations to discriminate in-distribution (ID) and OOD data, neglect- ing the rich contextual information within images. This is- sue is particularly challenging for detecting near-OOD, as models with simplicity bias struggle to learn discriminative features in disentangled representations. The human visual system can use the co-occurrence of objects in the natural environment to facilitate scene understanding. Inspired by this, we propose an Object-Centric OOD detection frame- work that learns to capture O bject CO-occurrence (OCO) patterns within images. The proposed method introduces a new OOD detection paradigm that understands object co- occurrence within an image by predicting disentangled rep- resentations for the test sample, then adaptively divides pat- terns into three scenarios based on object co-occurrence patterns observed in ID training data, and finally performs OOD detection in a divide-and-conquer manner. By do- ing so, OCO can distinguish near-OOD by considering the semantic contextual relationships present in their im- ages, avoiding the tendency to focus solely on simple, eas- ily learnable regions. We evaluate OCO through experi- ments across challenging and full-spectrum OOD settings, demonstrating competitive results and confirming its abil- ity to address both semantic and covariate shifts. Code is released at https : / / github . com / Michael - McQueen/OCO. 1. Introduction Deep learning has achieved remarkable success across var- ious domains over the past decade [12, 29 ]. Despite deep learning models exhibiting extraordinary performance on in-distribution (ID) data, they face significant challenges when distributional shifts occur [ 31, 56]. To solve this is- *Corresponding author. ID OOD Mixed Vanilla method 33.48% Mixed Our Object-centric method 49.80% 16.27% 20.80% Aggregated Confidence Disentangled Feature 52.90% Entangled Feature Examples Confidence Figure 1. Attention visualization of vanilla method and object- centric prediction paradigms on mixed anomalous samples,dog is the ID (blue box), andsharkis the OOD (red box). sue, out-of-distribution (OOD) detection has been exten- sively investigated, aiming to make deep models more re- liable when deployed in non-stationary test environments. Existing OOD detection methods predominantly rely on the distinctive characteristics between ID and OOD data in the latent feature space [37, 52], logit outputs [31, 39], or a combination of both [45, 60, 6",
+      "authors": [
+        "Boyang Dai",
+        "Chaoqi Chen",
+        "Yizhou Yu"
+      ],
+      "chunk_id": "paper:695c4af325993782d54bbafd3227abf8694607a150da79a5350f9b305a8ce674:0",
+      "extraction_record_id": "paper:695c4af325993782d54bbafd3227abf8694607a150da79a5350f9b305a8ce674",
+      "paper_title": "Mitigating Simplicity Bias in OOD Detection through Object Co-occurrence Analysis",
+      "quote": "Paper Title: Mitigating Simplicity Bias in OOD Detection through Object Co-occurrence Analysis Mitigating Simplicity Bias in OOD Detection through Object Co-occurrence Analysis Boyang Dai1 Chaoqi Chen2 Yizhou Yu1,3* 1The University of Hong Kong 2Shenzhen University 3Shenzhen Loop Area Institute <redacted:email>, <redacted:email>, <redacted:email> Abstract Out-of-distribution (OOD) detection is crucial for ensur- ing the reliability of deep learning models. Existing meth- ods mostly focus on regular entangled representations to discriminate in-distribution (ID) and OOD data, neglect- ing the rich contextual information within images. This is- sue is particularly challenging for det",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/695c4af325993782d54bbafd3227abf8694607a150da79a5350f9b305a8ce674.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Foundation Model Priors Enhance Object Focus in Feature Space for Source-Free Object Detection Foundation Model Priors Enhance Object Focus in Feature Space for Source-Free Object Detection Sairam VCR1 Rishabh Lalla2 Aveen Dayal1 Tejal Kulkarni3 Anuj Lalla4 Vineeth N Balasubramanian1,5 Muhammad Haris Khan2 1 IIT Hyderabad 2 MBZUAI, Abu Dhabi 3 UC San Diego 4 IIT Jodhpur 5 Microsoft Research {ai20resch13001@, ai21resch11003@, vineethnb@cse.}iith.ac.in, <redacted:email>, <redacted:email>, <redacted:email>,{rishabh.lalla, muhammad.haris}@mbzuai.ac.ae Abstract Current state-of-the-art approaches in Source-Free Object Detection (SFOD) typically rely on Mean-Teacher self- labeling. However, domain shift often reduces the detector’s ability to maintain strong object-focused representations, causing high-confidence activations over background clut- ter and unreliable pseudo-labels from the detection head. While prior works mainly refine the pseudo-labels, they overlook the underlying need to strengthen the feature space itself. We propose FALCON-SFOD (Foundation-Aligned Learning with Clutter Suppression and Noise Robustness), a framework designed to enhance object-focused adapta- tion under domain shift. It consists of two complementary components. SPAR (S patial P rior-Aware Regularization) leverages the generalization strength of vision foundation models to regularize the detector’s feature space. Us- ing class-agnostic binary masks derived from OV-SAM, SPAR promotes structured and foreground-focused acti- vations by guiding the network toward object regions. IRPL (I mbalance-aware Noise R obust P seudo-Labeling) complements SPAR by promoting balanced and noise- tolerant learning under severe foreground-background im- balance. Guided by a theoretical analysis that connects these designs to tighter localization and classification er- ror bounds, FALCON-SFOD achieves competitive perfor- mance across SFOD benchmarks. Our code is available in https://github.com/Sairam13001/FALCON-SFOD. 1. Introduction Source-Free Object Detection (SFOD) aims to adapt a de- tector trained on labeled source data to an unlabeled tar- get domain without accessing any source samples during adaptation. This setting is practically important, as it re- moves the need to store or share potentially sensitive source data, a common constraint in real-world applications such as autonomous driving, surveillance, and medical imaging. Current state-of-the-art SFOD approaches [7, 11, 20, 30] largely adopt theMean Teacherself-labeling framework. In this paradigm, a teacher network, maintained as an ex- ponential moving average (EMA) of the student, gener- ates pseudo-labels on target images to facilitate adapta- tion. Although this framework effectively exploits unla- beled data, it inherits a strong source-domain bias. Since the teacher is trained exclusively on source data, it often pro- duces unreliable pseudo-labels when applied to the target- domain [2, 7, 11",
+      "authors": [
+        "Sairam VCR",
+        "Rishabh Lalla",
+        "Aveen Dayal",
+        "Tejal Kulkarni",
+        "Anuj Lalla",
+        "Vineeth N. Balasubramanian",
+        "Muhammad Haris Khan"
+      ],
+      "chunk_id": "paper:7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7:0",
+      "extraction_record_id": "paper:7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7",
+      "paper_title": "Foundation Model Priors Enhance Object Focus in Feature Space for Source-Free Object Detection",
+      "quote": "Paper Title: Foundation Model Priors Enhance Object Focus in Feature Space for Source-Free Object Detection Foundation Model Priors Enhance Object Focus in Feature Space for Source-Free Object Detection Sairam VCR1 Rishabh Lalla2 Aveen Dayal1 Tejal Kulkarni3 Anuj Lalla4 Vineeth N Balasubramanian1,5 Muhammad Haris Khan2 1 IIT Hyderabad 2 MBZUAI, Abu Dhabi 3 UC San Diego 4 IIT Jodhpur 5 Microsoft Research {ai20resch13001@, ai21resch11003@, vineethnb@cse.}iith.ac.in, <redacted:email>, <redacted:email>, <redacted:email>,{rishabh.lalla, muhammad.haris}@mbzuai.ac.ae Abstract Current state-of-the-art approaches in Source-Free Object Detection (SFOD) typically rely on Mean-Teacher self",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: $\\oslash$ Source Models Leak What They Shouldn't $\\nrightarrow$: Unlearning Zero-Shot Transfer in Domain Adaptation Through Adversarial Optimization → Source Models Leak What They Shouldn’t ⊋: Unlearning Zero-Shot Transfer in Domain Adaptation Through Adversarial Optimization Arnav Devalapally1,2,→,†, Poornima Jain1,→, Kartik Srinivas1,3,†, and Vineeth N. Balasubramanian 1,4 1Indian Institute of Technology, Hyderabad 2University of Michigan 3Carnegie Mellon University 4Microsoft Research <redacted:email>, {ai24resch11002@, vineethnb@cse. }iith.ac.in, <redacted:email>, <redacted:email> Abstract The increasing adaptation of vision models across domains, such as satellite imagery and medical scans, has raised an emerging privacy risk: models may inadvertently retain and leak sensitive source-domain speciﬁc information in the tar- get domain. This creates a compelling use case for machine unlearning to protect the privacy of sensitive source-domain data. Among adaptation techniques, source-free domain adaptation (SFDA) calls for an urgent need for machine unlearning (MU), where the source data itself is protected, yet the source model exposed during adaptation encodes its inﬂuence. Our experiments reveal that existing SFDA methods exhibit strong zero-shot performance on source- exclusive classes in the target domain, indicating they in- advertently leak knowledge of these classes into the target domain, even when they are not represented in the target data. We identify and address this risk by proposing an MU setting called SCADA-UL: Unlearning Source-exclusive ClAsses in Domain Adaptation. Existing MU methods do not address this setting as they are not designed to handle data distri- bution shifts. We propose a new unlearning method, where an adversarially generated forget class sample is unlearned by the model during the domain adaptation process using a novel rescaled labeling strategy and adversarial optimiza- tion. We also extend our study to two variants: a continual version of this problem setting and to one where the speciﬁc source classes to be forgotten may be unknown. Alongside theoretical interpretations, our comprehensive empirical re- sults show that our method consistently outperforms base- lines in the proposed setting while achieving retraining-level unlearning performance on benchmark datasets. Our code is available at https://github.com/D-Arnav/SCADA. 1. Introduction The widespread use of large-scale learning models trained on vast corpora of data has raised signiﬁcant concerns in data →Equal Contribution. † Majority of work done at Indian Institute of Technology, Hyderabad Source Domain Geographical Region A Forest Grassland Airport Conventional MU Forest Grassland SCADA-UL Target Domain Geographical Region B Classes in Source Domain Classes in Target Domain Retain ClassForget Class Figure 1. Comparison of Conventional MU and Proposed SCADA-UL. Conventional class-wise machine unlearning focuses on forgettin",
+      "authors": [
+        "Arnav Devalapally",
+        "Poornima Jain",
+        "Kartik Srinivas",
+        "Vineeth N. Balasubramanian"
+      ],
+      "chunk_id": "paper:afe11cfcb9e636fa2712c0193e29f854fe41c2c77d408c5d9c8b028cebbb541d:0",
+      "extraction_record_id": "paper:afe11cfcb9e636fa2712c0193e29f854fe41c2c77d408c5d9c8b028cebbb541d",
+      "paper_title": "$\\oslash$ Source Models Leak What They Shouldn't $\\nrightarrow$: Unlearning Zero-Shot Transfer in Domain Adaptation Through Adversarial Optimization",
+      "quote": "Paper Title: $\\oslash$ Source Models Leak What They Shouldn't $\\nrightarrow$: Unlearning Zero-Shot Transfer in Domain Adaptation Through Adversarial Optimization → Source Models Leak What They Shouldn’t ⊋: Unlearning Zero-Shot Transfer in Domain Adaptation Through Adversarial Optimization Arnav Devalapally1,2,→,†, Poornima Jain1,→, Kartik Srinivas1,3,†, and Vineeth N. Balasubramanian 1,4 1Indian Institute of Technology, Hyderabad 2University of Michigan 3Carnegie Mellon University 4Microsoft Research <redacted:email>, {ai24resch11002@, vineethnb@cse. }iith.ac.in, <redacted:email>, <redacted:email> Abstract The increasing adaptation of vision models across domains, such as satellit",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/afe11cfcb9e636fa2712c0193e29f854fe41c2c77d408c5d9c8b028cebbb541d.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Beyond Objects: Contextual Synthetic Data Generation for Fine-Grained Classification Beyond Objects: Contextual Synthetic Data Generation for Fine-Grained Classiﬁcation William Y ang1 Xindi Wu1 Zhiwei Deng2 Esin Tureci1 Olga Russakovsky1 1Princeton University 2Google DeepMind {williamyang, xindiw, esin.tureci, olgarus }@princeton.edu <redacted:email> Abstract Text-to-image (T2I) models are increasingly used for syn- thetic dataset generation, but generating effective synthetic training data for classiﬁcation remains challenging. Fine- tuning a T2I model with a few real examples can help im- prove the quality of synthetic training data; however , it may also cause overﬁtting and reduce diversity in the generated samples. We propose a ﬁne-tuning strategy BOB (Beyond OBjects) to mitigate these concerns for ﬁne-grained classi- ﬁcation. Given a small set of real examples, we ﬁrst ex- tract class-agnostic attributes such as scene background and object pose. We then explicitly condition on these at- tributes during ﬁne-tuning of the T2I model and marginal- ize them out during generation. This design mitigates over- ﬁtting, preserves the T2I model’s generative prior , reduces estimation errors, and further minimizes unintended inter- class associations. Extensive experiments across multi- ple T2I models, backbones, and datasets show that our method achieves state-of-the-art performance in low-shot ﬁne-grained classiﬁcation when augmented with synthetic data. Concretely, BOB outperforms DataDream by 7.4% on the Aircraft dataset (from 50.0% to 57.4% when ﬁne- tuning a CLIP classiﬁer with 5 real images augmented with 100 synthetic images). In three of the four benchmarks, ﬁne- tuning downstream models with 5 real images augmented with BOB achieves better performance than ﬁne-tuning with 10 real images. Collectively, BOB outperforms prior art in 18 of 24 experimental settings, with over 2% accuracy improvements in 14 of these settings. 1. Introduction Powerful text-to-image (T2I) models trained on internet- scale datasets [35, 41] have shown promise in the creation of synthetic data for representation learning [ 42, 43], 3D syn- thesis [ 33], and image editing [ 3, 16, 31]. However, there remains a considerable performance gap when using syn- thetic data as training data for downstream tasks such as Figure 1. BOB vs. prior methods. (Left) Prior methods do not include rich contexts during ﬁne-tuning and sampling, leading to reduced diversity in the synthetic dataset and lower classiﬁcation performance when used for downstream training. ( Right)B O B mitigates this issue by incorporating rich contexts in both stages. classiﬁcation [4, 9, 11], particularly for ﬁne-grained classi- ﬁcation where subtle visual differences are critical. Ideally, given a target classiﬁcation task described in lan- guage (e.g., “train an aircraft classiﬁer to distinguish a 747- 300 from a 747-400”), a T2I model can be directly used to generate training images of the",
+      "authors": [
+        "William Yang",
+        "Xindi Wu",
+        "Zhiwei Deng",
+        "Esin Tureci",
+        "Olga Russakovsky"
+      ],
+      "chunk_id": "paper:83052243ecd6e1227af1440da55d6f2f65a127904705a131285539d7779b58d0:0",
+      "extraction_record_id": "paper:83052243ecd6e1227af1440da55d6f2f65a127904705a131285539d7779b58d0",
+      "paper_title": "Beyond Objects: Contextual Synthetic Data Generation for Fine-Grained Classification",
+      "quote": "Paper Title: Beyond Objects: Contextual Synthetic Data Generation for Fine-Grained Classification Beyond Objects: Contextual Synthetic Data Generation for Fine-Grained Classiﬁcation William Y ang1 Xindi Wu1 Zhiwei Deng2 Esin Tureci1 Olga Russakovsky1 1Princeton University 2Google DeepMind {williamyang, xindiw, esin.tureci, olgarus }@princeton.edu <redacted:email> Abstract Text-to-image (T2I) models are increasingly used for syn- thetic dataset generation, but generating effective synthetic training data for classiﬁcation remains challenging. Fine- tuning a T2I model with a few real examples can help im- prove the quality of synthetic training data; however , it may also cause overﬁtting",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/83052243ecd6e1227af1440da55d6f2f65a127904705a131285539d7779b58d0.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning Shuai Yi, Yixiong Zou , Yuhua Li , Ruixuan Li Huazhong University of Science and Technology {yishuai, yixiongz, idcliyuhua, rxli}@hust.edu.cn Abstract Vision-language models (VLMs) like CLIP have shown im- pressive generalization capabilities, yet their potential for Cross-Domain Few-Shot Learning (CDFSL) remains un- derexplored, where the model needs to transfer source- domain information to target domains with scarce train- ing data. While the attention sink phenomenon has been observed in VLMs for certain tasks, its role in CDFSL scenarios has not been studied. In this paper, we un- cover a critical issue overlooked by prior works: stan- dard target-domain few-shot fine-tuning in CDFSL signif- icantly exacerbates the attention sink problem, leading to poor discriminability across classes. To understand this phenomenon, through extensive experiments, we interpret it as the model’s shortcut learning for domain adaptation: to overcome the huge domain gap between the source and target domains, the model shows a high tendency to push to- kens that are initially closer to target-domain classes (i.e., simple tokens) to be even closer to these classes, exacerbat- ing the attention sink and wasting the capability of learning other discriminative but initially further tokens (i.e., hard tokens). To address this, we propose a novel approach to dynamically re-weight tokens according to their relevance with target-domain classes during the target-domain fine- tuning, which explicitly suppresses the model’s reliance on these simple tokens and enhances the learning of hard to- kens, reducing sink tokens and enhancing discriminabil- ity. Extensive experiments on four benchmark datasets validate the rationale of our method, demonstrating new state-of-the-art performance. Our codes are available at https://github.com/shuaiyi308/TIR. 1. Introduction Cross-Domain Few-Shot Learning (CDFSL) [35, 48] seeks to adapt models pre-trained on large-scale source-domain datasets (e.g., ImageNet) to specialized target domains (e.g., medical or satellite imagery) where only very few labeled examples are accessible. As large pre-trained models be- (a) (c) (b) Visualizations of top10 most attended tokens in each class Fine-tuned Model Pre-trained Model Ours Image Benign_Keratosis Dermatofibroma Melanoma Vascular _Lesion Actinic_Keratosis Figure 1. (a) We visualize highly attended visual tokens for dif- ferent target-domain classes of the pre-trained VLM (before fine- tuning), finding that although substantial overlap exists across classes (i.e., attention sink), minor differences still remain. (b) However, after standard target-domain few-shot fine-tuning, these highly attended tokens become completely identical across differ- ent classes, demonstrating significant exacerbation of the attention sin",
+      "authors": [
+        "Shuai Yi",
+        "Yixiong Zou",
+        "Yuhua Li",
+        "Ruixuan Li"
+      ],
+      "chunk_id": "paper:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db:0",
+      "extraction_record_id": "paper:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db",
+      "paper_title": "Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning",
+      "quote": "Paper Title: Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning Shuai Yi, Yixiong Zou , Yuhua Li , Ruixuan Li Huazhong University of Science and Technology {yishuai, yixiongz, idcliyuhua, rxli}@hust.edu.cn Abstract Vision-language models (VLMs) like CLIP have shown im- pressive generalization capabilities, yet their potential for Cross-Domain Few-Shot Learning (CDFSL) remains un- derexplored, where the model needs to transfer source- domain information to target domains with scarce train- ing data. While the attention sink phenomenon has been observed in VLMs for certain tas",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Gastric-X: A Multimodal Multi-Phase Benchmark Dataset for Advancing Vision-Language Models in Gastric Cancer Analysis Gastric-X: A Multimodal Multi-Phase Benchmark Dataset for Advancing Vision-Language Models in Gastric Cancer Analysis Yuanzhe Li*,† Ruijin Hospital Hao Chen∗ University of Cambridge Rui Yin Nanjing First Hospital Juyan Ba Shenzhen University Yu Zhang Shanghai Jiao Tong University Sheng Lu† Ruijin Hospital Abstract Recent vision-language models (VLMs) have shown strong generalization and multimodal reasoning abilities in natural domains. However, their application to medi- cal diagnosis remains limited by the lack of comprehensive and structured datasets that capture real clinical workflows. To advance the development of VLMs for clinical applica- tions, particularly in gastric cancer, we introduce Gastric- X, a large-scale multimodal benchmark for gastric cancer analysis providing 1.7K cases. Each case in Gastric-X in- cludes paired resting and dynamic CT scans, endoscopic image, a set of structured biochemical indicators, expert- authored diagnostic notes, and bounding box annotations of tumor regions, reflecting realistic clinical conditions. We systematically examine the capability of recent VLMs on five core tasks: Visual Question Answering (VQA), re- port generation, cross-modal retrieval, disease classifica- tion, and lesion localization. These tasks simulate criti- cal stages of clinical workflow, from visual understanding and reasoning to multimodal decision support. Through this evaluation, we aim not only to assess model perfor- mance but also to probe the nature of VLM understanding: Can current VLMs meaningfully correlate biochemical sig- nals with spatial tumor features and textual reports? We envision Gastric-X as a step toward aligning machine in- telligence with the cognitive and evidential reasoning pro- cesses of physicians, and as a resource to inspire the de- velopment of next-generation medical VLMs. Dataset link: https://huggingface.co/datasets/HaoChen2/Gastric-X. 1. Introduction Gastric cancer remains one of the most fatal malignancies worldwide, responsible for over 769,000 deaths in recent global estimates [4, 13]. Its diagnosis requires integrating *Equal contribution. †Correspondence: Lu Sheng and Yuanzhe Li (<redacted:email>, <redacted:email>). heterogeneous, multimodal sources of evidence, including multi-phase 3D CT imaging, endoscopic assessment, lab- oratory tests, and patient history [9, 10, 31, 55, 60, 77]. Among these modalities, CT plays a central role in localize lesion, clinical staging [30, 44, 45], yet evaluations remain subject to substantial inter-observer variability [29]. As the volume and complexity of patient data increase, clinicians face growing cognitive burden, and diagnostic outcomes may vary across institutions and expertise levels [8, 39, 56]. These challenges underscore an urgent need for automated systems capable of jointly perceiving and reasoning acro",
+      "authors": [
+        "Yuanzhe Li",
+        "Hao Chen",
+        "Rui Yin",
+        "Juyan Ba",
+        "Yu Zhang",
+        "Sheng Lu"
+      ],
+      "chunk_id": "paper:76044a0c1bcfcec5fb6446a5f43fe499f2f9c231aa727946fa39b0584a0a4efe:0",
+      "extraction_record_id": "paper:76044a0c1bcfcec5fb6446a5f43fe499f2f9c231aa727946fa39b0584a0a4efe",
+      "paper_title": "Gastric-X: A Multimodal Multi-Phase Benchmark Dataset for Advancing Vision-Language Models in Gastric Cancer Analysis",
+      "quote": "Paper Title: Gastric-X: A Multimodal Multi-Phase Benchmark Dataset for Advancing Vision-Language Models in Gastric Cancer Analysis Gastric-X: A Multimodal Multi-Phase Benchmark Dataset for Advancing Vision-Language Models in Gastric Cancer Analysis Yuanzhe Li*,† Ruijin Hospital Hao Chen∗ University of Cambridge Rui Yin Nanjing First Hospital Juyan Ba Shenzhen University Yu Zhang Shanghai Jiao Tong University Sheng Lu† Ruijin Hospital Abstract Recent vision-language models (VLMs) have shown strong generalization and multimodal reasoning abilities in natural domains. However, their application to medi- cal diagnosis remains limited by the lack of comprehensive and structured datasets that capt",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/76044a0c1bcfcec5fb6446a5f43fe499f2f9c231aa727946fa39b0584a0a4efe.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Adapting Point Cloud Analysis via Multimodal Bayesian Distribution Learning Adapting Point Cloud Analysis via Multimodal Bayesian Distribution Learning Xingyu Zhu1, Liang Yi1, Shuo Wang1, Wenbo Zhu2, Yonglinag Wu3, Beier Zhu1*, Hanwang Zhang4 1MoE Key Lab of BIPC, University of Science and Technology of China, 2Opus AI Research, 3Southeast University, 4Nanyang Technological University, <redacted:email> Abstract Large multimodal 3D vision–language models show strong generalization across diverse 3D tasks, but their perfor- mance still degrades notably under domain shifts. This has motivated recent studies on test-time adaptation (TTA), which enables models to adapt online using test-time data. Among existing TTA methods, cache-based mechanisms are widely adopted for leveraging previously observed samples in online prediction refinement. However, they store only limited historical information, leading to progressive infor- mation loss as the test stream evolves. In addition, their pre- diction logits are fused heuristically, making adaptation un- stable. To address these limitations, we proposeBayesMM, a Multimodal Bayesian Distribution Learning framework for test-time point cloud analysis. BayesMM models textual priors and streaming visual features of each class as Gaus- sian distributions: textual parameters are derived from se- mantic prompts, while visual parameters are updated on- line with arriving samples. The two modalities are fused via Bayesian model averaging, which automatically adjusts their contributions based on posterior evidence, yielding a unified prediction that adapts continually to evolving test- time data without training. Extensive experiments on mul- tiple point cloud benchmarks demonstrate that BayesMM maintains robustness under distributional shifts, yielding over 4% average improvement. 1. Introduction 3D sensors such as LiDAR and RGB-D cameras [6, 9] have become fundamental to robotics and autonomous driving for their reliable geometric perception [17, 28], driving advances in scene reconstruction, object recogni- *Corresponding author. z ClasscupClassvaseClassplant CacheUpdate … …… … !\"!,$!\"\",$ !%#,&!%!,& !\"#,$ !%\",& DistributionUpdateGeometricDistribution TextualDistribution DataStreaming…… … … Figure 1. Comparison between cache-based adaptation and our distribution-based modeling. (a) Cache-based methods rely on dis- crete memory updates, storing a small number of recent samples in a fixed-size cache. (b) OurBayesMMmodels class-wise distri- butions across modalities rather than individual samples. tion, and spatial understanding. Building on this founda- tion, large multimodal 3D models [23, 38, 39] have re- cently emerged by leveraging contrastive pre-training on large-scale point–image–text triplets. They align geomet- ric and textual representations within a shared embedding space, enabling open-vocabulary point cloud recognition and strong zero-shot generalization [16, 48, 51, 53], thus demon",
+      "authors": [
+        "Xingyu Zhu",
+        "Liang Yi",
+        "Shuo Wang",
+        "Wenbo Zhu",
+        "Yongliang Wu",
+        "Beier Zhu",
+        "Hanwang Zhang"
+      ],
+      "chunk_id": "paper:7a1c52f27617c55ae248da058d59a844de00bb29d5cae9a24359a0aad2541e4f:0",
+      "extraction_record_id": "paper:7a1c52f27617c55ae248da058d59a844de00bb29d5cae9a24359a0aad2541e4f",
+      "paper_title": "Adapting Point Cloud Analysis via Multimodal Bayesian Distribution Learning",
+      "quote": "Paper Title: Adapting Point Cloud Analysis via Multimodal Bayesian Distribution Learning Adapting Point Cloud Analysis via Multimodal Bayesian Distribution Learning Xingyu Zhu1, Liang Yi1, Shuo Wang1, Wenbo Zhu2, Yonglinag Wu3, Beier Zhu1*, Hanwang Zhang4 1MoE Key Lab of BIPC, University of Science and Technology of China, 2Opus AI Research, 3Southeast University, 4Nanyang Technological University, <redacted:email> Abstract Large multimodal 3D vision–language models show strong generalization across diverse 3D tasks, but their perfor- mance still degrades notably under domain shifts. This has motivated recent studies on test-time adaptation (TTA), which enables models to adapt onlin",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/7a1c52f27617c55ae248da058d59a844de00bb29d5cae9a24359a0aad2541e4f.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training Aojun Lu1 Tao Feng2 Hangjie Yuan3 Wei Li1 Yanan Sun1 * 1College of Computer Science, Sichuan University 2Department of Computer Science and Technology, Tsinghua University 2College of Computer Science and Technology, Zhejiang University Abstract Post-training of large-scale Vision-Language Models (VLMs) reveals a pronounced generalization gap: mod- els fine-tuned with Reinforcement Learning (RL) consis- tently achieve superior out-of-distribution (OOD) perfor- mance compared to those trained with Supervised Fine- Tuning (SFT). This paper posits a data-centric explana- tion for this phenomenon, contending that RL’s generaliza- tion advantage arises from an implicit data filtering mecha- nism that inherently prioritizes medium-difficulty training samples. To test this hypothesis, we systematically eval- uate the OOD generalization of SFT models across train- ing datasets of varying difficulty levels. Our results confirm that data difficulty is a critical factor, revealing that training on hard samples significantly degrades OOD performance. Motivated by this finding, we introduce Difficulty-Curated SFT (DC-SFT), a straightforward method that explicitly fil- ters the training set based on sample difficulty. Experi- ments show that DC-SFT not only substantially enhances OOD generalization over standard SFT, but also surpasses the performance of RL-based training, all while provid- ing greater stability and computational efficiency. This work offers a data-centric account of the OOD general- ization gap in VLMs and establishes a more efficient path- way to achieving robust generalization. Code is available athttps://github.com/byyx666/DC-SFT. 1. Introduction Adapting large-scale Vision-Language Models (VLMs) to downstream tasks primarily relies on post-training tech- niques, notably Supervised Fine-Tuning (SFT) and Rein- forcement Learning (RL) [1, 9, 48]. A well-documented finding is that RL-trained models generalize more effec- tively to out-of-distribution (OOD) data than SFT-trained models, which tend to overfit their in-distribution (ID) train- ing set [5, 7, 17, 22]. This consistent performance gap raises *Corresponding author a fundamental question: What underlying mechanism ac- counts for RL’s strong generalization capability? Prevailing explanations often attribute this advantage to RL’s optimization objective, which promotes exploration and learning from reward feedback, thereby enabling gener- alization beyond the supervised examples used in SFT [32, 46]. In this work, we propose a new, data-centric perspec- tive. We posit that the core difference lies in how SFT and RL learn from examples: SFT applies uniform updates across all training data, while RL implicitly prioritizes sam- ples based on their difficulty. As illustrated in Figure 1a, RL primarily up",
+      "authors": [
+        "Aojun Lu",
+        "Tao Feng",
+        "Hangjie Yuan",
+        "Wei Li",
+        "Yanan Sun"
+      ],
+      "chunk_id": "paper:a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d:0",
+      "extraction_record_id": "paper:a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d",
+      "paper_title": "Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training",
+      "quote": "Paper Title: Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training Why Does RL Generalize Better Than SFT? A Data-Centric Perspective on VLM Post-Training Aojun Lu1 Tao Feng2 Hangjie Yuan3 Wei Li1 Yanan Sun1 * 1College of Computer Science, Sichuan University 2Department of Computer Science and Technology, Tsinghua University 2College of Computer Science and Technology, Zhejiang University Abstract Post-training of large-scale Vision-Language Models (VLMs) reveals a pronounced generalization gap: mod- els fine-tuned with Reinforcement Learning (RL) consis- tently achieve superior out-of-distribution (OOD) perfor- mance compared to those trained with Supervise",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Defending CLIP via Noise-Induced Feature Dynamics for Training-Free, Zero-shot Adversarial Robustness Venue: CVPR 2026 Findings Defending CLIP via Noise-Induced Feature Dynamics for Training-Free, Zero-shot Adversarial Robustness Debarshi Brahma Soma Biswas Indian Institute of Science (IISc), Bengaluru {debarshib, somabiswas}@iisc.ac.in Abstract Vision-language models have achieved remarkable zero- shot generalization across diverse domains, but remain highly vulnerable to adversarial perturbations. Among them, CLIP , a widely adopted vision-language foundation model exhibits significant susceptibility, motivating the de- velopment of training-free, test-time defenses that avoid costly retraining. While existing approaches typically add heuristic noise to counter adversarial perturbations, they offer limited understanding of how noise intensity influences feature stability in clean versus adversarial samples. In this work, we systematically analyze the evolution of class predictions and embedding drift under gradually increas- ing Gaussian noise and uncover a key phenomenon: adver- sarial images exhibit rapid and unstable feature drift com- pared to the smooth progression observed in clean samples. Leveraging this stability gap, we introduce Defend-CLIP, a training-free inference-time defense that detects adversarial inputs via relative feature drift and restores stability by in- terpolating toward a noise-averaged feature representation. Our method requires no training data, model updates, or ar- chitectural modifications. Extensive experiments across 15 diverse datasets show a consistent+7.9%average improve- ment in robust accuracy over state-of-the-art approaches. https://github.com/debarshigit/Defend-CLIP. 1. Introduction Vision-language foundation models like CLIP have re- shaped modern computer vision through their impressive zero-shot generalization across diverse tasks. Their abil- ity to align images and text in a shared embedding space has enabled broad downstream applications, like classifica- tion, retrieval and multimodal reasoning. However, despite their impressive capability, these models remain highly sus- ceptible to adversarial perturbations, where imperceptible changes to the input can drastically alter predictions. As these models are being increasingly deployed in safety- critical applications such as healthcare, autonomous driv- ing, and surveillance, improving their adversarial robust- ness has become an important research priority. Efforts to enhance the robustness of vision-language models, including CLIP [24], generally fall into two broad regimes:training-basedandtraining-freedefenses. Training-based methods typically employ adversarial fine- tuning or prompt optimization, where the model is trained on adversarially perturbed samples to minimize loss under worst-case conditions [15, 18, 26]. While these approaches can improve robustness, they often involve significant com- putational cost and may overfit to",
+      "authors": [
+        "Debarshi Brahma",
+        "Soma Biswas"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_5d40a0f0f023486989c7:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_5d40a0f0f023486989c7",
+      "paper_title": "Defending CLIP via Noise-Induced Feature Dynamics for Training-Free, Zero-shot Adversarial Robustness",
+      "quote": "Paper Title: Defending CLIP via Noise-Induced Feature Dynamics for Training-Free, Zero-shot Adversarial Robustness Venue: CVPR 2026 Findings Defending CLIP via Noise-Induced Feature Dynamics for Training-Free, Zero-shot Adversarial Robustness Debarshi Brahma Soma Biswas Indian Institute of Science (IISc), Bengaluru {debarshib, somabiswas}@iisc.ac.in Abstract Vision-language models have achieved remarkable zero- shot generalization across diverse domains, but remain highly vulnerable to adversarial perturbations. Among them, CLIP , a widely adopted vision-language foundation model exhibits significant susceptibility, motivating the de- velopment of training-free, test-time defenses that avoid",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_5d40a0f0f023486989c7.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Reliable Test-time Adaptation Via Evidential Uncertainty Modeling in Vision-Language Models Venue: CVPR 2026 Findings Reliable Test-time Adaptation via Evidential Uncertainty Modeling in Vision–Language Models Yiwei You1 Zan Chen1 Bo Wang1* Xiaofei Zhou2 1School of Artificial Intelligence and Data Science, University of International Business and Economics 2Institute of Information Engineering, Chinese Academy of Sciences <redacted:email>, <redacted:email>, <redacted:email>, <redacted:email> Abstract Test-time Prompt Tuning (TPT) has proven effective for adapting vision–language models such as CLIP to unseen domains without retraining. However, existing TPT ap- proaches primarily depend on first-order prediction en- tropy to select confident augmentations, limiting their ex- ploitation of diverse and informative views. In this pa- per, we proposeReliableTest-timeAdaptation (RTA), an uncertainty-aware framework that models second-order un- certainty to enable more reliable and efficient adaptation. RTA reinterprets CLIP’s cosine similarities as evidential quantities and employs Evidential Deep Learning (EDL) to construct a Dirichlet-based opinion model that jointly cap- tures both model confidence and epistemic uncertainty. This formulation supports the principled identification and ag- gregation of reliable augmented views beyond conventional entropy-based filtering. Moreover, we propose a novel Re- liable Evidential Entropy (REE) loss to stabilize adaptation and an uncertainty-aware cache model for continual refine- ment during inference. Extensive experiments on out-of- distribution and cross-domain benchmark demonstrate that RTA consistently improves both accuracy and robustness over existing test-time adaptation methods, without requir- ing additional train set or supervision. 1. Introduction Recent advances in vision–language pre-training have led to the emergence of models such as CLIP [37], a represen- tative framework that effectively aligns visual and textual representations through large-scale image–text pre-training [15]. This joint embedding space enables zero-shot image classification, allowing images to be recognized by match- ing their visual features with the text embeddings of the class descriptions, without requiring task-specific finetun- ing. Benefiting from its scalable training paradigm and *Corresponding author: <redacted:email> Figure 1. Accuracy comparison between RTA and TPT on the Flowers102 under different cutoff percentile for augmented views selection. Both RTA variants (RTA-DS and RTA-A VG) consis- tently outperform TPT across all settings, demonstrating the ef- fectiveness of our uncertainty-guided reliable adaptation. strong generalization capability, CLIP exhibits remarkable transferability across diverse visual domains [28, 31, 47]. Recently, test-time adaptation (TTA) has emerged as an effective paradigm for mitigating domain shifts in vi- sion–language models [3, 30, 32]. Among ex",
+      "authors": [
+        "Yiwei You",
+        "Zan Chen",
+        "Bo Wang",
+        "Xiaofei Zhou"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_2ec0e94fb8ba4bce1e71:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_2ec0e94fb8ba4bce1e71",
+      "paper_title": "Reliable Test-time Adaptation Via Evidential Uncertainty Modeling in Vision-Language Models",
+      "quote": "Paper Title: Reliable Test-time Adaptation Via Evidential Uncertainty Modeling in Vision-Language Models Venue: CVPR 2026 Findings Reliable Test-time Adaptation via Evidential Uncertainty Modeling in Vision–Language Models Yiwei You1 Zan Chen1 Bo Wang1* Xiaofei Zhou2 1School of Artificial Intelligence and Data Science, University of International Business and Economics 2Institute of Information Engineering, Chinese Academy of Sciences <redacted:email>, <redacted:email>, <redacted:email>, <redacted:email> Abstract Test-time Prompt Tuning (TPT) has proven effective for adapting vision–language models such as CLIP to unseen domains without retraining. However, existing TPT ap- pr",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_2ec0e94fb8ba4bce1e71.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Retrieval-VLA: Training-Free In-Context Adaptation for Vision-Language-Action Models Venue: CVPR 2026 Findings Retrieval-VLA: Training-Free In-Context Adaptation for Vision-Language-Action Models Yue Zhang1∗ Rui Wang2∗ Jiehong Lin1 Zhongrui Wang2 Xiaojuan Qi1,† 1The University of Hong Kong 2Southern University of Science and Technology <redacted:email>, <redacted:email>, <redacted:email> <redacted:email> <redacted:email> Abstract Embodied AI aims to build agents that can perceive, reason, and act in the world. While Vision-Language-Action (VLA) models have made significant strides towards this goal by learning from large-scale datasets, they remain fundamen- tally static. Their knowledge, encoded within fixed weights, fails to adapt rapidly to new objects, environments, or in- structions without costly fine-tuning. In contrast, humans excel at in-context adaptation by retrieving and reusing rel- evant past experiences. Inspired by this capability, we intro- duce Retrieval-VLA, a novel framework that augments pre- trained VLAs with a training-free, plug-and-play retrieval mechanism to enable dynamic in-context adaptation. Our approach abstracts scenes into sparse, object-centric key- points, discarding irrelevant visual clutter while preserv- ing critical affordances. During inference, a lightweight cross-attention module uses the current scene as a query to retrieve the most relevant action plans from a memory buffer of past demonstrations, which are then fused with the base VLA’s output. This process requires no parameter updates to the underlying model. Evaluations on LIBERO and CALVIN benchmarks show consistent improvements in zero-shot and few-shot performance overπ 0 and Open- VLA backbones, demonstrating the practical viability of training-free retrieval for generalist, adaptive, and data- efficient embodied intelligence. 1. Introduction Embodied AI seeks to endow intelligent agents with the ability to perceive, reason, and act in the physical world. Recent advances in vision-language-action (VLA) mod- els [4, 11, 12, 14, 37, 45] have enabled impressive multi- task manipulation and general-purpose control by unifying visual perception, linguistic understanding, and motor exe- * Equal contribution. †Corresponding authors. cution within a single network. By digesting massive multi- embodiment datasets [5, 10, 25, 41], these models implic- itly store cross-domain knowledge in their weights, offering the promise of generalist robotic intelligence. However, in practice, even the strongest VLAs require substantial fine- tuning or retraining to perform reliably on new environ- ments, objects, or task instructions [4, 11]. Their knowl- edge, while broad, remains static–limiting rapid adaptation and undermining the goal of true generalist behavior. Humans, in contrast, adapt effortlessly to new tasks by leveraging past experiences [2, 31, 40]. As illus- trated in Fig. 1 (a), when encountering an unfamili",
+      "authors": [
+        "Yue Zhang",
+        "Rui Wang",
+        "Jiehong Lin",
+        "Zhongrui Wang",
+        "Xiaojuan Qi"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_28b829e3e0c905438f5a:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_28b829e3e0c905438f5a",
+      "paper_title": "Retrieval-VLA: Training-Free In-Context Adaptation for Vision-Language-Action Models",
+      "quote": "Paper Title: Retrieval-VLA: Training-Free In-Context Adaptation for Vision-Language-Action Models Venue: CVPR 2026 Findings Retrieval-VLA: Training-Free In-Context Adaptation for Vision-Language-Action Models Yue Zhang1∗ Rui Wang2∗ Jiehong Lin1 Zhongrui Wang2 Xiaojuan Qi1,† 1The University of Hong Kong 2Southern University of Science and Technology <redacted:email>, <redacted:email>, <redacted:email> <redacted:email> <redacted:email> Abstract Embodied AI aims to build agents that can perceive, reason, and act in the world. While Vision-Language-Action (VLA) models have made significant strides towards this goal by learning from large-scale datasets, they rema",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_28b829e3e0c905438f5a.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: OctoMed: Data Recipes for State-of-the-Art Multimodal Medical Reasoning OctoMed: Data Recipes for State-of-the-Art Multimodal Medical Reasoning Timothy Ossowski1,* Sheng Zhang2,* Qianchu Liu2 Guanghui Qin2 Reuben Tan2 Tristan Naumann2 Junjie Hu1 Hoifung Poon2 1University of Wisconsin–Madison, WI, USA 2Microsoft Research, Redmond, W A, USA Abstract High-quality and carefully curated data is a cornerstone of training medical large language models, as it directly im- pacts both generalization and robustness to unseen clinical tasks. We investigate strategies for training and data cu- ration to develop a robust multimodal reasoning model in the medical domain. Our work focuses on supervised fine- tuning (SFT) and explores data recipes that leverage struc- tured reasoning traces. Using our proposed data recipe, we scale experiments to a dataset of over 8 million exam- ples and 6.8 billion response tokens, achieving state-of-the- art performance among open-source models across diverse out-of-distribution medical benchmark tasks. Our results further indicate that curating a high-quality, diverse train- ing dataset with varying structured reasoning trace lengths enables the fine-tuned model to self-calibrate its reasoning trajectory lengths based on the downstream task, without explicit supervision. We present key insights, describe the data curation strategy, and outline next steps toward devel- oping robust medical vision-language reasoning system1. 1. Introduction Recent advances in large language models (LLMs) and mul- timodal reasoning systems have produced striking results across open-domain tasks such as general question answer- ing, planning, and multi-step reasoning. These models often start from strong general-purpose backbones and gain rea- soning capabilities through carefully designed post-training pipelines, such as supervised fine-tuning (SFT) or reinforce- ment learning (RL). However, applying such pipelines to medical reasoning presents a unique challenge that differs substantially from open-domain settings. Medical reason- ing must integrate heterogeneous signals across diverse, high-stakes modalities (e.g., radiology images [5, 59], gran- ular pathology slides [29, 53, 61], structured lab values, and complex clinical notes [1, 15, 37, 46]), interpret noisy or un- *Equal contribution 1Data and models available at:https://huggingface.co/OctoMed seen observations, and support long-horizon, safety-critical decisions. Consequently, multimodal medical reasoning de- mands models that can operate under substantial data distri- bution shifts, integrate information across a wide range of modalities, and maintain levels of fidelity and robustness far beyond those required in typical open-domain deployment. A central, yet often underexplored, design factor in achieving medical reasoning robustness lies not in architec- tural novelty or larger model backbones, but in theeffective curation of the data used to teach models how to reason.",
+      "authors": [
+        "Timothy Ossowski",
+        "Sheng Zhang",
+        "Qianchu Liu",
+        "Guanghui Qin",
+        "Reuben Tan",
+        "Tristan Naumann",
+        "Junjie Hu",
+        "Hoifung Poon"
+      ],
+      "chunk_id": "paper:00e07d782d986ce2f73bce8079fac24e04460b8b898f4d5ec068e62f3050ad38:0",
+      "extraction_record_id": "paper:00e07d782d986ce2f73bce8079fac24e04460b8b898f4d5ec068e62f3050ad38",
+      "paper_title": "OctoMed: Data Recipes for State-of-the-Art Multimodal Medical Reasoning",
+      "quote": "Paper Title: OctoMed: Data Recipes for State-of-the-Art Multimodal Medical Reasoning OctoMed: Data Recipes for State-of-the-Art Multimodal Medical Reasoning Timothy Ossowski1,* Sheng Zhang2,* Qianchu Liu2 Guanghui Qin2 Reuben Tan2 Tristan Naumann2 Junjie Hu1 Hoifung Poon2 1University of Wisconsin–Madison, WI, USA 2Microsoft Research, Redmond, W A, USA Abstract High-quality and carefully curated data is a cornerstone of training medical large language models, as it directly im- pacts both generalization and robustness to unseen clinical tasks. We investigate strategies for training and data cu- ration to develop a robust multimodal reasoning model in the medical domain. Our work focuses on su",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/00e07d782d986ce2f73bce8079fac24e04460b8b898f4d5ec068e62f3050ad38.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Tell2Adapt: A Unified Framework for Source Free Unsupervised Domain Adaptation via Vision Foundation Model Tell2Adapt: A Unified Framework for Source Free Unsupervised Domain Adaptation via Vision Foundation Model Yulong Shi1 Shijie Li1 Ziyi Li1 Lin Qi1,2,3*† 1College of Medicine and Biological Information Engineering, Northeastern University 2Engineering Research Center of Medical Imaging and Intelligent Analysis, Ministry of Education 3Key Laboratory of Medical Image Computing, Ministry of Education, Northeastern University Abstract Source Free Unsupervised Domain Adaptation (SFUDA) is critical for deploying deep learning models across di- verse clinical settings. However, existing methods are typ- ically designed for low-gap, specific domain shifts and cannot generalize into a unified, multi-modalities, and multi-target framework, which presents a major barrier to real-world application. To overcome this issue, we in- troduce Tell2Adapt, a novel SFUDA framework that har- nesses the vast, generalizable knowledge of the Vision Foun- dation Model (VFM). Our approach ensures high-fidelity VFM prompts through Context-Aware Prompts Regulariza- tion (CAPR), which robustly translates varied text prompts into canonical instructions. This enables the generation of high-quality pseudo-labels for efficiently adapting the lightweight student model to target domain. To guaran- tee clinical reliability, the framework incorporates Visual Plausibility Refinement (VPR), which leverages the VFM’s anatomical knowledge to re-ground the adapted model’s predictions in target image’s low-level visual features, ef- fectively removing noise and false positives. We conduct one of the most extensive SFUDA evaluations to date, val- idating our framework across 10 domain adaptation direc- tions and 22 anatomical targets, including brain, cardiac, polyp, and abdominal targets. Our results demonstrate that Tell2Adapt consistently outperforms existing approaches, achieving SOTA for a unified SFUDA framework in medi- cal image segmentation. Code are avaliable at Github. 1. Introduction Deep learning has demonstrated remarkable success in nat- ural image analysis tasks, yet translating this success to *Corresponding author (<redacted:email>). †This work was supported by the Key Research and Development Pro- gram of Liaoning Province (2024JH2/102500076) and Fundamental Re- search Funds for the Central Universities (N25BJD013). Figure 1. Distribution shift across imaging modalities in BraTS. Kolmogorov-Smirnov statistics quantify the divergence between intensity distributions of the four different imaging modalities. medical image analysis remains uniquely challenging. Un- like natural images, medical images present distinct charac- teristics, like low spatial resolution, complex tissue back- grounds, and modality-specific artifacts. These intrinsic properties exacerbate the vulnerability of deep learning models to domain shift caused by different scanning de- v",
+      "authors": [
+        "Yulong Shi",
+        "Shijie Li",
+        "Ziyi Li",
+        "Lin Qi"
+      ],
+      "chunk_id": "paper:056d04bc069190575554779de742e17d1b3dfccc9747eb340bff36ffbd5b15b7:0",
+      "extraction_record_id": "paper:056d04bc069190575554779de742e17d1b3dfccc9747eb340bff36ffbd5b15b7",
+      "paper_title": "Tell2Adapt: A Unified Framework for Source Free Unsupervised Domain Adaptation via Vision Foundation Model",
+      "quote": "Paper Title: Tell2Adapt: A Unified Framework for Source Free Unsupervised Domain Adaptation via Vision Foundation Model Tell2Adapt: A Unified Framework for Source Free Unsupervised Domain Adaptation via Vision Foundation Model Yulong Shi1 Shijie Li1 Ziyi Li1 Lin Qi1,2,3*† 1College of Medicine and Biological Information Engineering, Northeastern University 2Engineering Research Center of Medical Imaging and Intelligent Analysis, Ministry of Education 3Key Laboratory of Medical Image Computing, Ministry of Education, Northeastern University Abstract Source Free Unsupervised Domain Adaptation (SFUDA) is critical for deploying deep learning models across di- verse clinical settings. However, exi",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/056d04bc069190575554779de742e17d1b3dfccc9747eb340bff36ffbd5b15b7.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Generalized and Personalized Federated Learning with Black-Box Foundation Models via Orthogonal Transformations Generalized and Personalized Federated Learning with Black-Box Foundation Models via Orthogonal Transformations Eun Gyung Kong* † Je Won Yeom∗ Yonghoon Jeon‡ Taesup Kim§ Seoul National University Abstract Federated Learning (FL) facilitates decentralized model training while preserving data privacy. However, achiev- ing both robust generalization and effective personalization simultaneously in heterogeneous (non-IID) environments re- mains a formidable challenge. Furthermore, the widespread adoption of proprietary Foundation Models (FMs) intro- duces a critical requirement for dual privacy: (a) protecting sensitive client data and (b) securing the server’s valuable in- tellectual property. This mandates strictly black-box access to the FM. To address these multifaceted challenges, we in- troduceFEDOT, a novel FL framework optimized for black- box FMs.FEDOTemploys a shared global task-dependent classifier while facilitating local adaptation through client- specific orthogonal transformations applied externally to the FM embeddings. This architecture inherently guarantees that the FM’s internal parameters remain inaccessible and unmodified. By enforcing orthogonality,FEDOTeffectively mitigates gradient conflicts across diverse clients, which is theoretically bounded, preserves the semantic integrity of the FM representations, and achieves robust performance under significant data heterogeneity. The synergy of global and local parameters optimally balances generalization and personalization, markedly outperforming baseline FL meth- ods across diverse benchmarks. Extensive empirical analy- sis, including rigorous multi-seed validation and scalability assessments, substantiates the robustness, efficiency, and superior performance ofFEDOT. 1. Introduction The rapid evolution of deep learning underscores the ne- cessity of leveraging large-scale datasets for training high- performance models. However, the centralization of such data is increasingly infeasible due to stringent privacy reg- ulations and heightened concerns regarding data sensitiv- *Equal contribution. †Current affiliation: Mobilint, Inc. ‡Current affiliation: Kakao Healthcare Corp. §Corresponding author. ity. Federated Learning (FL) emerges as a compelling paradigm by enabling decentralized model training across distributed clients without necessitating centralized data ag- gregation [15, 16, 24]. While the primary goal of FL is often the development of a generalized model applicable to both existing and future clients, significant variations in local data distributions (non-IID settings) frequently demand personal- ized models. This personalization is particularly crucial in high-stakes domains such as healthcare [21]. Consequently, achieving an optimal equilibrium between generalization and personalization under severe data heterogeneity remains a fundamental chal",
+      "authors": [
+        "Eun Gyung Kong",
+        "Jewon Yeom",
+        "Yonghoon Jeon",
+        "Taesup Kim"
+      ],
+      "chunk_id": "paper:280aeb73d43af662e90ee368a14a3da1f4d7659893febfbed1280cb78a45616f:0",
+      "extraction_record_id": "paper:280aeb73d43af662e90ee368a14a3da1f4d7659893febfbed1280cb78a45616f",
+      "paper_title": "Generalized and Personalized Federated Learning with Black-Box Foundation Models via Orthogonal Transformations",
+      "quote": "Paper Title: Generalized and Personalized Federated Learning with Black-Box Foundation Models via Orthogonal Transformations Generalized and Personalized Federated Learning with Black-Box Foundation Models via Orthogonal Transformations Eun Gyung Kong* † Je Won Yeom∗ Yonghoon Jeon‡ Taesup Kim§ Seoul National University Abstract Federated Learning (FL) facilitates decentralized model training while preserving data privacy. However, achiev- ing both robust generalization and effective personalization simultaneously in heterogeneous (non-IID) environments re- mains a formidable challenge. Furthermore, the widespread adoption of proprietary Foundation Models (FMs) intro- duces a critical require",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/280aeb73d43af662e90ee368a14a3da1f4d7659893febfbed1280cb78a45616f.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning Zhenyu Zhang1, Yixiong Zou 1*, Yuhua Li 1*, Ruixuan Li 1, Guangyao Chen 2 1 School of Computer Science and Technology, Huazhong University of Science and Technology 2 National Key Laboratory for Multimedia Information Processing, Peking University {m202273680, yixiongz, idcliyuhua, rxli}@hust.edu.cn, <redacted:email> Abstract Source-Free Cross-Domain Few-Shot Learning (SF- CDFSL) focuses on fine-tuning with limited training data from target domains (e.g., medical or satellite images), where Vision-Language Models (VLMs) such as CLIP and SigLIP have shown promising results. Current works in tra- ditional visual models suggest that improving visual dis- criminability enhances performance. However, in VLM- based SF-CDFSL tasks, we find thatstrengthening visual- modal discriminability actually suppresses VLMs’ perfor- mance. In this paper, we aim to delve into this phenomenon for an interpretation and a solution. By both theoreti- cal and experimental proofs, our study reveals that fine- tuning with the typical cross-entropy loss (Lvlm) inherently includes a visual learning part and a cross-modal learn- ing part, where the cross-modal part is crucial for recti- fying the heavily disrupted modality misalignment in SF- CDFSL. However, we find that the visual learning essen- tially acts as a shortcut that encourages the model to re- duceL vlm without considering the cross-modal part, there- fore hindering the cross-modal alignment and harming the performance. Based on this interpretation, we further pro- pose an approach to address this problem: first, we per- turb the visual learning to guide the model to focus on the cross-modal alignment. Then, we use the visual-text seman- tic relationships to gradually align the visual and textual modalities during the fine-tuning. Extensive experiments on various settings, backbones (CLIP , SigLip, PE-Core), and tasks (4 CDFSL datasets and 11 FSL datasets) show that we consistently set new state-of-the-art results. Code is available at https://github.com/zhenyuZ-HUST/CVPR26- Mind-the-Discriminability-Trap. 1. Introduction Cross-domain few-shot learning (CDFSL) [7, 10, 45, 67, 69] aims to address target-domain tasks (such as medical *Corresponding author. or satellite image recognition) with limited data by leverag- ing knowledge transferred from large-scale source-domain datasets (such as ImageNet). Traditional CDFSL works fo- cus on the source-domain training to obtain a generaliz- able model for various target domains. However, in real- world scenarios, issues such as computational burden and data privacy make source-domain training infeasible. As a result, the source-free CDFSL task (SF-CDFSL) [33, 45, 48, 58, 61, 66] is proposed to focus solely on the finetun- ing strategy on the scarce training data of target domains. Currently, VLMs, such as",
+      "authors": [
+        "Zhenyu Zhang",
+        "Yixiong Zou",
+        "Yuhua Li",
+        "Ruixuan Li",
+        "Guangyao Chen"
+      ],
+      "chunk_id": "paper:309e5bedeba4ac06d8596596a051db8503f630630a91da872e2b95af0e67d879:0",
+      "extraction_record_id": "paper:309e5bedeba4ac06d8596596a051db8503f630630a91da872e2b95af0e67d879",
+      "paper_title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "quote": "Paper Title: Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning Zhenyu Zhang1, Yixiong Zou 1*, Yuhua Li 1*, Ruixuan Li 1, Guangyao Chen 2 1 School of Computer Science and Technology, Huazhong University of Science and Technology 2 National Key Laboratory for Multimedia Information Processing, Peking University {m202273680, yixiongz, idcliyuhua, rxli}@hust.edu.cn, <redacted:email> Abstract Source-Free Cross-Domain Few-Shot Learning (SF- CDFSL) focuses on fine-tuning with limited training data from target domains (e.g., medical or satellite images), where Vision-Language Models (VLMs) such",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/309e5bedeba4ac06d8596596a051db8503f630630a91da872e2b95af0e67d879.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: ChimeraLoRA: Multi-Head LoRA-Guided Synthetic Datasets ChimeraLoRA: Multi-Head LoRA-Guided Synthetic Datasets Hoyoung Kim1 Minwoo Jang1 Jabin Koo2 Sangdoo Yun3 Jungseul Ok1,2 Graduate School of AI, POSTECH1, Dept. of CSE, POSTECH 2, NA VER AI Lab 3 https://cskhy16.github.io/chimeralora Abstract Beyond general recognition tasks, specialized domains and fine-grained settings often encounter data scarcity, espe- cially for tail classes. To obtain less biased and more re- liable models under such scarcity, practitioners leverage diffusion models to supplement underrepresented regions of real data. Specifically, recent studies fine-tune pretrained diffusion models with LoRA on few-shot real sets to synthe- size additional images. While an image-wise LoRA trained on a single image captures fine-grained details yet offers limited diversity, a class-wise LoRA trained over all shots produces diverse images as it encodes class priors yet tends to overlook fine details. To combine both benefits, we sepa- rate the adapter into a class-shared LoRAAfor class priors and per-image LoRAsBfor image-specific characteristics. To expose coherent class semantics in the shared LoRAA, we propose a semantic boosting by preserving class bound- ing boxes during training. For generation, we composeA with a mixture ofBusing coefficients drawn from a Dirich- let distribution. Across diverse datasets, our synthesized images are both diverse and detail-rich while closely align- ing with the few-shot real distribution, yielding robust gains in downstream classification accuracy. 1. Introduction While general recognition tasks enjoy abundant and class-balanced data, specialized domains often face data scarcity [3, 25, 46] and long-tailed class distributions [5, 27]. For example, class rarity in fine-grained tasks can limit data collection, leaving only a few labeled images per class [12, 35]. Training under such data scarcity often causes models to overfit and learn decision boundaries bi- ased toward majority classes, degrading generalization per- formance [2]. To supplement limited data, recent work leverages generative priors in pretrained text-to-image dif- fusion models [38] to synthesize additional training images by conditioning class names with text prompts [15]. How- ever, without guidance from real images, synthetic data eas- ily drifts from the target distribution and lower downstream accuracy [15, 44]. To narrow the real-to-synthetic gap, recent work ex- ploits few-shot real images [6, 15, 20, 21]. Specifically, a training-free image-wise baseline initializes the diffusion process from features of a single reference image to synthe- size samples close to that reference [15]. Beyond this, an image-wise variant embeds the reference into a diffusion model by fine-tuning lightweight low-rank adapters (Lo- RAs) [17], enabling the model to capture fine-grained de- tails [21]. However, these image-wise approaches make it difficult to generate diverse images, as",
+      "authors": [
+        "Hoyoung Kim",
+        "Minwoo Jang",
+        "Jabin Koo",
+        "Sangdoo Yun",
+        "Jungseul Ok"
+      ],
+      "chunk_id": "paper:311c3c2920ecdd17844d3188aa75f784634e6e54bc88f365a666613bd7033249:0",
+      "extraction_record_id": "paper:311c3c2920ecdd17844d3188aa75f784634e6e54bc88f365a666613bd7033249",
+      "paper_title": "ChimeraLoRA: Multi-Head LoRA-Guided Synthetic Datasets",
+      "quote": "Paper Title: ChimeraLoRA: Multi-Head LoRA-Guided Synthetic Datasets ChimeraLoRA: Multi-Head LoRA-Guided Synthetic Datasets Hoyoung Kim1 Minwoo Jang1 Jabin Koo2 Sangdoo Yun3 Jungseul Ok1,2 Graduate School of AI, POSTECH1, Dept. of CSE, POSTECH 2, NA VER AI Lab 3 https://cskhy16.github.io/chimeralora Abstract Beyond general recognition tasks, specialized domains and fine-grained settings often encounter data scarcity, espe- cially for tail classes. To obtain less biased and more re- liable models under such scarcity, practitioners leverage diffusion models to supplement underrepresented regions of real data. Specifically, recent studies fine-tune pretrained diffusion models with LoRA on few-sh",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/311c3c2920ecdd17844d3188aa75f784634e6e54bc88f365a666613bd7033249.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models Jin Liu1 Ning Xi1* Yinbin Miao1 Junkang Liu2 1 Xidian University 2 Tianjin University {jinliu9787, junkangliukk}@gmail.com;{nxi, ybmiao}@xidian.edu.cn Abstract Balancing convergence efficiency and robustness under Dif- ferential Privacy (DP) is a central challenge in Federated Learning (FL). Although AdamW accelerates training and fine-tuning in large-scale models, we find that directly ap- plying it to Differentially Private FL (DPFL) suffers from three major issues: (i) data heterogeneity and privacy noise jointly amplify the variance of the second-moment esti- mator, (ii) DP perturbations bias the second-moment es- timator, and (iii) DP amplifies AdamW’s sensitivity to lo- cal overfitting, worsening client drift. We propose DP- FedAdamW, the first AdamW-based optimizer for DPFL. It restores the effectiveness of AdamW under DP by stabiliz- ing second-moment variance, removing DP-induced bias, and aligning local updates with the global descent direc- tion to curb client drift. Theoretically, we establish an unbi- ased second-moment estimator and prove a linearly accel- erated convergence rate without any heterogeneity assump- tion, while providing tighter(ε, δ)-DP guarantees. Our em- pirical results demonstrate the strong performance of DP- FedAdamW across language and vision Transformers, as well as ResNet-18. On Tiny-ImageNet (Swin-Base,ε=1), DP-FedAdamW outperforms the state-of-the-art (SOTA) by 5.83%. The code is available athttps://github. com/junkangLiu0/DP-FedAdamW. 1. Introduction As data volumes surge and privacy concerns grow, central- ized learning methods face increasing limitations in terms of security and collaboration. Federated Learning (FL) [40] enables decentralized training without sharing raw data, re- ducing privacy risks [36]. However, FL model updates re- main vulnerable to attacks [9, 43, 62, 64]. Differential Pri- vacy (DP) [7] provides formal protection by adding noise, but this increases gradient variance and hinders conver- gence [71], especially under non-IID data. The emergence of large-scale models such as Swin *Corresponding author. Figure 1. Illustration of our DP-FedAdamW. It aggregates the mean of block-wise bias-corrected second-moment estimates and performs local–global alignment to stabilize DPFL optimization. Transformer [38], BERT [16], and GPT [2] has become dominant in vision and language tasks. These deep, parameter-heavy models are highly sensitive to optimiza- tion settings, which not only affect training stability but also overall performance. Most DPFL algorithms are built on SGD and adopt the DPSGD [1] mechanism for preserving privacy [13, 14, 44]. While effective for small-scale net- works, DPSGD becomes inefficient for large Transformer models as the combination of gradient clipping and injected noise severely dist",
+      "authors": [
+        "Jin Liu",
+        "Ning Xi",
+        "Yinbin Miao",
+        "Junkang Liu"
+      ],
+      "chunk_id": "paper:4c1be5c40afd631ac00a60f3587614647c19308d4afeafebc7eedfd2235dfde5:0",
+      "extraction_record_id": "paper:4c1be5c40afd631ac00a60f3587614647c19308d4afeafebc7eedfd2235dfde5",
+      "paper_title": "DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models",
+      "quote": "Paper Title: DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models DP-FedAdamW: An Efficient Optimizer for Differentially Private Federated Large Models Jin Liu1 Ning Xi1* Yinbin Miao1 Junkang Liu2 1 Xidian University 2 Tianjin University {jinliu9787, junkangliukk}@gmail.com;{nxi, ybmiao}@xidian.edu.cn Abstract Balancing convergence efficiency and robustness under Dif- ferential Privacy (DP) is a central challenge in Federated Learning (FL). Although AdamW accelerates training and fine-tuning in large-scale models, we find that directly ap- plying it to Differentially Private FL (DPFL) suffers from three major issues: (i) data heterogeneity and privacy noise j",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/4c1be5c40afd631ac00a60f3587614647c19308d4afeafebc7eedfd2235dfde5.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: GeoSANE: Learning Geospatial Representations from Models, Not Data GeoSANE: Learning Geospatial Representations from Models, Not Data Jo¨elle Hanna1 Damian Falk1 Stella X. Yu2 Damian Borth1,3 1 University of St.Gallen 2 University of Michigan and UC Berkeley 3 ESAΦ-Lab Abstract Recent advances in remote sensing have led to an increase in the number of available foundation models; each trained on different modalities, datasets, and objectives, yet cap- turing only part of the vast geospatial knowledge land- scape. While these models show strong results within their respective domains, their capabilities remain complemen- tary rather than unified. Therefore, instead of choosing one model over another, we aim to combine their strengths into a single shared representation. We introduce GeoSANE, a geospatial model foundry that learns a unified neural rep- resentation from the weights of existing foundation mod- els and task-specific models, able to generate novel neural networks weights on-demand. Given a target architecture, GeoSANE generates weights ready for finetuning for clas- sification, segmentation, and detection tasks across mul- tiple modalities. Models generated by GeoSANE consis- tently outperform their counterparts trained from scratch, match or surpass state-of-the-art remote sensing founda- tion models, and outperform models obtained through prun- ing or knowledge distillation when generating lightweight networks. Evaluations across ten diverse datasets and on GEO-Bench confirm its strong generalization capabil- ities. By shifting from pre-training to weight generation, GeoSANE introduces a new framework for unifying and transferring geospatial knowledge across models and tasks. Code is available at hsg-aiml.github.io/GeoSANE/. 1. Introduction Foundation models have transformed computer vision and remote sensing by providing strong, task-agnostic repre- sentations capable of adapting towards a diverse set of downstream tasks. In remote sensing, foundation mod- els [1, 7, 8, 13, 15, 20, 24, 25, 36, 50, 60] have demonstrated that large-scale pretraining on multispectral and multimodal satellite data yields transferable representations for classifi- cation, segmentation, and detection. However, despite their success, the landscape of remote sensing foundation mod- els (RSFMs) remains fragmented: each model specializes in a subset of sensors, spatial resolutions, or objectives, with many models being complementary and some being more Figure 1. Instead of pretraining geospatial (foundation) models from satellite data (top), GeoSANE proposes to leverage publicly available geospatial (foundation) models to train a shared latent representation encapsulating their knowledge to generate model weights tailored for specific downstream task (bottom). comprehensive than others. Recent surveys [29, 59] count more than 70 RSFMs, with more RSFM joining this list. As a result, users must repeatedly decide which RSFM to select or retrain for",
+      "authors": [
+        "Joëlle Hanna",
+        "Damian Falk",
+        "Stella X. Yu",
+        "Damian Borth"
+      ],
+      "chunk_id": "paper:723c0f07487ce777ab7300e6eebfa5d5da77455c2c90b6475159915cb1f4f23a:0",
+      "extraction_record_id": "paper:723c0f07487ce777ab7300e6eebfa5d5da77455c2c90b6475159915cb1f4f23a",
+      "paper_title": "GeoSANE: Learning Geospatial Representations from Models, Not Data",
+      "quote": "Paper Title: GeoSANE: Learning Geospatial Representations from Models, Not Data GeoSANE: Learning Geospatial Representations from Models, Not Data Jo¨elle Hanna1 Damian Falk1 Stella X. Yu2 Damian Borth1,3 1 University of St.Gallen 2 University of Michigan and UC Berkeley 3 ESAΦ-Lab Abstract Recent advances in remote sensing have led to an increase in the number of available foundation models; each trained on different modalities, datasets, and objectives, yet cap- turing only part of the vast geospatial knowledge land- scape. While these models show strong results within their respective domains, their capabilities remain complemen- tary rather than unified. Therefore, instead of choosing on",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/723c0f07487ce777ab7300e6eebfa5d5da77455c2c90b6475159915cb1f4f23a.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: MultiModalPFN: Extending Prior-Data Fitted Networks for Multimodal Tabular Learning MultiModalPFN: Extending Prior-Data Fitted Networks for Multimodal Tabular Learning Wall Kim Samsung Electronics Hwaseong, South Korea <redacted:email> Chaeyoung Song Hanul Kim Seoul National University of Science and Technology Seoul, South Korea {cysong, hukim}@seoultech.ac.kr Abstract Recently, TabPFN has gained attention as a foundation model for tabular data. However, it struggles to inte- grate heterogeneous modalities such as images and text, which are common in domains like healthcare and mar- keting, thereby limiting its applicability. To address this, we present the Multi-Modal Prior-data Fitted Network (MMPFN), which extends TabPFN to handle tabular and non-tabular modalities in a unified manner. MMPFN com- prises per-modality encoders, modality projectors, and pre- trained foundation models. The modality projectors serve as the critical bridge, transforming non-tabular embed- dings into tabular-compatible tokens for unified process- ing. To this end, we introduce a multi-head gated MLP and a cross-attention pooler that extract richer context from non-tabular inputs while mitigates attention imbalance is- sue in multimodal learning. Extensive experiments on med- ical and general-purpose multimodal datasets demonstrate that MMPFN consistently outperforms competitive state-of- the-art methods and effectively exploits non-tabular modal- ities alongside tabular features. These results highlight the promise of extending prior-data fitted networks to the multimodal setting, offering a scalable and effective framework for heterogeneous data learning. The source code is available athttps:// github.com/ too- z/MultiModalPFN. 1. Introduction Tabular data is one of the most widely used data formats across domains such as healthcare, finance, and marketing. Traditionally, gradient-boosted decision trees [5, 32, 44] have dominated this field, owing to their fast training and strong predictive performance. However, recent progress in modern tabular deep learning models [2, 49] has shown that deep architectures can learn more expressive tabular repre- sentations and often surpass traditional tree-based methods. These advances have also broadened the scope of tabular data analysis to multimodal settings, where structured fea- tures are combined with unstructured modalities such as im- ages and text [18]; for example, diagnostic tasks may jointly leverage structured test results and medical images [25, 47], while marketing applications may integrate numerical sales records with textual product reviews [9, 51]. Despite this growing interest, attempts to extend gradient-boosted de- cision trees to heterogeneous data types have yielded only modest gains, and deep learning models that jointly em- bed tabular data with images or text, while promising, often suffer from limited performance in data-scarce regimes and slow training [8, 59]. More recently, TabPF",
+      "authors": [
+        "Wall Kim",
+        "Chaeyoung Song",
+        "Hanul Kim"
+      ],
+      "chunk_id": "paper:79bfba38fbe30f46f0b0a4927bb0fa4d885a0c0597251d4ce019e8ed41693bc0:0",
+      "extraction_record_id": "paper:79bfba38fbe30f46f0b0a4927bb0fa4d885a0c0597251d4ce019e8ed41693bc0",
+      "paper_title": "MultiModalPFN: Extending Prior-Data Fitted Networks for Multimodal Tabular Learning",
+      "quote": "Paper Title: MultiModalPFN: Extending Prior-Data Fitted Networks for Multimodal Tabular Learning MultiModalPFN: Extending Prior-Data Fitted Networks for Multimodal Tabular Learning Wall Kim Samsung Electronics Hwaseong, South Korea <redacted:email> Chaeyoung Song Hanul Kim Seoul National University of Science and Technology Seoul, South Korea {cysong, hukim}@seoultech.ac.kr Abstract Recently, TabPFN has gained attention as a foundation model for tabular data. However, it struggles to inte- grate heterogeneous modalities such as images and text, which are common in domains like healthcare and mar- keting, thereby limiting its applicability. To address this, we present the Multi-Modal Prio",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/79bfba38fbe30f46f0b0a4927bb0fa4d885a0c0597251d4ce019e8ed41693bc0.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Controllable Federated Prompt Learning at Test Time Controllable Federated Prompt Learning at Test Time Rui Zhu1* Liang Bai1* Yanming Guo1 Yirun Ruan1 Tianyuan Yu1† Zhihe Lu2† 1National University of Defense Technology 2Hamad Bin Khalifa University Abstract Federated Prompt Learning (FPL) has recently attracted increasing attention for its ability to leverage large-scale vision-language models such as CLIP within federated learning frameworks. While existing studies have advanced FPL through personalization strategies to enhance client- specific performance, personalized models often suffer se- vere degradation when deployed across unseen domains due to distribution shifts. In this paper, we take the first step toward exploring Test-Time FPL (TTFPL), aiming to bridge the cross-domain performance gap with minimal ef- fort, requiring only unlabeled target-domain data. We pro- pose COTE, a tri-prompt controllable TTFPL framework that dynamically balances three complementary prompts: the global prompt from standard FPL, the local prompt from personalized FPL, and the frozen CLIP prompt. Specifi- cally, we introduce a novel confidence-guided Model-Data Alignment (MoDA) metric in COTE that quantifies align- ment at both macro and micro levels, capturing the con- sistency between model predictions and data distributions. By integrating MoDA with model confidence, COTE adap- tively adjusts the contribution of each prompt at test time, enabling robust generalization across heterogeneous clients and unseen domains without requiring labeled data. Exten- sive experiments on multiple benchmark datasets demon- strate that our method consistently improves target-domain performance, setting a new direction for adaptive FPL. 1. Introduction Federated Learning (FL) [34] has recently gained promi- nence as a scalable and privacy-preserving solution for training models across decentralized edge devices. Unlike conventional centralized learning that requires aggregating raw data to a single server, FL enables local devices to col- laboratively optimize a global model while keeping data on- device. This paradigm is particularly valuable in IoT-driven scenarios such as smart cameras, autonomous vehicles, and industrial sensing [10, 35, 49], where data is sensitive. By *Equal contribution †Corresponding authors DEPLOYMENT Test-time Federated Prompt Learning POST-TRAINING Personalized Federated Prompt Learning TRAINING Federated Prompt Learning … Server Local Prompt Global Prompt (Training) Aggregation Client #1 Client #2 Client #N Local Data Personalized Local Prompts Global Prompt (Trained) Wild Data Adapted prompts Global Prompt Pretrained VLM prompt Figure 1. Illustration of three federated learning paradigms — Federated Prompt Learning (FPL), Personalized Federated Prompt Learning (PFPL), and Test-Time Federated Prompt Learning (TTFPL) — all centered on local data adaptation. FPL leverages the strong generalization of Vision-Language Models (VLMs), whil",
+      "authors": [
+        "Rui Zhu",
+        "Liang Bai",
+        "Yanming Guo",
+        "Yirun Ruan",
+        "Tianyuan Yu",
+        "Zhihe Lu"
+      ],
+      "chunk_id": "paper:9724a329fb6ce6f8639e958c5f41cd6a6c2e487450e872893d19bd477613e3cf:0",
+      "extraction_record_id": "paper:9724a329fb6ce6f8639e958c5f41cd6a6c2e487450e872893d19bd477613e3cf",
+      "paper_title": "Controllable Federated Prompt Learning at Test Time",
+      "quote": "Paper Title: Controllable Federated Prompt Learning at Test Time Controllable Federated Prompt Learning at Test Time Rui Zhu1* Liang Bai1* Yanming Guo1 Yirun Ruan1 Tianyuan Yu1† Zhihe Lu2† 1National University of Defense Technology 2Hamad Bin Khalifa University Abstract Federated Prompt Learning (FPL) has recently attracted increasing attention for its ability to leverage large-scale vision-language models such as CLIP within federated learning frameworks. While existing studies have advanced FPL through personalization strategies to enhance client- specific performance, personalized models often suffer se- vere degradation when deployed across unseen domains due to distribution shifts. In t",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/9724a329fb6ce6f8639e958c5f41cd6a6c2e487450e872893d19bd477613e3cf.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Learning Generalizable 3D Medical Image Representations from Mask-Guided Self-Supervision Learning Generalizable 3D Medical Image Representations from Mask-Guided Self-Supervision Yunhe Gao, Yabin Zhang, Chong Wang, Jiaming Liu, Maya Varma, Jean-Benoit Delbrouck, Akshay Chaudhari, Curtis Langlotz Stanford University Abstract Foundation models have transformed vision and lan- guage by learning general-purpose representations from large-scale unlabeled data, yet 3D medical imaging lacks analogous approaches. Existing self-supervised methods rely on low-level reconstruction or contrastive objectives that fail to capture the anatomical semantics critical for medical image analysis, limiting transfer to downstream tasks. We present MASS (MAsk-guided Self-Supervised learning), which treats in-context segmentation as the pre- text task for learning general-purpose medical imaging representations. MASS’s key insight is that automatically generated class-agnostic masks provide sufficient struc- tural supervision for learning semantically rich representa- tions. By training on thousands of diverse mask proposals spanning anatomical structures and pathological findings, MASS learns what semantically defines medical structures: the holistic combination of appearance, shape, spatial con- text, and anatomical relationships. We demonstrate effec- tiveness across data regimes: from small-scale pretraining on individual datasets (20-200 scans) to large-scale multi- modal pretraining on 5K CT, MRI, and PET volumes, all without annotations. MASS demonstrates: (i) few-shot seg- mentation on novel structures, (ii) matching full supervision with only 20-40% labeled data while outperforming self- supervised baselines by over 20 in Dice score in low-data regimes, and (iii) frozen-encoder classification on unseen pathologies that matches full supervised training with thou- sands of samples. Mask-guided self-supervised pretraining captures broadly generalizable knowledge, opening a path toward 3D medical imaging foundation models without ex- pert annotations. Code is available here. 1. Introduction Large-scale self-supervised learning (SSL) has transformed artificial intelligence. Foundation models like GPT [8], CLIP [42], and DINO [11, 40, 47] learn general-purpose representations from vast unlabeled data that transfer broadly with minimal adaptation. For example, linear probes on frozen features often rival specialized models [2], and few-shot learning enables rapid deployment to new do- mains [3, 7, 59]. A single pretrained model serves diverse downstream applications, from classification to segmenta- tion [30]. However, 3D medical imaging lacks an equiva- lent foundation. Medical imaging presents unique challenges that expose the limitations of existing pretraining paradigms. Unlike natural images where semantically meaningful content oc- cupies sparse regions against extensive backgrounds, most voxels in a medical scan carry clinical significance [51]: b",
+      "authors": [
+        "Yunhe Gao",
+        "Yabin Zhang",
+        "Chong Wang",
+        "Jiaming Liu",
+        "Maya Varma",
+        "Jean-Benoit Delbrouck",
+        "Akshay Chaudhari",
+        "Curtis Langlotz"
+      ],
+      "chunk_id": "paper:b8752a36550460f84456d3749e9652c008c024257d9f605611084647ed196c07:0",
+      "extraction_record_id": "paper:b8752a36550460f84456d3749e9652c008c024257d9f605611084647ed196c07",
+      "paper_title": "Learning Generalizable 3D Medical Image Representations from Mask-Guided Self-Supervision",
+      "quote": "Paper Title: Learning Generalizable 3D Medical Image Representations from Mask-Guided Self-Supervision Learning Generalizable 3D Medical Image Representations from Mask-Guided Self-Supervision Yunhe Gao, Yabin Zhang, Chong Wang, Jiaming Liu, Maya Varma, Jean-Benoit Delbrouck, Akshay Chaudhari, Curtis Langlotz Stanford University Abstract Foundation models have transformed vision and lan- guage by learning general-purpose representations from large-scale unlabeled data, yet 3D medical imaging lacks analogous approaches. Existing self-supervised methods rely on low-level reconstruction or contrastive objectives that fail to capture the anatomical semantics critical for medical image analysis,",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/b8752a36550460f84456d3749e9652c008c024257d9f605611084647ed196c07.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Interpretable Cross-Domain Few-Shot Learning with Rectified Target-Domain Local Alignment Interpretable Cross-Domain Few-Shot Learning with Rectified Target-Domain Local Alignment Yaze Zhao, Yixiong Zou *, Yuhua Li, Ruixuan Li School of Computer Science and Technology, Huazhong University of Science and Technology {zyaz, yixiongz, idcliyuhua, rxli}@hust.edu.cn Abstract Cross-Domain Few-Shot Learning (CDFSL) adapts models trained with large-scale general data (source domain) to downstream target domains with only scarce training data, where the research on vision-language models (e.g., CLIP) is still in the early stages. Typical downstream domains, such as medical diagnosis, require fine-grained visual cues for interpretable recognition, but we find that current fine- tuned CLIP models can hardly focus on these cues, albeit they can roughly focus on important regions in source do- mains. Although current works have demonstrated CLIP’s shortcomings in capturing local subtle patterns, in this pa- per, we find thatthe domain gap and scarce training data further exacerbate such shortcomings, much more than that of holistic patterns, which we call the local misalign- ment problem in CLIP-based CDFSL. To address this prob- lem, due to the lack of supervision in aligning local visual features and text semantics, we turn to self-supervision in- formation. Inspired by the translation task, we propose the CC-CDFSL method with cycle consistency, which translates local visual features into text features and then translates them back into visual features (and vice versa), and con- strains the original features close to the translated back fea- tures. To reduce the noise imported by richer information in the visual modality, we further propose a Semantic Anchor mechanism, which first augments visual features to provide a larger corpus for the text-to-image mapping, and then shrinks the image features to filter out irrelevant image- to-text mapping. Extensive experiments on various bench- marks, backbones, and fine-tuning methods show we can (1) effectively improve the local vision-language alignment, (2) enhance the interpretability of learned patterns and model decisions by visualizing patches, and (3) achieve state-of- the-art performance. Code is available at CC-CDFSL. 1. Introduction Deep learning has achieved breakthrough progress in com- puter vision [4, 7, 19, 44, 45]. However, these achievements *Corresponding author. Figure 1. Fine-grained visual cues (marked as red boxes) are cru- cial in specialized fields like interpretable medical diagnosis (a). However, in target domains, the fine-tuned CLIP cannot focus on these subtle patterns (b), but in source domains (c), CLIP can still roughly capture all important regions for recognition. Therefore, we hypothesize that the domain gap and scarce training data ex- acerbate CLIP’s shortcomings in capturing subtle patterns, much more than that of holistic patterns, which we aim to address. are main",
+      "authors": [
+        "Yaze Zhao",
+        "Yixiong Zou",
+        "Yuhua Li",
+        "Ruixuan Li"
+      ],
+      "chunk_id": "paper:cf7d04a43548663533862fa8a51740e43d72cb1268b839cb0cf0dfc371831678:0",
+      "extraction_record_id": "paper:cf7d04a43548663533862fa8a51740e43d72cb1268b839cb0cf0dfc371831678",
+      "paper_title": "Interpretable Cross-Domain Few-Shot Learning with Rectified Target-Domain Local Alignment",
+      "quote": "Paper Title: Interpretable Cross-Domain Few-Shot Learning with Rectified Target-Domain Local Alignment Interpretable Cross-Domain Few-Shot Learning with Rectified Target-Domain Local Alignment Yaze Zhao, Yixiong Zou *, Yuhua Li, Ruixuan Li School of Computer Science and Technology, Huazhong University of Science and Technology {zyaz, yixiongz, idcliyuhua, rxli}@hust.edu.cn Abstract Cross-Domain Few-Shot Learning (CDFSL) adapts models trained with large-scale general data (source domain) to downstream target domains with only scarce training data, where the research on vision-language models (e.g., CLIP) is still in the early stages. Typical downstream domains, such as medical diagnosis, requ",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/cf7d04a43548663533862fa8a51740e43d72cb1268b839cb0cf0dfc371831678.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: TransKV: A Data-Driven Pruning Method for Large Foundation Models Venue: CVPR 2026 Findings TransKV: A Data-Driven Pruning Method for Large Foundation Models Guangning Xu1, Fanxu Meng2,3*, Ruijie Zhou4, Michael K. NG1, Wenjie Pei4, Muhan Zhang2,3 1. Department of Mathematics, Hong Kong Baptist University. 2. Institute for Artificial Intelligence, Peking University. 3. State Key Laboratory of General Artificial Intelligence, Peking University. 4. Computer Science and Technology, Harbin Institute of Technology, Shenzhen. Abstract Large Foundation Models (LFMs) have achieved remark- able success across various domains, yet their enormous parameter counts severely hinder deployment on resource- constrained devices. Recent pruning methods leverage low- rank structures in attention mechanisms, with SOTA tech- niques like CLOVER and Olica targeting redundancies in weight pairs (e.g.,W i Q(W i K)⊤ fromi-th attention head) to enable more aggressive compression than single-matrix pruning. However, these static approaches overlook data- driven interactions, as singular value distributions of static weight pairs differ significantly from data-driven coun- terparts (e.g.,XW i Q(W i K)⊤X ⊤), often yielding subopti- mal performance. To address this, we introduce TransKV , a data-driven pruning framework that derives a projec- tion matrix from keys (XW i K) and values (XW i V ), seam- lessly integrating it into weight-pair computations for pre- cise low-rank truncation. TransKV natively supports core LFM components, including MHA, GQA, RMSNorm, and RoPE, ensuring compatibility with contemporary LFMs. Extensive experiments on diverse benchmarks across mul- tiple domains validate TransKV’s superiority, outperform- ing SOTA methods on various LFMs at equivalent com- pression ratios. The code is available on GitHub through: https://github.com/xuguangning1218/TransKV 1. Introduction Large Foundation Models (LFMs) [48] have achieved re- markable success across diverse domains, including natural language processing [1, 7, 45], computer vision [13, 34, 57], and speech processing [43, 47]. These LFMs empower a wide range of applications, such as machine translation, ob- ject detection, and visual question answering, thereby driv- ing innovation in AI-driven solutions. However, the mas- *Fanxu Meng is the corresponding author. 0 10 20 30 40 50 60 Hidden Size 0.0 0.2 0.4 0.6 0.8 1.0Normalized Singular Values Pruning on ViT-Tiny 50% 40% 30% 20% 10% 7.36 15.42 22.8 30.55 33.71 18.91 27.56 33.92 38.76 41.56 Singular Values Curves from TransKV Singular Values Curves from CLOVER Figure 1. We illustrate one attention head in a ViT-Tiny model with ImageNet-1K (see Appendix A.1 for more ViT variants‘ ex- amples). The left panel reveals a marked difference in singular value distributions between CLOVER (Wi Q(W i K )⊤) and TransKV (XW i Q(W i K )⊤X ⊤). The right panel shows accuracy for both methods on ViT-Tiny with ImageNet-1K, across compression ra- tios from 10% to 5",
+      "authors": [
+        "Guangning Xu",
+        "Fanxu Meng",
+        "Ruijie Zhou",
+        "Michael K Ng",
+        "Wenjie Pei",
+        "Muhan Zhang"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_5092632a0646da958094:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_5092632a0646da958094",
+      "paper_title": "TransKV: A Data-Driven Pruning Method for Large Foundation Models",
+      "quote": "Paper Title: TransKV: A Data-Driven Pruning Method for Large Foundation Models Venue: CVPR 2026 Findings TransKV: A Data-Driven Pruning Method for Large Foundation Models Guangning Xu1, Fanxu Meng2,3*, Ruijie Zhou4, Michael K. NG1, Wenjie Pei4, Muhan Zhang2,3 1. Department of Mathematics, Hong Kong Baptist University. 2. Institute for Artificial Intelligence, Peking University. 3. State Key Laboratory of General Artificial Intelligence, Peking University. 4. Computer Science and Technology, Harbin Institute of Technology, Shenzhen. Abstract Large Foundation Models (LFMs) have achieved remark- able success across various domains, yet their enormous parameter counts severely hinder deployment",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_5092632a0646da958094.pdf"
+    },
+    {
+      "abstract_window": "Presentation: PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks Timestamp: 0.48-119.27s Welcome. We are excited to present PETA, a visual paraphrase attacks safe and distortion-free image watermarking technique specifically designed for AI generated images. This work is a collaborative effort across Pittspilani, TripleI, Dilly, Stanford University, Amazon AI and Meta AI. To the best of our knowledge, Pavi is the first ever watermarking technique proposed to resist automated AI based paraphrase attacks on images. But wait, watermarking for images is a wellstudied paradigm. Researchers have been studying it for three to four decades and dozens of watermarking techniques already exist in the literature. So why do we need a new method? What has changed? In our previous paper titled the brittleleness of AI generated image watermarking techniques examining their robustness against visual paraphrasing attacks, we introduced and categorically demonstrated the potential risks posed by visual paraphrase attacks. These attacks are fundamentally different from traditional watermark removal techniques such as brightness adjustment, JPEG compression, Gaussian noise addition, and adversarial purification. introduced the idea of visual paraphrasing previously in our paper. Modern Genai systems are capable of producing slight variations of a given image that maintain the duplicate semantic content while differing in visual presentation. In our proposed visual paraphrase method, we introduce two key parameters to control the degree of paraphrasing. Paraphrasing strength denoted as S and guidance scale denoted as GS. The paraphrasing strength S determines how much the image deviates from the original. A higher S allows for greater changes while a lower S preserves more of the original image details. The guidance scale GS controls how closely the paraphrased image aligns with the",
+      "chunk_id": "event_media_caption:-4oS_yo7MY4:0",
+      "extraction_record_id": "event_media_caption:-4oS_yo7MY4",
+      "paper_title": "PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks",
+      "quote": "Presentation: PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks Timestamp: 0.48-119.27s Welcome. We are excited to present PETA, a visual paraphrase attacks safe and distortion-free image watermarking technique specifically designed for AI generated images. This work is a collaborative effort across Pittspilani, TripleI, Dilly, Stanford University, Amazon AI and Meta AI. To the best of our knowledge, Pavi is the first ever watermarking technique proposed to resist automated AI based paraphrase attacks on images. But wait, watermarking for images is a wellstudied paradigm. Researchers have been studying it for three to four decades and dozens of wa",
+      "source_artifact_path": "storage/download-corpus/event-media/captions/-4oS_yo7MY4.en.vtt",
+      "title": "PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks"
+    },
+    {
+      "abstract_window": "Presentation: Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution Timestamp: 1.20-120.79s Hello everyone. Today I will present our work time without time. In this work we propose a novel pseudo tempmporal pre-training framework for spac-time video super resolution. The main question of this work is how to design an effective pre-training strategy for spac-time video super resolution where both spatial and temporal resolutions must be enhanced. While prior CVSR studies mainly focus on task specific architectures, pre-training strategies remain underexplored. Our key idea is that even without real video motion, we can learn useful STVSR representations by converting single images into pseudo temporal videos. As shown here, our method better restores fine structures such as fingers and crosswalk regions compared to existing video self-supervised learning methods. Our method is conceptually simple. First, we duplicate a single image into multiple frames to construct a pseudo temporal input. Then, we apply independent random zero masking to each frame. Although there is no real motion, different regions are visible across frames, which encourages the model to aggregate information across frames. Second, instead of adding a separate pre-training head, we directly pre-train the target STVSR network to reconstruct clean, highresolution, and high frame rate outputs. Finally, we introduce a difficulty adaptive pixel loss based on visibility count. Regions that are visible in fewer input frames are more difficult to reconstruct, so they receive larger loss weights. We now evaluate whether this design learns effective representations. The results show that our method learns stronger representations than existing",
+      "chunk_id": "event_media_caption:-6zdbx3bN6g:0",
+      "extraction_record_id": "event_media_caption:-6zdbx3bN6g",
+      "paper_title": "Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution",
+      "quote": "Presentation: Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution Timestamp: 1.20-120.79s Hello everyone. Today I will present our work time without time. In this work we propose a novel pseudo tempmporal pre-training framework for spac-time video super resolution. The main question of this work is how to design an effective pre-training strategy for spac-time video super resolution where both spatial and temporal resolutions must be enhanced. While prior CVSR studies mainly focus on task specific architectures, pre-training strategies remain underexplored. Our key idea is that even without real video motion, we can learn useful STVSR representations by converti",
+      "source_artifact_path": "storage/download-corpus/event-media/captions/-6zdbx3bN6g.en.vtt",
+      "title": "Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution"
+    }
+  ],
+  "corpus_inventory_sha256": "bc6f10978199147f425a459c9462079dbbd4f5aedb11d5ffd0f10a9fafc8a98b",
+  "extraction_record_ids": [
+    "event_media_caption:-4oS_yo7MY4",
+    "event_media_caption:-6zdbx3bN6g",
+    "event_media_caption:3yHWeFwZ5NE:segment:00061",
+    "event_media_caption:6sSx5IOpuio:segment:00001",
+    "event_media_caption:B8vRPURSsbw:segment:00005",
+    "event_media_caption:r6-asr-fallback:o-HuMUdNha8:segment:00000",
+    "event_media_caption:yt-organizer-channels-20260917-caption:cb96fuPpCsM:segment:00069",
+    "event_media_caption:yt-organizer-channels-20260917-caption:gTGeGb4OrgE:segment:00031",
+    "event_media_caption:yt-organizer-channels-20260917-caption:pyymKqPwP_U:segment:00039",
+    "event_media_caption:yt-site-backlog-20260917-gemini:MRwr-5ziOzg:segment:00000",
+    "event_media_caption:yt-site-backlog-20260917-gemini:Qs2zEEy1xgE:segment:00000",
+    "event_media_caption:yt-site-backlog-20260917-gemini:fXlEd31RgUY:segment:00000",
+    "paper:00e07d782d986ce2f73bce8079fac24e04460b8b898f4d5ec068e62f3050ad38",
+    "paper:056d04bc069190575554779de742e17d1b3dfccc9747eb340bff36ffbd5b15b7",
+    "paper:280aeb73d43af662e90ee368a14a3da1f4d7659893febfbed1280cb78a45616f",
+    "paper:309e5bedeba4ac06d8596596a051db8503f630630a91da872e2b95af0e67d879",
+    "paper:311c3c2920ecdd17844d3188aa75f784634e6e54bc88f365a666613bd7033249",
+    "paper:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db",
+    "paper:47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64",
+    "paper:4c1be5c40afd631ac00a60f3587614647c19308d4afeafebc7eedfd2235dfde5",
+    "paper:695c4af325993782d54bbafd3227abf8694607a150da79a5350f9b305a8ce674",
+    "paper:723c0f07487ce777ab7300e6eebfa5d5da77455c2c90b6475159915cb1f4f23a",
+    "paper:76044a0c1bcfcec5fb6446a5f43fe499f2f9c231aa727946fa39b0584a0a4efe",
+    "paper:76679ee97070ec814b99d5bf408d3011a91922e938dd31c4e08001f4453cbedd",
+    "paper:79bfba38fbe30f46f0b0a4927bb0fa4d885a0c0597251d4ce019e8ed41693bc0",
+    "paper:7a1c52f27617c55ae248da058d59a844de00bb29d5cae9a24359a0aad2541e4f",
+    "paper:7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7",
+    "paper:83052243ecd6e1227af1440da55d6f2f65a127904705a131285539d7779b58d0",
+    "paper:9724a329fb6ce6f8639e958c5f41cd6a6c2e487450e872893d19bd477613e3cf",
+    "paper:a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d",
+    "paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a",
+    "paper:afe11cfcb9e636fa2712c0193e29f854fe41c2c77d408c5d9c8b028cebbb541d",
+    "paper:b8752a36550460f84456d3749e9652c008c024257d9f605611084647ed196c07",
+    "paper:cf7d04a43548663533862fa8a51740e43d72cb1268b839cb0cf0dfc371831678",
+    "paper_abstract:24a6341a05a50d65ab04a494e8b7fbb2ad8840ba98fa6b916cb7ed79a9afced9",
+    "paper_abstract:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db",
+    "paper_abstract:499018633e0df2f90d2ba36c451a16e7764d49e97855f26bf64b864a08c55108",
+    "paper_abstract:9223be2ac9ebe8acca230c3f144c0d5695465496459cb47f68674ae9f7de6865",
+    "paper_abstract:a0214c23891702f5e094e0d961cfd18c7d7d4fe7bbdb06e5fcd3e999785a77e3",
+    "paper_abstract:b352b0715ceacda6c77c698c8d5a9cb13f9c2920cd4d8371fdc9b24f94ec9138",
+    "paper_abstract:cvf_findings_cvf_0e62869672753d24f394",
+    "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_FedVision_cvf_752d512447f2554ad5d9",
+    "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_PHAROS-AIF-MIH_cvf_1aafa6881915816d8d65",
+    "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_SVC_cvf_b6d98e3dfe5f5390a285",
+    "proceedings_paper:cvf_findings:cvf_28b829e3e0c905438f5a",
+    "proceedings_paper:cvf_findings:cvf_2ec0e94fb8ba4bce1e71",
+    "proceedings_paper:cvf_findings:cvf_5092632a0646da958094",
+    "proceedings_paper:cvf_findings:cvf_5d40a0f0f023486989c7"
+  ],
+  "finding_text": "Deterministic Phase 7 query planning selected 28 source chunks for Data Ecosystems, Generalization, and Learning Beyond Scale from the final Stage 6 paper and artifact sidecars and paired them with the completed Qwen full-read evidence for 2013 topic-assigned transcript windows and paper abstracts. The source pack is intended for governed deep narrative synthesis and preserves chunk ids, full-read unit ids, extraction record ids, and source artifact paths for citation validation.",
+  "generated_at": "2026-09-23T20:01:05Z",
+  "index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+  "live_provider_calls_made": false,
+  "llm_full_read_evidence": {
+    "completed_unit_count": 23899,
+    "completion_state": "complete",
+    "expected_unit_count": 23899,
+    "failed_count": 0,
+    "input_kind_counts": {
+      "paper_abstract": 623,
+      "transcript_segment": 1390
+    },
+    "model": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit",
+    "receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+    "receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+    "scope": "all",
+    "selected_importance_counts": {
+      "matched_rank": 0,
+      "program_tier": 3,
+      "talk_corroborated": 0
+    },
+    "selected_items": [
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/r6-asr-fallback/transcripts/o-HuMUdNha8.txt",
+        "summary": "The paper proposes FED-AID, an adaptive learning rate method for federated pose estimation that enables models to continuously adapt to evolving data distributions on edge devices without sharing raw data.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:r6-asr-fallback:o-HuMUdNha8:segment:00000",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-site-backlog-20260917-gemini/transcripts/fXlEd31RgUY.json",
+        "summary": "The paper proposes DDSF, a robust few-shot learning framework using Determinantal Point Processes to filter, repair, and expand feature subspaces, addressing data contamination and distribution shift in out-of-distribution scenarios.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:yt-site-backlog-20260917-gemini:fXlEd31RgUY:segment:00000",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-site-backlog-20260917-gemini/transcripts/MRwr-5ziOzg.json",
+        "summary": "The talk presents PRIMED, a retrieval-guided continual learning framework for generalist medical foundation models that addresses catastrophic forgetting in medical imaging tasks using dynamic memory and multi-modal retrieval.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:yt-site-backlog-20260917-gemini:MRwr-5ziOzg:segment:00000",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-site-backlog-20260917-gemini/transcripts/Qs2zEEy1xgE.json",
+        "summary": "The talk introduces HyCAL, a training-free prototype calibration method for cross-discipline few-shot class-incremental learning, addressing domain shift and data imbalance in heterogeneous visual domains.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:yt-site-backlog-20260917-gemini:Qs2zEEy1xgE:segment:00000",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/download-corpus/event-media/captions/6sSx5IOpuio.en.vtt",
+        "summary": "The speaker discusses covariant shift, where input distributions change between training and testing, and introduces test-time adaptation as a method to handle this distribution shift by updating model parameters online.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:6sSx5IOpuio:segment:00001",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/gTGeGb4OrgE.json",
+        "summary": "The speaker argues for treating data as programmable code that can be procedurally generated, optimized, and verified, proposing a 'science of data' to understand effective data ingredients for model generalization, illustrated with stereo matching examples.",
+        "talk_id": "talk_003",
+        "talk_speaker": "Jia Deng",
+        "talk_title": "Training AI Without Collecting Data",
+        "timestamp_end": 3821.92,
+        "timestamp_start": 3641.92,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:gTGeGb4OrgE:segment:00031",
+        "workshop_id": "36075",
+        "workshop_title": "Computer Vision for the Built World"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/download-corpus/event-media/captions/3yHWeFwZ5NE.en.vtt",
+        "summary": "The speaker presents an empirical study on the domain generalization and robustness of remote sensing foundation models, analyzing performance drops across temporal, geographic, and sensor shifts using an effective robustness metric.",
+        "talk_id": "talk_004",
+        "talk_speaker": "Hannah Ka",
+        "talk_title": "Are Remote Sensing Foundation Models Ready for Science?",
+        "timestamp_end": 7490.0,
+        "timestamp_start": 7310.0,
+        "unit_id": "event_media_caption:3yHWeFwZ5NE:segment:00061",
+        "workshop_id": "35981",
+        "workshop_title": "CV4Science: Using Computer Vision for the Sciences"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/pyymKqPwP_U.json",
+        "summary": "The speaker presents a benchmark and method (TTN/TTND) for evaluating and improving auto-labeling and pseudo-labeling techniques using various datasets, demonstrating downstream improvements in object detection performance.",
+        "talk_id": "talk_003",
+        "talk_speaker": "Jason Corso",
+        "talk_title": "All Your Embedding Are Belong to Us",
+        "timestamp_end": 4829.119,
+        "timestamp_start": 4649.119,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:pyymKqPwP_U:segment:00039",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/download-corpus/event-media/captions/B8vRPURSsbw.en.vtt",
+        "summary": "The speaker discusses core set selection as a method to reduce annotation costs by selecting representative subsets of unlabeled data for training, addressing data efficiency and generalization from limited labels.",
+        "talk_id": "talk_002",
+        "talk_speaker": "Jason Corso",
+        "talk_title": "Secrets in the Embeddings: What Unlabeled Data Can Tell Us",
+        "timestamp_end": 725.36,
+        "timestamp_start": 545.36,
+        "unit_id": "event_media_caption:B8vRPURSsbw:segment:00005",
+        "workshop_id": "36058",
+        "workshop_title": "The 7th International Workshop and CVML Challenge on Agriculture-Vision: Challenges & Opportunities for Computer Vision in Agriculture"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/cb96fuPpCsM.json",
+        "summary": "The talk proposes a privacy-preserving continual learning framework for 3D medical imaging to mitigate catastrophic forgetting and domain shift across hospitals.",
+        "talk_id": "talk_009",
+        "talk_speaker": "Parent",
+        "talk_title": "Continual Learning in 3D Vision: Mitigating Catastrophic Forgetting and Domain Shift",
+        "timestamp_end": 8371.199,
+        "timestamp_start": 8191.199,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:cb96fuPpCsM:segment:00069",
+        "workshop_id": "36053",
+        "workshop_title": "PHAROS AI Factory for Medical Imaging & Healthcare"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:24a6341a05a50d65ab04a494e8b7fbb2ad8840ba98fa6b916cb7ed79a9afced9",
+        "paper_title": "Rethinking Dataset Distillation: Hard Truths about Soft Labels",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-24a6341a05a50d65ab04a494e8b7fbb2ad8840ba98fa6b916cb7ed79a9afced9-f41843617b26.txt",
+        "summary": "The paper investigates dataset distillation and data efficiency, introducing a compute-aware pruning metric to improve coreset selection and distillation methods under hard-label regimes.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:24a6341a05a50d65ab04a494e8b7fbb2ad8840ba98fa6b916cb7ed79a9afced9",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:a0214c23891702f5e094e0d961cfd18c7d7d4fe7bbdb06e5fcd3e999785a77e3",
+        "paper_title": "Confusion-Aware Spectral Regularizer for Long-Tailed Recognition",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-a0214c23891702f5e094e0d961cfd18c7d7d4fe7bbdb06e5fcd3e999785a77e3-6049a3716647.txt",
+        "summary": "The paper proposes a Confusion-Aware Spectral Regularizer to address long-tailed image classification by minimizing inter-class confusion and improving generalization on underrepresented tail classes.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:a0214c23891702f5e094e0d961cfd18c7d7d4fe7bbdb06e5fcd3e999785a77e3",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:499018633e0df2f90d2ba36c451a16e7764d49e97855f26bf64b864a08c55108",
+        "paper_title": "FedAdamom: Adaptive Momentum for Improved Generalization in Federated Optimization",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-499018633e0df2f90d2ba36c451a16e7764d49e97855f26bf64b864a08c55108-4a8a693c2e28.txt",
+        "summary": "The paper proposes FedAdamom, an adaptive federated optimization algorithm that improves generalization performance under highly heterogeneous data distributions by adapting momentum to enhance flat-minima selection.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:499018633e0df2f90d2ba36c451a16e7764d49e97855f26bf64b864a08c55108",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "workshop_paper:openaccess.thecvf.com/CVPR2026_workshops/FedVision:cvf_752d512447f2554ad5d9",
+        "paper_title": "SCOPE: Shared Content Orchestration of Parameter-Efficient Experts for Federated Domain Generalization",
+        "reason": "",
+        "source_artifact_path": "storage/workshops/papers/openaccess-thecvf-com_cvpr2026_workshops_fedvision/text/cvpr2026-workshop-openaccess-thecvf-com_cvpr2026_workshops_fedvision-cvf_752d512447f2554ad5d9-6c2941c85dbb.txt",
+        "summary": "The paper proposes SCOPE, a framework for Federated Domain Generalization that uses a Vision Transformer with Mixture-of-Experts adapters to balance domain-invariance and privacy, achieving state-of-the-art results on standard benchmarks.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_FedVision_cvf_752d512447f2554ad5d9",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "proceedings_paper:cvf_findings:cvf_0e62869672753d24f394",
+        "paper_title": "Dual Strategies for Test-Time Adaptation",
+        "reason": "",
+        "source_artifact_path": "storage/papers/proceedings/cvf_findings/text/proceedings-cvf_findings-cvf_0e62869672753d24f394-3effab44210a.txt",
+        "summary": "The paper proposes DualTTA, a test-time adaptation framework that improves model performance under distribution shifts by adaptively selecting test samples based on prediction reliability and entropy.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:cvf_findings_cvf_0e62869672753d24f394",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "workshop_paper:openaccess.thecvf.com/CVPR2026_workshops/PHAROS-AIF-MIH:cvf_1aafa6881915816d8d65",
+        "paper_title": "Continual Learning in 3D Vision: Mitigating Catastrophic Forgetting and Domain Shift via Deep Latent Adapters and Covariate-Guided Fusion",
+        "reason": "",
+        "source_artifact_path": "storage/workshops/papers/openaccess-thecvf-com_cvpr2026_workshops_pharos-aif-mih/text/cvpr2026-workshop-openaccess-thecvf-com_cvpr2026_workshops_pharos-aif-mih-cvf_1aafa6881915816d8d65-166bea0ca40d.txt",
+        "summary": "The paper proposes a Covariate-Guided Adapter Fusion framework to address catastrophic forgetting and domain shift in 3D medical image analysis, specifically using 3D CT scans.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_PHAROS-AIF-MIH_cvf_1aafa6881915816d8d65",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "workshop_paper:openaccess.thecvf.com/CVPR2026_workshops/SVC:cvf_b6d98e3dfe5f5390a285",
+        "paper_title": "Rethinking rPPG Supervision: Distribution and Temporal Relation Alignment for Domain Generalization",
+        "reason": "",
+        "source_artifact_path": "storage/workshops/papers/openaccess-thecvf-com_cvpr2026_workshops_svc/text/cvpr2026-workshop-openaccess-thecvf-com_cvpr2026_workshops_svc-cvf_b6d98e3dfe5f5390a285-5874f02a49a5.txt",
+        "summary": "The paper proposes a multi-level supervision framework with distribution and temporal alignment losses to improve cross-domain generalization in remote photoplethysmography (rPPG).",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_SVC_cvf_b6d98e3dfe5f5390a285",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:9223be2ac9ebe8acca230c3f144c0d5695465496459cb47f68674ae9f7de6865",
+        "paper_title": "Generalizable Knowledge Distillation from Vision Foundation Models for Semantic Segmentation",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-9223be2ac9ebe8acca230c3f144c0d5695465496459cb47f68674ae9f7de6865-cb2db989ddbc.txt",
+        "summary": "The paper proposes Generalizable Knowledge Distillation (GKD), a framework designed to enhance out-of-domain generalization when distilling knowledge from vision foundation models for semantic segmentation.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:9223be2ac9ebe8acca230c3f144c0d5695465496459cb47f68674ae9f7de6865",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db",
+        "paper_title": "Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db-128cf39be60c.txt",
+        "summary": "The paper addresses Cross-Domain Few-Shot Learning by mitigating the attention sink phenomenon during source-free domain adaptation to improve generalization on target domains with scarce data.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:b352b0715ceacda6c77c698c8d5a9cb13f9c2920cd4d8371fdc9b24f94ec9138",
+        "paper_title": "Inside-Out: Measuring Generalization in Vision Transformers Through Inner Workings",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-b352b0715ceacda6c77c698c8d5a9cb13f9c2920cd4d8371fdc9b24f94ec9138-ebb369a7ef74.txt",
+        "summary": "The paper introduces label-free proxy metrics based on internal model circuits to measure and predict generalization performance under distribution shift before and after deployment.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:b352b0715ceacda6c77c698c8d5a9cb13f9c2920cd4d8371fdc9b24f94ec9138",
+        "workshop_id": "",
+        "workshop_title": ""
+      }
+    ],
+    "status": "succeeded",
+    "topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/10_data_generalization_domains.json",
+    "topic_sha256": "97ad01fefc971ce50fa77b5d1d7171a2d6124536a574ee10560f5376ac73a3c2",
+    "unit_count": 2013
+  },
+  "matched_papers": [
+    {
+      "evidence_snippet": "Direct match: MultiCrafter uses disentangled attention and identity-aware preference alignment for high-fidelity multi-subject image generation.",
+      "paper_id": "47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "MultiCrafter: High-Fidelity Multi-Subject Generation via Disentangled Attention and Identity-Aware Preference Alignment",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Related work on multi-subject generation using localized attention, relevant to MultiCrafter's disentangled attention mechanism.",
+      "paper_id": "69",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Fastcomposer: Tuning-free multi-subject image generation with localized attention",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Addresses generalization in group image reference for diffusion models, aligning with multi-subject customization goals.",
+      "paper_id": "56",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Easyref: Omni-generalized group image reference for diffusion models via multimodal llm",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Focuses on multi-concept personalization, a key aspect of the multi-subject generation domain discussed in the artifacts.",
+      "paper_id": "88",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Mod-adapter: Tuning-free and versatile multi-concept personalization via modulation adapter",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Explores multi-subject customization, directly relevant to the topic of generalizing from single to multi-subject generation.",
+      "paper_id": "19",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Musar: Exploring multi-subject customization from single-subject dataset via attention routing",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Discusses multi-concept customization in diffusion models, supporting the theme of identity-aware generation.",
+      "paper_id": "18",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Mix-of-show: Decentralized low-rank adaptation for multi-concept customization of diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Focuses on component-controllable personalization, relevant to the high-fidelity customization aspects of the artifacts.",
+      "paper_id": "60",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Magictailor: Component-controllable person-alization in text-to-image diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Addresses identity preservation in generation, aligning with the facial-detail preservation claim in the artifacts.",
+      "paper_id": "61",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Identitystory: Taming your identity-preserving generator for human-centric story generation",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Related to high-fidelity generation and detail preservation, concepts central to the MultiCrafter artifact description.",
+      "paper_id": "76679ee97070ec814b99d5bf408d3011a91922e938dd31c4e08001f4453cbedd",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "HiFi-Inpaint: Towards High-Fidelity Reference-Based Inpainting for Generating Detail-Preserving Human-Product Images",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Deals with adding objects to images, relevant to the multi-item customization and spatial handling discussed in the artifacts.",
+      "paper_id": "57",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Objectadd: Adding objects into image via a training-free diffusion modification fashion",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Focuses on in-distribution generation diversity, tangentially related to generalization capabilities in image generation.",
+      "paper_id": "54",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Dreamdistribution: Learning prompt distribution for diverse in-distribution generation",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Discusses using generated data for training, relevant to data generalization and domain adaptation contexts.",
+      "paper_id": "55",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Training on thin air: Improve image classification with generated data",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Foundational work on personalization in text-to-image generation, providing context for identity-aware methods.",
+      "paper_id": "14",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "An image is worth one word: Personalizing text-to-image generation using textual inversion",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Discusses free personalization with diffusion transformers, relevant to the efficiency and fidelity aspects of MultiCrafter.",
+      "paper_id": "11",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Personalize anything for free with diffusion transformer",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Related to high-resolution image synthesis, a key performance metric for the high-fidelity generation discussed.",
+      "paper_id": "9",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Scaling rectified flow transformers for high-resolution image synthesis",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Addresses conditional control in diffusion models, relevant to the controllability claims in the artifacts.",
+      "paper_id": "31",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Adding conditional control to text-to-image diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Provides image prompt adaptation for text-to-image models, supporting the multi-subject input mechanisms.",
+      "paper_id": "29",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "IP-adapter: Text compatible image prompt adapter for text-to-image diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Relevant to the 'identity-aware preference alignment' component mentioned in the MultiCrafter title and artifacts.",
+      "paper_id": "67",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Human preference score v2: A solid benchmark for evaluating human preferences of text-to-image synthesis",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Evaluates human preferences, aligning with the preference alignment aspect of the MultiCrafter methodology.",
+      "paper_id": "60",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "ImageReward: Learning and evaluating human preferences for text-to-image generation",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Unified image generation approaches are relevant to the generalization and multi-subject capabilities discussed.",
+      "paper_id": "70",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/paper_gpt_researcher_findings.md",
+      "title": "Omnigen: Unified image generation",
+      "url": ""
+    }
+  ],
+  "owner_ref": "analysis.gpt_researcher_stage",
+  "paper_matching_evidence": {
+    "paper_count": 20,
+    "path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/matched_papers.json",
+    "sha256": "833901be386a69df0d11cd2a24e8e676c86a63e79b9586846312508667cfe232",
+    "status": "available"
+  },
+  "provider_calls_made": false,
+  "research_id": "cvpr2026-live-production:10_data_generalization_domains:6b0aa7fa04e4",
+  "research_path": "analysis/provenance/query_plans/10_data_generalization_domains.json",
+  "run_id": "cvpr2026-live-production",
+  "schema_version": 1,
+  "secrets_copied": false,
+  "status": "deep-narrative-v1",
+  "title": "Data Ecosystems, Generalization, and Learning Beyond Scale",
+  "topic_id": "10_data_generalization_domains",
+  "topic_reconciliation": {
+    "deep_dive_paths": [
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd01_why_does_aesthetic_sample__global.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd01_why_does_aesthetic_sample__heuristic.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd02_how_are_data_centric_cura__global.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd02_how_are_data_centric_cura__heuristic.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd03_can_test_time_adaptation__global.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd03_can_test_time_adaptation__heuristic.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd04_how_do_vlm_auto_annotatio__global.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd04_how_do_vlm_auto_annotatio__heuristic.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd05_what_determines_successfu__global.md",
+      "analysis/deep_dive_topics/10_data_generalization_domains__dd05_what_determines_successfu__heuristic.md"
+    ],
+    "deep_dive_report_count": 10,
+    "generated_at": "2026-09-23T18:54:15Z",
+    "input_digest_sha256": "0825be939b75506ce440329b50772f6307675be31271db871b69db522e9f79c3",
+    "input_token_estimate": 61312,
+    "json_path": "analysis/topic_reconciliations/10_data_generalization_domains.json",
+    "markdown_path": "analysis/topic_reconciliations/10_data_generalization_domains.md",
+    "markdown_sha256": "8d5cd7071e5b68c9909537a5d6b6ec780131d73b2fab81b71a6b39e12609845c",
+    "model": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit",
+    "owner_id": "analysis.topic_reconciliation",
+    "paper_summary_path": "analysis/exhaustive_summaries/10_data_generalization_domains__papers.md",
+    "reconciliation_text": "# Topic Evidence Reconciliation\n\n## Consensus Thesis\nThe field is undergoing a structural shift from **scale-driven training** to **data-centric ecosystems** and **geometric adaptation**. The consensus is that raw data volume is no longer the primary bottleneck; instead, performance is dictated by data quality, curation efficiency, and the geometric stability of model representations. Key drivers include:\n1.  **The \"Pretty but Useless\" Paradox:** Modern Text-to-Image (T2I) models fail as training data generators due to a decoupling of *sample realism* (visual fidelity) and *distributional realism* (diversity/coverage), driven by spectral bias and mode collapse.\n2.  **Geometry as the Stabilizer:** Test-Time Adaptation (TTA) and Continual Learning (CL) are moving beyond entropy minimization toward geometric priors (Neural Collapse, orthogonal subspaces) to prevent catastrophic forgetting and feature space collapse in open-set environments.\n3.  **Smart Curation over Volume:** Dataset distillation, active learning, and coreset selection are proving that highly curated, synthetic, or distilled subsets can match or exceed full-dataset performance, provided they preserve local embedding geometry and task-relevant semantics.\n\n## Evidence Map\n\n### Papers\n*   **Synthetic Data & Realism:**\n*   `paper_abstract:a042af0f85c28d079f716789e83d81500b585fa231e0c11f90ebe0a626ac8418`: Investigates why T2I models fail as training data, identifying the gap between sample and distributional realism.\n*   `paper_abstract:83052243ecd6e1227af1440da55d6f2f65a127904705a131285539d7779b58d0`: Proposes BOB (Beyond Objects) for contextual synthetic data generation to mitigate overfitting in fine-grained classification.\n*   `paper_abstract:24a6341a05a50d65ab04a494e8b7fbb2ad8840ba98fa6b916cb7ed79a9afced9`: Re-evaluates dataset distillation, highlighting hard truths about soft labels.\n*   **Adaptation & Generalization:**\n*   `paper_abstract:5c18be29a36df068f27d5579e3627d9d4bb3116fbfb43b6b8b74828bc0ed6ae7`: Extends Neural Collapse (NC) to sample-wise TTA to mitigate domain shift degradation.\n*   `paper_abstract:cvf_findings_cvf_0e62869672753d24f394`: Dual strategies for TTA, adapting samples based on prediction reliability.\n*   `paper_abstract:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db`: Addresses attention sink exacerbation in source-free cross-domain few-shot learning.\n*   `paper_abstract:a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d`: Analyzes why RL generalizes better than SFT, attributing it to implicit data filtering of medium-difficulty samples.\n*   **Federated & Merging:**\n*   `paper_abstract:499018633e0df2f90d2ba36c451a16e7764d49e97855f26bf64b864a08c55108`: FedAdamom for adaptive momentum in heterogeneous FL.\n*   `paper_abstract:280aeb73d43af662e90ee368a14a3da1f4d7659893febfbed1280cb78a45616f`: Federated learning with black-box foundation models via orthogonal transformations.\n*   `paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_FedVision_cvf_752d512447f2554ad5d9`: SCOPE for federated domain generalization using parameter-efficient experts.\n\n### Transcripts And Talks\n*   **Data as Code / Procedural Generation:**\n*   `speech_transcript:yt-organizer-channels-20260917-caption_gTGeGb4OrgE:segment:00031`: Jia Deng argues for treating data as programmable code (\"Training AI Without Collecting Data\"), emphasizing procedural generation to prevent shortcut learning.\n*   `speech_transcript:3yHWeFwZ5NE:segment:00061`: Hannah Ka presents an empirical study on the domain generalization of remote sensing foundation models, highlighting performance drops across temporal/geographic shifts.\n*   **Active Learning & Curation:**\n*   `speech_transcript:B8vRPURSsbw:segment:00005`: Jason Corso discusses core set selection and unlabeled data utility in agriculture-vision.\n*   `speech_transcript:yt-organizer-channels-20260917-caption_pyymKqPwP_U:segment:00039`: Jason Corso presents Turing Test Networks (TTN) for evaluating auto-labeling and pseudo-labeling.\n*   **Continual Learning:**\n*   `speech_transcript:yt-organizer-channels-20260917-caption_cb96fuPpCsM:segment:00069`: Discusses privacy-preserving continual learning for 3D medical imaging to mitigate catastrophic forgetting.\n\n### Deep-Dive Research\n*   **Aesthetic vs. Distributional Realism:** Deep dives confirm that T2I models optimize for sample realism at the expense of distributional realism, leading to \"mode collapse\" and high-frequency degradation. Solutions include task-aware synthesis (SPECTRE) and multi-generator ensembles.\n*   **Data-Centric Curation:** Evidence supports shifting from volume to semantic density. Methods like ManifoldGD (training-free distillation) and DetGain (model-agnostic scoring) show that curated subsets can outperform raw data.\n*   **Geometric TTA/CL:** Neural Collapse and orthogonal subspace projections are identified as the primary mechanisms for exemplar-free continual learning. However, open-set scenarios require explicit domain compensation (DOCO) to prevent feature space collapse.\n*   **VLM Auto-Annotation:** VLMs induce hallucinations via semantic shortcuts. Reliability is restored via post-hoc pruning (TTN) and dual-level confidence estimation (DuCoR). Bias is identified as a subspace phenomenon, not a coordinate one.\n*   **Model Merging/FL:** Success depends on representation alignment (OmniFM) and adaptive optimization (FedAdamom). Simple averaging fails under non-IID conditions; orthogonal transformations (FedOT) and hypernetworks (UniFed-LoRA) are required for heterogeneous settings.\n\n## Agreements Across Sources\n*   **Synthetic Data Limitations:** Both the exhaustive summary and deep dives agree that modern T2I models produce \"pretty but useless\" data due to lack of distributional diversity and high-frequency deficits.\n*   **Geometry in Adaptation:** All deep dives on TTA/CL agree that geometric constraints (NC, orthogonality) are superior to entropy minimization for preventing forgetting and collapse.\n*   **Curation Efficiency:** Papers and transcripts converge on the idea that active learning, distillation, and coreset selection are more efficient than scaling raw data volume.\n*   **VLM Hallucination:** Transcripts and deep dives on auto-annotation agree that VLMs hallucinate on hard/long-tail classes and require rigorous pruning/judging (TTN) to be useful.\n\n## Tensions And Disagreements\n*   **Geographic Bias Data:** The exhaustive summary cites specific statistics (48% US/UK/Canada, GDP correlation) regarding geographic bias. However, the local transcript/paper evidence for this specific claim is **absent** or limited to general mentions of \"geographic distribution shift.\" The deep dive on VLM auto-annotation explicitly notes this gap, stating that specific geographic audit statistics are not present in the local corpus.\n*   **Unlearning vs. Adaptation:** While some papers discuss unlearning source-exclusive classes (SCADA-UL), the broader narrative focuses on *adaptation* to new domains. There is a tension between preserving knowledge (stability) and removing sensitive/irrelevant knowledge (unlearning), which is not fully resolved in the current evidence set.\n*   **Generative vs. Discriminative Utility:** There is a tension between using generative models for data synthesis (which fails on distributional realism) versus using them for test-time adaptation (where they can align distributions). The evidence suggests generative models are better suited for *alignment* than *generation* of training data.\n\n## Strongest Slide-Worthy Claims\n1.  **\"Pretty ≠ Useful\":** T2I models have high sample realism but low distributional realism, causing classifiers trained on synthetic data to fail on real data (Source: `paper_abstract:a042af0f85c28d079f716789e83d81500b585fa231e0c11f90ebe0a626ac8418`).\n2.  **Neural Collapse Stabilizes TTA:** Extending Neural Collapse to the sample-wise level prevents feature space collapse during test-time adaptation without source data (Source: `paper_abstract:5c18be29a36df068f27d5579e3627d9d4bb3116fbfb43b6b8b74828bc0ed6ae7`).\n3.  **Data as Code:** Procedural generation and treating data as programmable code can outperform curated real data by removing spurious shortcuts (Source: `speech_transcript:yt-organizer-channels-20260917-caption_gTGeGb4OrgE:segment:00031`).\n4. **Bias is a Subspace:** VLM bias is entangled in subspaces, not coordinates; coordinate-wise debiasing fails to remove bias without losing utility (Source: ).\n5.  **RL > SFT for Generalization:** RL generalizes better than SFT because it implicitly filters for medium-difficulty samples, whereas SFT overfits to easy/hard extremes (Source: `paper_abstract:a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d`).\n\n## Evidence To Preserve In Final Narrative\n*   The distinction between **sample realism** and **distributional realism** is critical for understanding synthetic data limitations.\n*   The role of **Neural Collapse** and **orthogonal subspaces** in exemplar-free continual learning.\n*   The **Turing Test Network (TTN)** approach to pruning VLM auto-labels.\n*   The failure of simple averaging in **Federated Learning** under non-IID conditions, necessitating adaptive momentum (FedAdamom) or orthogonal transformations.\n*   The concept of **Counterfactual Synthetic Bundles (CSBs)** for teaching invariances rather than just providing labeled samples.\n\n## Caveats And Source Gaps\n*   **Geographic Bias Statistics:** The specific claim that \"US, UK, and Canada account for 48.0% of samples\" and the GDP correlation is present in the exhaustive summary but **not** in the local transcript/paper evidence. This claim should be treated as unverified by the local corpus or cited only from the summary if allowed, but ideally, it should be flagged as lacking local traceability.\n*   **Long-Term Continual Guarantees:** Most TTA/CL methods are evaluated on short-term or specific domain shifts. There is limited evidence on infinite continual streams without replay.\n*   **Open-Set TTA Limits:** Geometric priors alone fail in open-set scenarios without explicit domain compensation (DOCO).\n\n## Recommended Final Narrative Emphasis\n*   Emphasize the **paradigm shift from scale to curation**: Data quality, geometric stability, and task-relevant synthesis are now more important than raw volume.\n*   Highlight the **\"Pretty but Useless\" paradox** in synthetic data generation as a key lesson for future data ecosystem design.\n*   Focus on **geometric priors** (Neural Collapse, Orthogonality) as the solution to the stability-plasticity dilemma in continual learning and adaptation.\n*   Stress the need for **rigorous auto-annotation auditing** (TTN, DuCoR) to mitigate VLM hallucinations and bias in large-scale data pipelines.\n",
+    "reference_repair": {
+      "applied": true,
+      "applied_markdown_path": "analysis/topic_reconciliations/10_data_generalization_domains.md",
+      "bare_reference_warning_count_after": 0,
+      "deterministic_reference_fix_count": 1,
+      "generated_at": "2026-09-23T19:38:14Z",
+      "invalid_reference_count_after": 0,
+      "invalid_reference_count_before": 1,
+      "model": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit",
+      "owner_id": "analysis.topic_reference_repair",
+      "repair_action": "dry_run_no_mutation",
+      "repair_json_path": "analysis/topic_reference_repairs/10_data_generalization_domains.json",
+      "repair_markdown_path": "analysis/topic_reference_repairs/10_data_generalization_domains.md",
+      "status": "succeeded",
+      "validation_json_path": "analysis/topic_reference_repairs/10_data_generalization_domains__validation.json"
+    },
+    "reference_validation": {
+      "bare_reference_warning_count": 0,
+      "citation_count": 15,
+      "invalid_reference_count": 0,
+      "ledger_entry_count": 104,
+      "ledger_path": "analysis/topic_reference_ledgers/10_data_generalization_domains.json",
+      "owner_id": "analysis.topic_reference_validation",
+      "status": "succeeded",
+      "title_mismatch_count": 0,
+      "unknown_reference_count": 0,
+      "validation_json_path": "analysis/topic_reference_validation/10_data_generalization_domains.json",
+      "validation_markdown_path": "analysis/topic_reference_validation/10_data_generalization_domains.md"
+    },
+    "status": "succeeded",
+    "transcript_summary_path": "analysis/exhaustive_summaries/10_data_generalization_domains__transcripts.md"
+  }
+}

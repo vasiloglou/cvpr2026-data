@@ -1,0 +1,137 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 0,
+"program_tier": 3,
+"talk_corroborated": 0
+}
+},
+"generated_at": "2026-09-23T20:01:05Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"data ecosystems",
+"data",
+"ecosystems",
+"generalization",
+"and learning beyond scale",
+"and",
+"learning",
+"beyond",
+"scale",
+"10 data generalization domains",
+"domains",
+"cvpr 2026 synthetic and federated data for vision",
+"cvpr",
+"synthetic",
+"federated",
+"for",
+"vision",
+"cvpr 2026 domain generalization adaptation robustness",
+"domain",
+"adaptation",
+"robustness",
+"cvpr 2026 auto-annotation data-centric multimodal foundation models",
+"auto-annotation",
+"data-centric",
+"multimodal",
+"foundation",
+"models"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 623,
+"transcript_segment": 1390
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:r6-asr-fallback:o-HuMUdNha8:segment:00000",
+"event_media_caption:yt-site-backlog-20260917-gemini:fXlEd31RgUY:segment:00000",
+"event_media_caption:yt-site-backlog-20260917-gemini:MRwr-5ziOzg:segment:00000",
+"event_media_caption:yt-site-backlog-20260917-gemini:Qs2zEEy1xgE:segment:00000",
+"event_media_caption:6sSx5IOpuio:segment:00001",
+"event_media_caption:yt-organizer-channels-20260917-caption:gTGeGb4OrgE:segment:00031",
+"event_media_caption:3yHWeFwZ5NE:segment:00061",
+"event_media_caption:yt-organizer-channels-20260917-caption:pyymKqPwP_U:segment:00039",
+"event_media_caption:B8vRPURSsbw:segment:00005",
+"event_media_caption:yt-organizer-channels-20260917-caption:cb96fuPpCsM:segment:00069",
+"paper_abstract:24a6341a05a50d65ab04a494e8b7fbb2ad8840ba98fa6b916cb7ed79a9afced9",
+"paper_abstract:a0214c23891702f5e094e0d961cfd18c7d7d4fe7bbdb06e5fcd3e999785a77e3",
+"paper_abstract:499018633e0df2f90d2ba36c451a16e7764d49e97855f26bf64b864a08c55108",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_FedVision_cvf_752d512447f2554ad5d9",
+"paper_abstract:cvf_findings_cvf_0e62869672753d24f394",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_PHAROS-AIF-MIH_cvf_1aafa6881915816d8d65",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_SVC_cvf_b6d98e3dfe5f5390a285",
+"paper_abstract:9223be2ac9ebe8acca230c3f144c0d5695465496459cb47f68674ae9f7de6865",
+"paper_abstract:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db",
+"paper_abstract:b352b0715ceacda6c77c698c8d5a9cb13f9c2920cd4d8371fdc9b24f94ec9138"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/10_data_generalization_domains.json",
+"topic_sha256": "97ad01fefc971ce50fa77b5d1d7171a2d6124536a574ee10560f5376ac73a3c2",
+"unit_count": 2013
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 20,
+"path": "storage/paper-matching/cvpr2026-live-production/10_data_generalization_domains/matched_papers.json",
+"priority_paper_count": 7,
+"sha256": "833901be386a69df0d11cd2a24e8e676c86a63e79b9586846312508667cfe232",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64:0",
+"paper:76679ee97070ec814b99d5bf408d3011a91922e938dd31c4e08001f4453cbedd:0",
+"paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+"paper:695c4af325993782d54bbafd3227abf8694607a150da79a5350f9b305a8ce674:0",
+"paper:7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7:0",
+"paper:afe11cfcb9e636fa2712c0193e29f854fe41c2c77d408c5d9c8b028cebbb541d:0",
+"paper:83052243ecd6e1227af1440da55d6f2f65a127904705a131285539d7779b58d0:0",
+"paper:318d3b282e6ec7ecd2109d8c4300997b4c8ba7f1ea0c58390760b843baa2a5db:0",
+"paper:76044a0c1bcfcec5fb6446a5f43fe499f2f9c231aa727946fa39b0584a0a4efe:0",
+"paper:7a1c52f27617c55ae248da058d59a844de00bb29d5cae9a24359a0aad2541e4f:0",
+"paper:a02d3764e1caf0f16eaaa0c324ff69b1687cddc2f32db7d0785cc1ad2628a25d:0",
+"proceedings_paper:cvf_findings:cvf_5d40a0f0f023486989c7:0",
+"proceedings_paper:cvf_findings:cvf_2ec0e94fb8ba4bce1e71:0",
+"proceedings_paper:cvf_findings:cvf_28b829e3e0c905438f5a:0",
+"paper:00e07d782d986ce2f73bce8079fac24e04460b8b898f4d5ec068e62f3050ad38:0",
+"paper:056d04bc069190575554779de742e17d1b3dfccc9747eb340bff36ffbd5b15b7:0",
+"paper:280aeb73d43af662e90ee368a14a3da1f4d7659893febfbed1280cb78a45616f:0",
+"paper:309e5bedeba4ac06d8596596a051db8503f630630a91da872e2b95af0e67d879:0",
+"paper:311c3c2920ecdd17844d3188aa75f784634e6e54bc88f365a666613bd7033249:0",
+"paper:4c1be5c40afd631ac00a60f3587614647c19308d4afeafebc7eedfd2235dfde5:0",
+"paper:723c0f07487ce777ab7300e6eebfa5d5da77455c2c90b6475159915cb1f4f23a:0",
+"paper:79bfba38fbe30f46f0b0a4927bb0fa4d885a0c0597251d4ce019e8ed41693bc0:0",
+"paper:9724a329fb6ce6f8639e958c5f41cd6a6c2e487450e872893d19bd477613e3cf:0",
+"paper:b8752a36550460f84456d3749e9652c008c024257d9f605611084647ed196c07:0",
+"paper:cf7d04a43548663533862fa8a51740e43d72cb1268b839cb0cf0dfc371831678:0",
+"proceedings_paper:cvf_findings:cvf_5092632a0646da958094:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Data Ecosystems, Generalization, and Learning Beyond Scale",
+"topic_id": "10_data_generalization_domains"
+}

@@ -1,0 +1,133 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 6,
+"program_tier": 2,
+"talk_corroborated": 0
+}
+},
+"generated_at": "2026-09-23T20:01:04Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"efficient",
+"scalable",
+"on-device",
+"and test-time scaling",
+"and",
+"test-time",
+"scaling",
+"08 efficient edge vision",
+"edge",
+"vision",
+"cvpr 2026 efficient on-device generation edge deployment",
+"cvpr",
+"generation",
+"deployment",
+"cvpr 2026 test-time scaling neural architecture search",
+"neural",
+"architecture",
+"search",
+"cvpr 2026 efficient deep learning embedded mobile vision",
+"deep",
+"learning",
+"embedded",
+"mobile"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 483,
+"transcript_segment": 1157
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:ge9SUr72ukQ:segment:00028",
+"event_media_caption:yt-organizer-channels-20260917-caption:r_NHe8wS1uU:segment:00027",
+"event_media_caption:yt-organizer-channels-20260917-caption:_aIHIzUByGg:segment:00044",
+"event_media_caption:yt-organizer-channels-20260917-caption:UwPxNcEub2Y:segment:00125",
+"event_media_caption:yt-organizer-channels-20260917-caption:IjwaqrGb670:segment:00100",
+"event_media_caption:yt-lost-recordings-20260917-caption:9CW6fEbMEf0:segment:00119",
+"event_media_caption:yt-site-backlog-20260917-gemini:Mncw5CDm8qA:segment:00000",
+"event_media_caption:yt-site-backlog-20260917-gemini:ZyG_uz8wRiI:segment:00000",
+"event_media_caption:r6-asr-fallback:qTPCkUwDpZM:segment:00000",
+"event_media_caption:2ugICxyi-Oo:segment:00010",
+"paper_abstract:6d54bf73b74c7ea9d8b5457f8539861333a708ac7f39a90f6a43cab3055ab682",
+"paper_abstract:c4549fd70ed235de0c8aba7436d6bb0d0eb7b1447445540148f78233c807c5b2",
+"paper_abstract:2a4bd7097f671dc14bbdf97a71b4628d878a813b778df0967acd657df5b8bd17",
+"paper_abstract:c300cd71b9161322cd49b3f1555e0523dda03808aa6e7a11ad9abb2abf49f926",
+"paper_abstract:3730dd403a0a9bab0746720b4e43b656bf86f06c2bb50a9c313a0100b0d843ab",
+"paper_abstract:a79d998481498b9c8c5d36827692d5232beb3d2b88517e2eed04fa04dfc0b85c",
+"paper_abstract:1ecc4fdf9b6531fe8c918025b4338cfac750d1c8eba1971ec0c94c28f761f60d",
+"paper_abstract:18f8bf3ce5c6de4dd625cd8b6dd47a420abdb746249ebb7be667c28133292f1d",
+"paper_abstract:thecvf.com_CVPR_2026_Workshop_EDGE_sbjLkIbvsW",
+"paper_abstract:e48874822206de9f1f60f8ced47aa81d5617e3ecf8a7a43fad482a28e460e21a"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/08_efficient_edge_vision.json",
+"topic_sha256": "84de09be0dce2e5d65847b8ae18e25c368b966d0a96d99c6225f82fa82d5bba1",
+"unit_count": 1640
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 10,
+"path": "storage/paper-matching/cvpr2026-live-production/08_efficient_edge_vision/matched_papers.json",
+"priority_paper_count": 14,
+"sha256": "ac743632a6df5eacfda306501254e078495c66b6f4942f4f28a24afbe675288f",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:2a4bd7097f671dc14bbdf97a71b4628d878a813b778df0967acd657df5b8bd17:0",
+"paper:c300cd71b9161322cd49b3f1555e0523dda03808aa6e7a11ad9abb2abf49f926:0",
+"paper:3730dd403a0a9bab0746720b4e43b656bf86f06c2bb50a9c313a0100b0d843ab:0",
+"paper:a79d998481498b9c8c5d36827692d5232beb3d2b88517e2eed04fa04dfc0b85c:0",
+"paper:4033ba964a30049f652ba275038d749099e3c188ffacf4889358fe2303698342:0",
+"paper:1ecc4fdf9b6531fe8c918025b4338cfac750d1c8eba1971ec0c94c28f761f60d:0",
+"paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56:0",
+"paper:21111f2481477d59fc2e7cd527f2672f5ce4d58633bafa1fdfe61142ed91d468:0",
+"paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+"paper:3a9b3f18c49ea36aae971eb4eb207d1a1ba71e8db8c2c81b0743faf8a9361f33:0",
+"paper:18f8bf3ce5c6de4dd625cd8b6dd47a420abdb746249ebb7be667c28133292f1d:0",
+"paper:bd8bf8d2f09d036c10c3450afa6f54e420c9ad06ab17bc8595602bb73b954aab:0",
+"paper:7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7:0",
+"paper:8b9400fc500b2fd792ed52d33d2d7442ac505fe1478a0eaa99339c349e98f68d:0",
+"proceedings_paper:cvf_findings:cvf_5e25192d5b1fd26b6e39:0",
+"proceedings_paper:cvf_findings:cvf_3bc19dbf4f6153b9dd44:0",
+"proceedings_paper:cvf_findings:cvf_13227e5cd6bfedd70d0d:0",
+"paper:0d65c7ed222d17996ea21051578f2c4500100310bb82631f7ddb85aae4ffa2b1:0",
+"paper:1649bdb523a7a3d5f210cee6b9b86ef66c75f718058b73382541cae1e6f673c2:0",
+"paper:5e42156721be8d13d8551c4d473f977a270f7cfe5fd523f05d3e52e84c408181:0",
+"paper:734ace1026e9fef30136daaae4abc4d05db0125964c2487ab5147183986cb651:0",
+"paper:a7df36e05a7e91fe378608d54eeb3a4b9d84903ddcaa0bbf4724d247ce66572c:0",
+"paper:af268dc252fe14e5c3900e5dfe845afc31eb0691e0bfe899cedf5b21cf70235b:0",
+"paper:e1e4a4ba4ddf9fafd725385234a1b69218a2f10e99060323b0f97d9d36cbc663:0",
+"proceedings_paper:cvf_findings:cvf_b199c670491b191e356a:0",
+"proceedings_paper:cvf_findings:cvf_c52164f315b068755585:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Efficient, Scalable, On-Device, and Test-Time Scaling",
+"topic_id": "08_efficient_edge_vision"
+}

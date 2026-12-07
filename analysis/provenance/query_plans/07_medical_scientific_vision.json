@@ -1,0 +1,132 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 3,
+"program_tier": 6,
+"talk_corroborated": 2
+}
+},
+"generated_at": "2026-09-23T20:01:04Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"medical",
+"biomedical",
+"and scientific vision",
+"and",
+"scientific",
+"vision",
+"07 medical scientific vision",
+"cvpr 2026 medical vision foundation models clinical translation",
+"cvpr",
+"foundation",
+"models",
+"clinical",
+"translation",
+"cvpr 2026 medical reasoning vision language models",
+"reasoning",
+"language",
+"cvpr 2026 programmable biology generative ai molecular design",
+"programmable",
+"biology",
+"generative",
+"molecular",
+"design"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 474,
+"transcript_segment": 791
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:r6-asr-fallback:mHcOtbHK-Xc:segment:00000",
+"event_media_caption:r6-asr-fallback:eBYZAX7rQPw:segment:00000",
+"event_media_caption:3yHWeFwZ5NE:segment:00068",
+"event_media_caption:8FIVdGMN67A:segment:00057",
+"event_media_caption:yt-cjk-english-20260918-gemini:KyXkcofqBCI:segment:00000",
+"event_media_caption:28aVZ3YTohU:segment:00000",
+"event_media_caption:r7-caption-recovery:bG9HsN4cx7w:segment:00012",
+"event_media_caption:yt-organizer-channels-20260917-caption:w53pVA7ubvU:segment:00060",
+"event_media_caption:yt-organizer-channels-20260917-caption:TDKMkOUM2e0:segment:00019",
+"event_media_caption:-s6XvBVlRUU:segment:00006",
+"paper_abstract:3d72291fa8cbd61f41ac86b2b30b635f8908e3f4c44177a66708bf3c18855e88",
+"paper_abstract:e5640aaa14337256bdc072d82e707ffc04c912a829e12d2a3d5296c49b16f57e",
+"paper_abstract:bc205e0fa0c5703018d0fe60e8358b9a609d18e8ae76508796d344f9ddd8a183",
+"paper_abstract:26357d70a909355997f5cb969548b3ca0726242973d801538d15e0129d1b3d46",
+"paper_abstract:2f4da55d4bf94272000aa8e5d0e8947005cce0fd45173807bb66714d0cbe6e7f",
+"paper_abstract:776aade5ed24197c707eeae4d8724ce8f61240b15c7bf7694e502cafebcad9b8",
+"paper_abstract:a866b2a12f156fbb18ffdd9787640e64aa6f0730519790af7cda77907795fda9",
+"paper_abstract:f281131037326dc38d6cd77aa4f290a122767f9c2cebbdf721aa7eb29b0d0d01",
+"paper_abstract:bdf038557b18cf140128d54c053fe8ac0cb46a11503b0e5f62bc0c90775a6eb4",
+"paper_abstract:cvf_findings_cvf_e49d748de10620d2aacb"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/07_medical_scientific_vision.json",
+"topic_sha256": "269c2ff80f2323ec6eedaa9f73e65df9707bf42d7cfd0cb753c4239ed74b5163",
+"unit_count": 1265
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 20,
+"path": "storage/paper-matching/cvpr2026-live-production/07_medical_scientific_vision/matched_papers.json",
+"priority_paper_count": 7,
+"sha256": "e4a7c6aa4e8387eb49ee99758c32987e479094e55dea4d9e69555be75b7fb0b8",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:a866b2a12f156fbb18ffdd9787640e64aa6f0730519790af7cda77907795fda9:0",
+"paper:f281131037326dc38d6cd77aa4f290a122767f9c2cebbdf721aa7eb29b0d0d01:0",
+"paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+"paper:2341ad5170e71fe58ddc7cdd651ed76110ebfa62da8f85e3dcc684a781512b62:0",
+"paper:bdf038557b18cf140128d54c053fe8ac0cb46a11503b0e5f62bc0c90775a6eb4:0",
+"paper:4033ba964a30049f652ba275038d749099e3c188ffacf4889358fe2303698342:0",
+"paper:b43e42afc95b296715e99af5e2b8bc0afdfabc95883b707fd27981de32cd4b32:0",
+"proceedings_paper:cvf_findings:cvf_a384652cb76f0dafe7cd:0",
+"paper:0d774308424cd1ccb6d3f59b427146e3fac446cfd7cd5c6ac71dc58846431e7a:0",
+"proceedings_paper:cvf_findings:cvf_40f9e8755af9cdcb3053:0",
+"proceedings_paper:cvf_findings:cvf_b4ad901cd2e0ae7a2fab:0",
+"proceedings_paper:cvf_findings:cvf_b7ebb0f07062037f0834:0",
+"proceedings_paper:cvf_findings:cvf_f356797c131a87b7fbfe:0",
+"proceedings_paper:cvf_findings:cvf_eeb4d492150851187235:0",
+"paper:00e07d782d986ce2f73bce8079fac24e04460b8b898f4d5ec068e62f3050ad38:0",
+"paper:056d04bc069190575554779de742e17d1b3dfccc9747eb340bff36ffbd5b15b7:0",
+"paper:0c4647e2f4909192d90693d47f85d8836fcd6d6ba25865c9e44b24e7e9358e9e:0",
+"paper:1078f187b2dca388bf33488421348ec9ac700e8e746f596359c03f0eaa439da5:0",
+"paper:1dbff62d5e2c01ff355824a10a5d55fd705f72a63087241c728387224bd04903:0",
+"paper:28e2941c4dca87b2804108d43502c72844c40adffc7c72522e34a97229e1cd93:0",
+"paper:540aa33c552e4f0acd8ef4a9b2a376c6addca690f619c3681c71853f38cd5784:0",
+"paper:5dedfc8ac0c37aae4c1a77396af8e6ea37461168d9536f7c59302201bf293e54:1",
+"paper:622155de343400269d4c233cd78a1d0edd008677d8845fde7b90103f8569d7c7:0",
+"paper:6cd1cca51764a1a1e7b7e5f068562a5ea241f235c48efe50bab562a6aef8f833:0",
+"paper:8466cdcd93c9d3b515af17e522c108dca3092ec25ed2a70ea414bc6378e3b94e:0",
+"paper:94d83efdc6166d3b317e4e97096fece587dff109145ed44684ac7bfd9bfeb4de:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Medical, Biomedical, and Scientific Vision",
+"topic_id": "07_medical_scientific_vision"
+}

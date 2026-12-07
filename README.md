@@ -1,12 +1,12 @@
 # cvpr2026-data
 
-Public data release for `cvpr2026-v1.0.0`.
+Public data release for `cvpr2026-v1.1.0`.
 
 ## Release Facts
 
-- Bundle ID: `cvpr2026-v1.0.0`
+- Bundle ID: `cvpr2026-v1.1.0`
 - Source SHA: `8a7e2b3e9d7e`
-- Licenses by family: CC-BY-4.0 (reader_catalog); CC-BY-NC-ND-4.0 (transcripts); MIT (podcasts, presentation_control, presentation_manifest, presentation_markdown, presentation_payloads, presentation_pdfs, reader_text).
+- Licenses by family: CC-BY-4.0 (analysis_reports, reader_catalog); CC-BY-NC-ND-4.0 (transcripts); MIT (podcasts, presentation_control, presentation_manifest, presentation_markdown, presentation_payloads, presentation_pdfs, reader_text); as stated at the source (per item in each folder's index.jsonl) (redistributed_papers).
 - Repository policy: read-only public data mirror.
 - Live publication: operator-gated after dry-run receipts and staged public-tree safety checks pass.
 

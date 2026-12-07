@@ -1,7 +1,7 @@
 {
-  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.0.0/audio/04_embodied_agentic_robotic_intelligence/notebooklm_podcast/podcast.m4a",
+  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.1.0/audio/04_embodied_agentic_robotic_intelligence/notebooklm_podcast/podcast.m4a",
   "mime_type": "audio/mp4a-latm",
-  "object_key": "conferences/cvpr2026/cvpr2026-v1.0.0/audio/04_embodied_agentic_robotic_intelligence/notebooklm_podcast/podcast.m4a",
+  "object_key": "conferences/cvpr2026/cvpr2026-v1.1.0/audio/04_embodied_agentic_robotic_intelligence/notebooklm_podcast/podcast.m4a",
   "sha256": "eac821d6117cdfca88138107c491fb3911d5fb77e445a76d1f48665070d8b1f0",
   "size_bytes": 37528377,
   "source_filename": "podcast.m4a"

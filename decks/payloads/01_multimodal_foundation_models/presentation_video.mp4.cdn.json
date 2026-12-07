@@ -1,7 +1,7 @@
 {
-  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.0.0/decks/payloads/01_multimodal_foundation_models/presentation_video.mp4",
+  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.1.0/decks/payloads/01_multimodal_foundation_models/presentation_video.mp4",
   "mime_type": "video/mp4",
-  "object_key": "conferences/cvpr2026/cvpr2026-v1.0.0/decks/payloads/01_multimodal_foundation_models/presentation_video.mp4",
+  "object_key": "conferences/cvpr2026/cvpr2026-v1.1.0/decks/payloads/01_multimodal_foundation_models/presentation_video.mp4",
   "sha256": "8bde0472bd047750a67b33edb4adb30b9a77afd7a29a85cb2ec67fdff2997431",
   "size_bytes": 38142834,
   "source_filename": "presentation_video.mp4"

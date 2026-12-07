@@ -1,0 +1,128 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 3,
+"program_tier": 3,
+"talk_corroborated": 2
+}
+},
+"generated_at": "2026-09-23T20:00:56Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"multimodal foundation models and vision-language systems",
+"multimodal",
+"foundation",
+"models",
+"and",
+"vision-language",
+"systems",
+"01 multimodal foundation models",
+"cvpr 2026 multimodal foundation models trends",
+"cvpr",
+"trends",
+"cvpr 2026 vision-language reasoning and alignment",
+"reasoning",
+"alignment",
+"cvpr 2026 any-to-any multimodal learning benchmarks",
+"any-to-any",
+"learning",
+"benchmarks"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 777,
+"transcript_segment": 1312
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:-jdUWS8GreE:segment:00000",
+"event_media_caption:yt-cjk-english-20260918-gemini:KyXkcofqBCI:segment:00000",
+"event_media_caption:yt-site-backlog-20260917-gemini:U9akwRnQbAs:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:QGOwS83t9cU:segment:00046",
+"event_media_caption:r6-asr-fallback:xJzRT7MLFKI:segment:00001",
+"event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00053",
+"event_media_caption:yt-organizer-channels-20260917-caption:Veih2QnfK4Y:segment:00029",
+"event_media_caption:-s6XvBVlRUU:segment:00014",
+"event_media_caption:8ekSfYxsoSs:segment:00145",
+"event_media_caption:yt-organizer-channels-20260917-caption:TKZKR39dDFI:segment:00062",
+"paper_abstract:1971b6354bb23ddb77adf24d1878797d838fe233480f4c18ff02fbc7e859acc1",
+"paper_abstract:2a77abb9dd45c43e899623596c0fb01975ff5c2417c32a572d3bc9a69cdd5072",
+"paper_abstract:79004558ff25c67f04440494e489ef083f3943ea71ee935ee8455b5cea5e77f5",
+"paper_abstract:189f8dd9d460f30fa8cc6c8b786aaca5ffa2822c5c81db03d9686aac21fa2f29",
+"paper_abstract:b659b5d910faee312a176062ce8917397fbba39d2837130ff6f8bdf2476d9cfc",
+"paper_abstract:8edd9af40397eaf0407624515679b831de2061a51bf0792562f731f7e31348ba",
+"paper_abstract:7195b324a56988cb4a2884459764d51918c9dc13434f8cce54eb97e0fc5ccaaf",
+"paper_abstract:b9985577e48b6eb27631b7bf67931232d26e7b449774a11a4180d094492b866b",
+"paper_abstract:0a94de7d5b3afd7c92f63f296b3258653b435cac9814103bf22015b18b527dcf",
+"paper_abstract:b02b40bbafd8382e34c62759fb3439145c8bbafa5d60cbac16cc4acb13dd8ea0"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/01_multimodal_foundation_models.json",
+"topic_sha256": "e12f7e46e2cef03c74704fdf3905ea82dfedf21e109c771f6af706a7a49d184b",
+"unit_count": 2089
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 20,
+"path": "storage/paper-matching/cvpr2026-live-production/01_multimodal_foundation_models/matched_papers.json",
+"priority_paper_count": 13,
+"sha256": "04d5c733dab95558105c693a08a45a352727ee05801f3b39d915992c1cda890b",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:189f8dd9d460f30fa8cc6c8b786aaca5ffa2822c5c81db03d9686aac21fa2f29:0",
+"paper:79e1f273b0ee0c0f98da1dd4c88cdf97fd3fa58e0a237d097ef682a54627c124:0",
+"paper:206d06ed24b80aaaef783d99d1b7ed9130c1abb64c95e62755a03d2f48e0aaa3:0",
+"paper:79a5d9c6240416604f1ba25db2c784954f0d545fbe604cc57885e564a3fcc9d6:0",
+"paper:74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22:0",
+"paper:b60b58c04b4ccea6858644e9be436c601abb62970eaba6560e8c505ed3766630:0",
+"paper:3c55df968bc222d9736c81ca3d9bfe413204d1b9af425d4b4d6100df58ecab14:0",
+"paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+"paper:7ff42c371eb924b2edbc0f4dd4242bd2636c78ce034bfae73a35e2c5bfe10cf7:0",
+"paper:fc0dabab8f7a20286949e21e94d3d2c2dfc77126fd2f5f57c83119c144d2244c:0",
+"paper:4f9daa648541916d4f040c4c6c83bf31ded85fb1ddac7d99ffbfbf29df1a7a08:0",
+"paper:b659b5d910faee312a176062ce8917397fbba39d2837130ff6f8bdf2476d9cfc:0",
+"paper:8edd9af40397eaf0407624515679b831de2061a51bf0792562f731f7e31348ba:0",
+"proceedings_paper:cvf_findings:cvf_0ea2804172918a207d96:0",
+"paper:0d774308424cd1ccb6d3f59b427146e3fac446cfd7cd5c6ac71dc58846431e7a:0",
+"paper:12ae7814f45e6c26eaa13f7f296307ff81d7eec9ae6e63c5435ea19aa9a0d25a:0",
+"paper:1fc9f0b642232af03b1361eca6039bbb1dd83130c35e0c265ce356137d853935:0",
+"paper:495a19e79a64219af806b853bf623009028726ab68730865ec09551035ceca49:0",
+"paper:5affc6d65708775050375883bfd2e228703c5533bdd0b4e0ae0ccfa1143c974d:0",
+"paper:79a925a9b637588729f5a6cea5e05b00d3098a326bf529a9e1bc32d45ae21f97:0",
+"paper:7dc741588cb5d6134c2dc4f94d8d75bd3675d1d6ed8b0ae17f7b9aca143417a3:0",
+"paper:b1cd4c5cd67b82c496e8744d7c3399a2190b459bb3356010744056b1b2c14aa8:0",
+"paper:cc02d8f66a3c70ca7baba0253be6257b761a42df4aef554d0d7c1bbae68529fb:0",
+"paper:f3957c2668addc07dc37e2d7d8ec27ee95d6f67c3b15bef2d41f1a8fa54cfa2c:0",
+"proceedings_paper:cvf_findings:cvf_b4f2d6ac2299791f2ac5:0",
+"proceedings_paper:cvf_findings:cvf_c52164f315b068755585:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Multimodal Foundation Models and Vision-Language Systems",
+"topic_id": "01_multimodal_foundation_models"
+}

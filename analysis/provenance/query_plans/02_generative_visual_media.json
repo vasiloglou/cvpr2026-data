@@ -1,0 +1,134 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 3,
+"program_tier": 7,
+"talk_corroborated": 0
+}
+},
+"generated_at": "2026-09-23T20:01:00Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"generative models for images",
+"generative",
+"models",
+"for",
+"images",
+"video",
+"and visual content",
+"and",
+"visual",
+"content",
+"02 generative visual media",
+"media",
+"cvpr 2026 generative diffusion modeling and generative editing",
+"cvpr",
+"diffusion",
+"modeling",
+"editing",
+"cvpr 2026 personalization in generative ai vision",
+"personalization",
+"vision",
+"cvpr 2026 creative visual content generation workshops",
+"creative",
+"generation",
+"workshops"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 1087,
+"transcript_segment": 2310
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:XVJLRrKQDdI:segment:00039",
+"event_media_caption:3iXaK9G88M8:segment:00043",
+"event_media_caption:7wuPUgqqu_c:segment:00007",
+"event_media_caption:A_hbnNEtpyw:segment:00045",
+"event_media_caption:yt-cjk-english-20260918-gemini:KyXkcofqBCI:segment:00000",
+"event_media_caption:r7-caption-recovery:C2O0Nwt40Gc:segment:00004",
+"event_media_caption:yt-organizer-channels-20260917-caption:Jmt6YCzY8ks:segment:00078",
+"event_media_caption:yt-organizer-channels-20260917-caption:v0jO-PxwCzU:segment:00033",
+"event_media_caption:yt-organizer-channels-20260917-caption:kuwx7CJqaOg:segment:00067",
+"event_media_caption:2xW_6Qb1NKk:segment:00002",
+"paper_abstract:dc76733d1c7f3132bb9bdac1c787595773898633f3245e3379b1e00aca56cb00",
+"paper_abstract:d0678a93d74d4fa79e5ff61f2e326f6fef36d5af57fbcd04d68ccb3f1ab9727c",
+"paper_abstract:1a42d0699e87012e4516e1787fb047ff3fe7231396e8945b63f1b894c367eb30",
+"paper_abstract:bdaf901d02d265e4ca8b02b262a385e01bb67727d6913bd1c4e3721121617fd0",
+"paper_abstract:a5e21b42e8929bbc8800dee52079dbf44f8685ebc6706f1015433226576dd928",
+"paper_abstract:b6c991e98250e80f4e972ec95a5cbbc65a058584f14081f2f1b1d83d7cc140ba",
+"paper_abstract:9921652c25e717ecef294e5216b7170af6cff69eff06daebcb0dcaf90cbfe0c7",
+"paper_abstract:8dcdf4e3785be69f454874f03e1522d69fa5b5d2ab25b81178caf26e9d3f1155",
+"paper_abstract:0c00a5b5d8dfab19512bc5deefe3d49ea703415b8affc0b11618bfd10d738224",
+"paper_abstract:580351835f08949ba5c684d0cbf40a98fcc2f24ad2aae77d9ac9efedd00b2570"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/02_generative_visual_media.json",
+"topic_sha256": "5b71a9abcd1172981342c7f328faa4d27da829abd465bbe2dffefa7516b002f6",
+"unit_count": 3397
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 12,
+"path": "storage/paper-matching/cvpr2026-live-production/02_generative_visual_media/matched_papers.json",
+"priority_paper_count": 14,
+"sha256": "fa4237506f24d7c3e921a9bc5d86c053b9e78caf5b1e4e019d05ff93de2646fe",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:8dcdf4e3785be69f454874f03e1522d69fa5b5d2ab25b81178caf26e9d3f1155:0",
+"paper:0c00a5b5d8dfab19512bc5deefe3d49ea703415b8affc0b11618bfd10d738224:0",
+"paper:580351835f08949ba5c684d0cbf40a98fcc2f24ad2aae77d9ac9efedd00b2570:0",
+"paper:8935c788e2c853c4876a8e7ce228b98818d95bd85f11609c96b04d04bdc76a00:0",
+"paper:670d231d0676864afde712bf0562980ebfd9a3e43583b53532d0af92ccb7a261:0",
+"paper:8224a546a955b2126b5d61bc1f12b820769112e014d90ab93f98452b286d3f01:0",
+"paper:113e560cf8f8bfcecb8fda97e4d92bf2de09a2937490341d1f7e38552e33ae9d:0",
+"paper:4d00043ed11e5c4591bea1ba65be2682acc702aa8382fc7692d3d11c4007b98d:0",
+"paper:47957b8a9dbdf0c1bae93a6abb7e07904ff8bbf14c0e1c758d8fadc20808da64:0",
+"paper:22b6d69d1dcdbd4880e3d1fd7963e692c3a0571d4751ee36cd124ac7a97d41cf:0",
+"paper:30600d3adcb7244eb0b9ac215fe300296f3e5adc4fe6f34f050e8e0997f6db1d:0",
+"paper:6387e28f3e39270d66ae3a31e7da5b32ad20feba8018dff82c2f4549d4f7e3fa:0",
+"paper:a0cd2b45e7b0d6cab2189dac90f0257d6780f5ba940de30640ae56bcc163b90c:0",
+"paper:5d7be3d75b899e0cc8c7ec9cf66b4b64863eac139a0564f872dc948e2469ae93:0",
+"proceedings_paper:cvf_findings:cvf_10d3d039b9f98ad103c4:0",
+"paper:44df099586284c33f70c89c5ab46d20c7c4e12a6d038c6a5735948f4a209bad2:0",
+"paper:68b09b7932e066e24133b89a60aab93930785ab8ce9423222398bcaa1f06e181:0",
+"paper:aff8b981f715cd29212ecb38666dc49a4d642c11250ff1f92edcb0c6d7eb30a5:0",
+"proceedings_paper:cvf_findings:cvf_48e45622cfb1f522bd0d:0",
+"proceedings_paper:cvf_findings:cvf_bf90402e7229e778f594:0",
+"proceedings_paper:cvf_findings:cvf_1a999678058e92fc2f24:0",
+"proceedings_paper:cvf_findings:cvf_488147b95d42721e7194:0",
+"proceedings_paper:cvf_findings:cvf_a246497eb8dd2b4c9eb0:0",
+"proceedings_paper:cvf_findings:cvf_239a889c5ef99dfcd827:0",
+"paper:07a8704b45e4a6c2f4a80f73177adaf9bd1ff1ab04a94ebe4fe72a9a9731c4b6:0",
+"paper:0db997f9c2a3d3759c2536adef414b026d5ce30fd099dc13d6d452aef6088c6b:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Generative Models for Images, Video, and Visual Content",
+"topic_id": "02_generative_visual_media"
+}

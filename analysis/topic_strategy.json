@@ -1,0 +1,1433 @@
+{
+"analysis_topic_strategy_json": "conferences/cvpr2026/analysis/topic_strategy.json",
+"analysis_topic_strategy_md": "conferences/cvpr2026/analysis/topic_strategy.md",
+"conference_label": "CVPR2026",
+"coverage_warnings": [
+"No main_oral paper titles or workshop_segmented_talk records exist in the spine; all segmented-talk fields are 0 and oral coverage relies on session labels (Oral 1A-6D).",
+"Rank 12 bundles two heterogeneous clusters (computational imaging/physics and society/arts/accessibility); deep dives should treat them as separable sub-topics and may warrant splitting if a 13th slot becomes available.",
+"Rank 11 is intentionally broad across application verticals (driving, remote sensing, agriculture, maritime, space, industrial); sub-splitting may be needed for vertical-specific analysis.",
+"The quantum-centric supercomputing keynote is not cleanly mapped to any vision taxonomy topic and remains an outlier not represented in the final 12.",
+"Duplicate acronym/full-title workshop records (e.g., DriveX_Archival_Track, AUTOPILOT-AT/NA, 3D-LLM-VLA) may inflate raw workshop_title counts; estimates only partially correct for this.",
+"Cross-cutting methods (multimodal reasoning, agentic intelligence, world models, spatial reasoning) span topics 1, 3, 4, and 5; retrieval should query multiple topics to avoid missing evidence."
+],
+"env_file_status": {
+"keys_loaded": [],
+"path": "<redacted:path>",
+"status": "loaded"
+},
+"final_topics": [
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 1,
+"rationale": "Unanimous top-tier theme across all three models; the single largest recurring lens spanning multimodal perception, vision-language reasoning, foundation-model adaptation, and cross-modal alignment, anchored by orals (1A Multimodal Vision, 3D Multimodal Modeling) and a keynote.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 3,
+"session_title": 3,
+"workshop_segmented_talk": 0,
+"workshop_title": 22
+},
+"starter_queries": [
+"CVPR 2026 multimodal foundation models trends",
+"CVPR 2026 vision-language reasoning and alignment",
+"CVPR 2026 any-to-any multimodal learning benchmarks"
+],
+"title": "Multimodal Foundation Models and Vision-Language Systems",
+"topic_id": "01_multimodal_foundation_models"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 2,
+"rationale": "High consensus across all models; diffusion modeling and generative editing have dedicated orals (3A, 3C) plus dense workshop mass on content creation, personalization, and storytelling. Kept as a distinct method topic separate from video/world-model dynamics.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 2,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 30
+},
+"starter_queries": [
+"CVPR 2026 generative diffusion modeling and generative editing",
+"CVPR 2026 personalization in generative AI vision",
+"CVPR 2026 creative visual content generation workshops"
+],
+"title": "Generative Models for Images, Video, and Visual Content",
+"topic_id": "02_generative_visual_media"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 3,
+"rationale": "Consensus theme with the strongest oral footprint (2A 3D Reconstruction, 2C Gaussian Splatting, 3B Spatial Understanding, 4A Geometric Understanding, 4C Spatial Reasoning). Merges GPT's combined 3D/spatial lens with Claude's split of geometry and spatial intelligence; 4D dynamic-world spatial modeling folded here.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 6,
+"session_title": 7,
+"workshop_segmented_talk": 0,
+"workshop_title": 30
+},
+"starter_queries": [
+"CVPR 2026 Gaussian splatting 3D reconstruction advances",
+"CVPR 2026 novel view synthesis open-world 3D scene understanding",
+"CVPR 2026 multimodal spatial intelligence and 4D dynamic world modeling"
+],
+"title": "3D Reconstruction, Geometry, and Spatial Intelligence",
+"topic_id": "03_3d_spatial_geometry"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 4,
+"rationale": "Unanimous major lens connecting perception to action via VLA models, robotic manipulation, scalable robot learning, and multi-agent systems; anchored by Oral 4B (Embodied & Agentic Intelligence).",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 19
+},
+"starter_queries": [
+"CVPR 2026 embodied AI vision-language-action models",
+"CVPR 2026 scalable robot learning systems deployment",
+"CVPR 2026 multi-agent agentic intelligence"
+],
+"title": "Embodied AI, Robotics, and Vision-Language-Action Agents",
+"topic_id": "04_embodied_agentic_robotic_intelligence"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 5,
+"rationale": "Consensus emergent frontier; GPT and Gemini named it explicitly, Claude gave it a standalone topic. Covers video LLMs, long-form video, video generation benchmarks, dynamic perception, and interaction/memory/planning world models. Distinct from generative-media and from static 3D geometry.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 20
+},
+"starter_queries": [
+"CVPR 2026 video world models interaction memory efficiency",
+"CVPR 2026 long-form video understanding generation action",
+"CVPR 2026 video LLM benchmarks and evaluation"
+],
+"title": "Video Understanding, Generation, and World Models",
+"topic_id": "05_video_world_models"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 6,
+"rationale": "Strong cross-model consensus; anchored by Oral 1B (Visual Security) and a cohesive responsible-AI cluster: adversarial ML, forensics, provenance, machine unlearning, misinformation, VL-agent safety, and explainability.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 27
+},
+"starter_queries": [
+"CVPR 2026 vision-language agent safety adversarial robustness",
+"CVPR 2026 authenticity provenance deepfake forensics",
+"CVPR 2026 machine unlearning trustworthy explainable vision"
+],
+"title": "Trust, Safety, Security, Provenance, and Adversarial Robustness",
+"topic_id": "06_trustworthy_secure_vision"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 7,
+"rationale": "Unanimous applied-science lens with a dedicated Oral (6C Medical Vision) and a molecular-design keynote; spans medical foundation models, clinical translation, microscopy, biomechanics, biology, and CV4Science.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 14
+},
+"starter_queries": [
+"CVPR 2026 medical vision foundation models clinical translation",
+"CVPR 2026 medical reasoning vision language models",
+"CVPR 2026 programmable biology generative AI molecular design"
+],
+"title": "Medical, Biomedical, and Scientific Vision",
+"topic_id": "07_medical_scientific_vision"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 8,
+"rationale": "Consensus deployment lens anchored by Oral 1C (Efficient Reasoning); covers efficient deep learning, on-device/embedded generation, mobile AI, NAS, small-data efficiency, and test-time/scaling laws. Absorbs the scaling-laws keynote framing.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 1,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 18
+},
+"starter_queries": [
+"CVPR 2026 efficient on-device generation edge deployment",
+"CVPR 2026 test-time scaling neural architecture search",
+"CVPR 2026 efficient deep learning embedded mobile vision"
+],
+"title": "Efficient, Scalable, On-Device, and Test-Time Scaling",
+"topic_id": "08_efficient_edge_vision"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 9,
+"rationale": "Consensus human-centered lens anchored by Oral 5D (Human-Centric Modeling & Lighting); merges motion generation, avatars, physically grounded humans, affect, gaze, biometrics, egocentric vision, sign language, and pluralistic/inclusive alignment.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 20
+},
+"starter_queries": [
+"CVPR 2026 human motion generation and avatars",
+"CVPR 2026 affective behavior analysis biometrics gaze",
+"CVPR 2026 inclusive sign language accessible computer vision"
+],
+"title": "Human-Centric Perception: Motion, Avatars, Behavior, and Inclusion",
+"topic_id": "09_human_centric_perception"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8"
+],
+"evidence_title_patterns": [],
+"rank": 10,
+"rationale": "Consensus method lens anchored by Oral 5B (Generalization and Adaptation); consolidates synthetic/federated data, auto-annotation, domain generalization, small-data, and adaptation strategies for distribution shift.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 18
+},
+"starter_queries": [
+"CVPR 2026 synthetic and federated data for vision",
+"CVPR 2026 domain generalization adaptation robustness",
+"CVPR 2026 auto-annotation data-centric multimodal foundation models"
+],
+"title": "Data Ecosystems, Generalization, and Learning Beyond Scale",
+"topic_id": "10_data_generalization_domains"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 11,
+"rationale": "Merges Claude's and Gemini's standalone autonomous-driving topic with GPT's broad open-world deployment lens, since driving alone is thematically narrow. Covers autonomous driving/simulation, remote sensing, agriculture, maritime, aerial, space, industrial inspection, and built-world perception.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 0,
+"workshop_segmented_talk": 0,
+"workshop_title": 30
+},
+"starter_queries": [
+"CVPR 2026 foundation models autonomous driving simulation",
+"CVPR 2026 remote sensing agriculture maritime industrial inspection vision",
+"CVPR 2026 open-world real-world domain deployment"
+],
+"title": "Real-World Vision: Driving, Remote Sensing, and Industrial Verticals",
+"topic_id": "11_realworld_domain_deployment"
+},
+{
+"consensus_sources": [
+"openai:gpt-5.6-luna",
+"gemini:gemini-3.1-pro-preview"
+],
+"evidence_title_patterns": [],
+"rank": 12,
+"rationale": "Combines two thin-but-distinct workshop-driven signals: computational imaging/low-level physics (GPT, Gemini) and the society/arts/accessibility/community cluster surfaced only by Gemini (LatinX, WiCV, VizWiz, cultural heritage, art exhibition). Both are substantively distinct from method topics and retained as a mixed-vertical slot.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 8,
+"workshop_segmented_talk": 0,
+"workshop_title": 20
+},
+"starter_queries": [
+"CVPR 2026 computational imaging cameras displays relighting materials",
+"CVPR 2026 low-level vision restoration enhancement appearance modeling",
+"CVPR 2026 computer vision for society cultural heritage accessibility and arts"
+],
+"title": "Computational Imaging, Physical Modeling, and Vision for Society & Arts",
+"topic_id": "12_imaging_society_arts"
+}
+],
+"generated_at": "2026-07-22T01:36:08Z",
+"merge_model": "anthropic:claude-opus-4-8",
+"merge_notes": [
+"Multimodal foundation models ranked #1 by unanimous consensus (top-2 in all three models) given its oral, session, and keynote anchoring.",
+"GPT's combined 3D+spatial topic and Claude's split (geometry vs spatial intelligence/4D) were merged into a single 3D/geometry/spatial topic to avoid over-fragmentation while preserving the heavy oral footprint.",
+"Video/world-models kept as an independent topic (all three flagged it) and deliberately separated from generative-media (rank 2) and static 3D geometry (rank 3) to prevent overlap collapse.",
+"Autonomous driving, given standalone status by Claude and Gemini, was judged too narrow at conference scale and merged with GPT's open-world deployment lens into a real-world verticals topic (rank 11).",
+"Scaling-laws and efficiency signals were consolidated under the efficient/on-device topic; the scaling-laws keynote is mapped here rather than to a separate foundations topic.",
+"The society/arts/accessibility cluster was surfaced only by Gemini but is substantively distinct (diversity workshops, VizWiz, cultural heritage, art exhibition); to keep exactly 12 topics it was paired with the equally thin computational-imaging cluster into a mixed slot (rank 12).",
+"Human-centric perception absorbed GPT's inclusive/pluralistic-society signals and Claude/Gemini's motion+avatars+biometrics evidence into one lens.",
+"source_family_coverage counts are approximate title-match estimates reconciled across the three payloads, not deduplicated paper/talk totals."
+],
+"merge_provider_receipt_path": "storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-merge-anthropic-claude-opus-4-8/20260722T013510Z-ded18e6eb1684774.json",
+"mode": "live",
+"model_governance_task_id": "analysis.topic_strategy_generation",
+"model_specs": [
+"openai:gpt-5.6-luna",
+"anthropic:claude-opus-4-8",
+"gemini:gemini-3.1-pro-preview"
+],
+"provider_receipt_paths": [
+"storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-openai-gpt-5.6-luna/20260722T013239Z-6bb92ad27ec14277.json",
+"storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-anthropic-claude-opus-4-8/20260722T013257Z-6730b37c56b345a5.json",
+"storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-gemini-gemini-3.1-pro-preview/20260722T013359Z-e5b2dbe2db4f4811.json",
+"storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-merge-anthropic-claude-opus-4-8/20260722T013510Z-ded18e6eb1684774.json"
+],
+"receipt_type": "conference_pipeline.topic_strategy_receipt",
+"recommendations": [
+{
+"coverage_warnings": [
+"The supplied spine contains no main_oral records and no workshop_segmented_talk records, so those coverage fields are zero.",
+"Many workshop records are acronym-only or duplicate workshop-track labels, limiting precise thematic assignment.",
+"Session titles provide themes but not individual paper titles, so main-program coverage is necessarily coarse.",
+"The keynote title on quantum-centric supercomputing is difficult to connect to the dominant vision taxonomy from title evidence alone."
+],
+"error": null,
+"method_notes": [
+"Clustered exact title phrases into recurring research directions rather than treating each workshop acronym as a separate topic.",
+"Used main session and keynote titles as high-level anchors, then expanded each lens with semantically aligned workshop titles.",
+"Allowed overlap because foundation models, generation, robotics, data, and trustworthiness recur across the same titles.",
+"Counts are approximate title-record matches by source family and are not claims about paper counts or talk counts."
+],
+"model_spec": "openai:gpt-5.6-luna",
+"parsed_response_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/openai-gpt-5.6-luna_recommendation.json",
+"provider_receipt_path": "storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-openai-gpt-5.6-luna/20260722T013239Z-6bb92ad27ec14277.json",
+"raw_response_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/openai-gpt-5.6-luna_raw.txt",
+"status": "succeeded",
+"topics": [
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Multimodal Vision",
+"Multimodal Foundation Models",
+"Vision-Language",
+"Vision Language Foundation Models",
+"Multimodal Reasoning",
+"Any-to-any Multimodal Learning",
+"Transformers for Vision and Multimodal AI"
+],
+"rank": 1,
+"rationale": "This is a central conference-level lens spanning multimodal perception, foundation models, visual-language reasoning, alignment, and cross-modal intelligence.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 0,
+"session_title": 4,
+"workshop_segmented_talk": 0,
+"workshop_title": 42
+},
+"starter_queries": [
+"CVPR 2026 multimodal foundation models visual language reasoning",
+"CVPR 2026 multimodal alignment vision language models",
+"CVPR 2026 multimodal reasoning oral session"
+],
+"title": "Multimodal Foundation Models and Visual-Language Reasoning",
+"topic_id": "01_multimodal_foundation_models"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Generative Diffusion Modeling",
+"Generative Editing",
+"Generative AI for Content Generation",
+"Video Generative Models",
+"Generative Models for Computer Vision",
+"AI for Content Creation",
+"AI-assisted Long Video Creation",
+"Generative AI for Storytelling"
+],
+"rank": 2,
+"rationale": "Generative modeling is represented across the main program and workshops through diffusion, content creation, video generation, editing, storytelling, and controllable media.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 40
+},
+"starter_queries": [
+"CVPR 2026 generative diffusion modeling and generative editing",
+"CVPR 2026 video generative models evaluation",
+"CVPR 2026 generative AI visual content creation"
+],
+"title": "Generative Models for Images, Video, and Visual Content",
+"topic_id": "02_generative_visual_models"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"3D Reconstruction",
+"Spatial Understanding",
+"Geometric Understanding",
+"Spatial Reasoning",
+"Geometric Learning",
+"Gaussian Splatting & Reconstruction",
+"Open-World 3D Scene Understanding",
+"Novel View Synthesis"
+],
+"rank": 3,
+"rationale": "The title spine shows a dense cluster around reconstruction, geometry, spatial understanding, scene modeling, novel views, and 3D foundation models.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 7,
+"workshop_segmented_talk": 0,
+"workshop_title": 38
+},
+"starter_queries": [
+"CVPR 2026 3D reconstruction spatial understanding",
+"CVPR 2026 Gaussian splatting novel view synthesis",
+"CVPR 2026 geometric learning 3D scene understanding"
+],
+"title": "3D, Spatial Intelligence, and Geometric Reconstruction",
+"topic_id": "03_3d_spatial_geometry"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Embodied & Agentic Intelligence",
+"Agentic AI for Visual Media",
+"Vision, Language, and Action",
+"World Models Meet Active Sensing and Closed-Loop Planning",
+"Foundation Models for Embodied AI",
+"Robotic Manipulation",
+"Scalable Robot Learning Systems",
+"Multi-Agent Robotic Systems"
+],
+"rank": 4,
+"rationale": "Embodied intelligence connects perception to action, planning, manipulation, assistants, robot learning, and multi-agent systems, making it a major organizing lens.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 35
+},
+"starter_queries": [
+"CVPR 2026 embodied agentic intelligence robotics",
+"CVPR 2026 vision language action models robot learning",
+"CVPR 2026 world models active sensing closed-loop planning"
+],
+"title": "Embodied, Agentic, and Robotic Vision",
+"topic_id": "04_embodied_agentic_robotic_intelligence"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Dynamic Perception",
+"Video World Models",
+"Video Large Language Models",
+"Long-form Video Understanding, Generation and Action",
+"Pixel-level Video Understanding in the Wild",
+"Spatio-Temporal Reconstruction",
+"Modeling the Dynamic World",
+"Memory, and Efficiency"
+],
+"rank": 5,
+"rationale": "Dynamic perception is a distinct main-program emphasis and is reinforced by workshops on video intelligence, long-form video, temporal modeling, and world models.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 25
+},
+"starter_queries": [
+"CVPR 2026 dynamic perception video understanding",
+"CVPR 2026 video world models memory interaction efficiency",
+"CVPR 2026 long-form video understanding generation action"
+],
+"title": "Dynamic Perception, Video Understanding, and World Models",
+"topic_id": "05_dynamic_video_world_models"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Efficient Reasoning",
+"Large-Scale Neural Modeling",
+"Efficient Deep Learning for Computer Vision",
+"Efficient and On-Device Generation",
+"Embedded Vision",
+"Mobile AI",
+"Neural Architecture Search",
+"Scaling Laws"
+],
+"rank": 6,
+"rationale": "Efficiency appears as a main oral-session theme and as a practical systems concern spanning on-device generation, embedded vision, mobile AI, architecture search, and scaling.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 18
+},
+"starter_queries": [
+"CVPR 2026 efficient reasoning on-device generation",
+"CVPR 2026 efficient deep learning embedded vision mobile AI",
+"CVPR 2026 scaling laws large-scale neural modeling"
+],
+"title": "Efficient, Scalable, and On-Device Vision",
+"topic_id": "06_efficient_scalable_deployment"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Visual Security",
+"Explainable AI for Computer Vision",
+"Authenticity & Provenance",
+"Synthetic & Adversarial ForEnsics",
+"Security, Privacy, and Adversarial Robustness",
+"Trustworthy, Robust, Uncertainty-Aware, and Explainable",
+"Safety of Vision-Language Agents",
+"Safe Artificial Intelligence"
+],
+"rank": 7,
+"rationale": "Security, adversarial robustness, provenance, uncertainty, explainability, misinformation, and safe AI form a coherent lens for evaluating reliability and societal risk.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 27
+},
+"starter_queries": [
+"CVPR 2026 visual security trustworthy explainable vision",
+"CVPR 2026 adversarial robustness vision language agents",
+"CVPR 2026 authenticity provenance synthetic media forensics"
+],
+"title": "Trustworthy, Secure, Robust, and Explainable Vision",
+"topic_id": "07_trustworthy_secure_explainable_vision"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Generalization and Adaptation",
+"Computer Vision with Small Data",
+"Synthetic Data for Computer Vision",
+"Domain Generalization",
+"Auto-Annotation",
+"Data for Multimodal Foundation Models",
+"Machine Unlearning for Vision",
+"Federated Learning for Computer Vision"
+],
+"rank": 8,
+"rationale": "This lens captures the conference response to data limitations and distribution shift through small-data learning, synthetic data, domain generalization, adaptation, annotation, and unlearning.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 24
+},
+"starter_queries": [
+"CVPR 2026 generalization adaptation small data vision",
+"CVPR 2026 synthetic data and auto-annotation computer vision",
+"CVPR 2026 machine unlearning federated learning vision"
+],
+"title": "Data, Generalization, Adaptation, and Learning Beyond Scale",
+"topic_id": "08_data_generalization_adaptation"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Medical Vision",
+"Foundation Models for Medical Vision",
+"Medical Reasoning with Vision Language Foundation Models",
+"Multimodal Foundation Models for Biomedicine",
+"Programmable Biology: Generative AI for Molecular Design",
+"Computer Vision and Multimodal Microscopy Image Analysis",
+"Computer Vision for Biomechanics",
+"Using Computer Vision for the Sciences"
+],
+"rank": 9,
+"rationale": "Medical vision has a dedicated main session, while biology, healthcare, microscopy, biomechanics, agriculture, food, and scientific computing broaden the applied scientific frontier.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 25
+},
+"starter_queries": [
+"CVPR 2026 medical vision foundation models clinical translation",
+"CVPR 2026 multimodal biomedicine microscopy computer vision",
+"CVPR 2026 programmable biology generative AI molecular design"
+],
+"title": "Medical, Biological, and Scientific Computer Vision",
+"topic_id": "09_medical_scientific_vision"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Human-Centric Modeling & Lighting",
+"Human Motion Generation",
+"Multimodal Human Motion Analysis",
+"Affective & Behavior Analysis",
+"Eye and Gaze in Computer Vision",
+"Generative AI for Sign Language",
+"Vision for Children",
+"Multimodal Alignment for a Pluralistic Society"
+],
+"rank": 10,
+"rationale": "Human motion, affect, biometrics, gaze, sign language, accessibility, education, children, and pluralistic alignment support a human-centered analysis of vision systems.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 29
+},
+"starter_queries": [
+"CVPR 2026 human-centric modeling motion affect and gaze",
+"CVPR 2026 sign language biometrics inclusive computer vision",
+"CVPR 2026 multimodal alignment pluralistic society"
+],
+"title": "Human-Centric Modeling, Interaction, and Inclusive Vision",
+"topic_id": "10_human_centric_social_perception"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Computational Imaging",
+"On Sensor Vision",
+"Computational Cameras and Displays",
+"Perception Beyond the Visible Spectrum",
+"Materials & Lighting",
+"Image Restoration and Enhancement",
+"Physical Appearance Modeling and Relighting",
+"Low-Level Vision Frontiers"
+],
+"rank": 11,
+"rationale": "This topic organizes work on cameras, displays, sensors, restoration, enhancement, lighting, relighting, visible-spectrum limits, and appearance-aware generation.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 24
+},
+"starter_queries": [
+"CVPR 2026 computational imaging sensor vision cameras displays",
+"CVPR 2026 low-level vision restoration enhancement relighting",
+"CVPR 2026 materials lighting appearance modeling"
+],
+"title": "Computational Imaging, Sensing, Appearance, and Low-Level Vision",
+"topic_id": "11_sensing_imaging_appearance"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Open-world Perception",
+"Open-World Vision",
+"Vision Intelligence for Real-world Challenges",
+"Computer Vision for the Built World",
+"Foundation Models for Autonomous Driving",
+"Vision Based Industrial Inspection",
+"Computer Vision in Agriculture",
+"Maritime Computer Vision"
+],
+"rank": 12,
+"rationale": "A conference-level application lens is needed for systems operating in open-world, built, autonomous, agricultural, maritime, aerial, cultural, industrial, and everyday environments.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 0,
+"workshop_segmented_talk": 0,
+"workshop_title": 40
+},
+"starter_queries": [
+"CVPR 2026 open-world vision real-world challenges",
+"CVPR 2026 autonomous driving industrial inspection agriculture vision",
+"CVPR 2026 built world maritime aerial remote sensing computer vision"
+],
+"title": "Open-World Vision and Real-World Domain Deployment",
+"topic_id": "12_real_world_domain_applications"
+}
+]
+},
+{
+"coverage_warnings": [
+"No workshop_segmented_talk records were present in the spine; all segmented-talk coverage counts are 0 and the taxonomy is built from titles/session/keynote only.",
+"Many workshop entries appear twice as full titles and as short acronyms (e.g., '3D-LLM-VLA', 'DriveX_Archival_Track'), which can inflate raw counts; estimates account for this only partially.",
+"Cross-cutting methods (multimodal reasoning, agentic intelligence, world models) span topics 1, 2, 4, and 6; retrieval should query multiple topics for these to avoid missing evidence.",
+"Topic 12 is deliberately broad to absorb diverse application verticals (sports, maritime, space, agriculture, accessibility, cultural heritage, food) that individually lack conference-scale mass; deep dives may need sub-splitting.",
+"Keynotes on quantum computing and neural/scaling laws are only loosely mapped (topics 1 and 10) and may warrant a separate 'foundations of vision science' note if that framing is desired."
+],
+"error": null,
+"method_notes": [
+"Clustered 316 title records by dominant noun phrases and recurring keywords (foundation models, embodied, generative, 3D, video, spatial, medical, safety, efficiency, human, data), then merged near-duplicate acronym workshop entries with their expanded titles.",
+"Cross-validated each cluster against the fixed oral/session spine (Oral Sessions 1A-6D) and the three keynotes to ensure conference-level, retrieval-usable lenses rather than single-workshop niches.",
+"Where a workshop could fit multiple lenses (e.g., 3D-LLM/VLA), assigned it to the most application-defining topic and noted overlap; verticals with thin standalone mass were consolidated into the data/domains topic.",
+"source_family_coverage counts are approximate title-match estimates over the supplied spine, not exact deduplicated totals."
+],
+"model_spec": "anthropic:claude-opus-4-8",
+"parsed_response_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/anthropic-claude-opus-4-8_recommendation.json",
+"provider_receipt_path": "storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-anthropic-claude-opus-4-8/20260722T013257Z-6730b37c56b345a5.json",
+"raw_response_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/anthropic-claude-opus-4-8_raw.txt",
+"status": "succeeded",
+"topics": [
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"What is Next in Multimodal Foundation Models",
+"Multimodal Foundation Models for Biomedicine",
+"Big Model Adaptation In Computer Vision",
+"Transformers for Vision and Multimodal AI",
+"Oral Session 1A: Multimodal Vision",
+"Oral Session 3D: Multimodal Modeling",
+"Any-to-any Multimodal Learning",
+"Cognitive Foundations for Multimodal Models"
+],
+"rank": 1,
+"rationale": "The single largest recurring theme across workshops, orals, and keynotes; foundation and vision-language models organize a huge fraction of the title spine and cut across nearly every application domain.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 3,
+"session_title": 3,
+"workshop_segmented_talk": 0,
+"workshop_title": 10
+},
+"starter_queries": [
+"CVPR 2026 multimodal foundation models trends",
+"vision-language model adaptation and scaling at CVPR 2026",
+"any-to-any multimodal learning benchmarks"
+],
+"title": "Multimodal Foundation Models and Vision-Language Systems",
+"topic_id": "01_multimodal_foundation_models"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Embodied Artificial Intelligence Workshop",
+"Foundation Models Meet Embodied Agents",
+"3D-LLM/VLA",
+"GigaBrain Challenge ... Vision Language Action Model",
+"Embodied Reasoning for Robotic Manipulation",
+"ScaleBot: Scalable Robot Learning Systems",
+"Bridging Vision, Language, and Action ... for Robotics",
+"Oral Session 4B: Embodied & Agentic Intelligence",
+"Multi-Agent Robotic Systems"
+],
+"rank": 2,
+"rationale": "A dense cluster of workshops on embodied intelligence, robotic manipulation, VLA models, and multi-agent systems, mirrored by an oral session on Embodied & Agentic Intelligence.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 14
+},
+"starter_queries": [
+"CVPR 2026 embodied AI vision-language-action models",
+"scalable robot learning systems deployment",
+"multi-agent embodied intelligence agentic era"
+],
+"title": "Embodied AI, Robotics, and Vision-Language-Action Agents",
+"topic_id": "02_embodied_agentic_ai"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"AI for Content Creation",
+"AI for Creative Visual Content Generation, Editing and Understanding",
+"Generative Models for Computer Vision",
+"Personalization in Generative AI",
+"GenAI for Storytelling",
+"Human-Interactive Generation and Editing",
+"Oral Session 3A: Generative Diffusion Modeling",
+"Oral Session 3C: Generative Editing"
+],
+"rank": 3,
+"rationale": "Generation, editing, and creative content span many workshops plus dedicated oral sessions on diffusion modeling and generative editing; a core commercial and research thread.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 2,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 10
+},
+"starter_queries": [
+"CVPR 2026 generative diffusion image and video editing",
+"personalization in generative AI vision",
+"creative visual content generation workshops"
+],
+"title": "Generative Models for Visual Content Creation and Editing",
+"topic_id": "03_generative_visual_media"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Video World Models: Interaction, Memory, and Efficiency",
+"World Models Meet Active Sensing and Closed-Loop Planning",
+"4D World Models: Bridging Generation and Reconstruction",
+"Video Large Language Models",
+"AI-assisted Long Video Creation",
+"Long-form Video Understanding, Generation and Action",
+"Video Generative Models: Benchmarks and Evaluation",
+"Movie-Grade Video Production"
+],
+"rank": 4,
+"rationale": "Multiple workshops converge on video LLMs, long-form video, video generation benchmarks, and world models for interaction/memory/planning, an emergent frontier.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 0,
+"workshop_segmented_talk": 0,
+"workshop_title": 11
+},
+"starter_queries": [
+"CVPR 2026 video world models memory efficiency",
+"long video generation movie-grade production",
+"video LLM benchmarks and evaluation"
+],
+"title": "Video Understanding, Generation, and World Models",
+"topic_id": "04_video_world_models"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Oral Session 2A: 3D Reconstruction",
+"Oral Session 2C: Gaussian Splatting & Reconstruction",
+"Oral Session 4A: Geometric Understanding",
+"Generative 3D Reconstruction",
+"Novel View Synthesis and 3D Semantic Understanding",
+"Learning 3D with Multi-View Supervision",
+"End-to-End 3D Learning",
+"Open-World 3D Scene Understanding"
+],
+"rank": 5,
+"rationale": "A strong geometry backbone in the orals (3D Reconstruction, Gaussian Splatting, Geometric Understanding/Learning) plus many 3D scene understanding and view synthesis workshops.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 6,
+"session_title": 6,
+"workshop_segmented_talk": 0,
+"workshop_title": 9
+},
+"starter_queries": [
+"CVPR 2026 Gaussian splatting 3D reconstruction advances",
+"generative 3D reconstruction novel view synthesis",
+"open-world 3D scene understanding foundation models"
+],
+"title": "3D Reconstruction, Geometry, and Novel View Synthesis",
+"topic_id": "05_3d_reconstruction_geometry"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Multimodal Spatial Intelligence",
+"Sense of Space: Multi-Sensory Modeling for Embodied Intelligence",
+"4D Vision: Modeling the Dynamic World",
+"4D Digital Twins: Real-to-Sim-to-Real",
+"Spatial Intelligence for Cultural Heritage",
+"Oral Session 3B: Spatial Understanding",
+"Oral Session 4C: Spatial Reasoning",
+"Oral Session 2D: Spatio-Temporal Reconstruction"
+],
+"rank": 6,
+"rationale": "Spatial reasoning appears repeatedly in orals and dedicated workshops on multimodal spatial intelligence, 4D vision, digital twins, and embodied space modeling.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 3,
+"session_title": 3,
+"workshop_segmented_talk": 0,
+"workshop_title": 5
+},
+"starter_queries": [
+"CVPR 2026 multimodal spatial intelligence",
+"4D dynamic world modeling digital twins",
+"spatial reasoning benchmarks vision"
+],
+"title": "Spatial Intelligence and 4D Dynamic-World Modeling",
+"topic_id": "06_spatial_intelligence_4d"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Foundation Models for Autonomous Driving",
+"Workshop on Autonomous Driving",
+"Simulation for Autonomous Driving",
+"Autonomous Understanding Through Open-world Perception ... On-road Tasks",
+"DriveX_Archival_Track",
+"AUTOPILOT-AT",
+"AUTOPILOT-NA"
+],
+"rank": 7,
+"rationale": "A stable cluster of driving-focused workshops covering foundation models, simulation, and open-world on-road understanding, a persistent CVPR application vertical.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 0,
+"workshop_segmented_talk": 0,
+"workshop_title": 7
+},
+"starter_queries": [
+"CVPR 2026 foundation models autonomous driving",
+"simulation for autonomous driving workshop",
+"open-world on-road perception language models"
+],
+"title": "Autonomous Driving and Open-World Road Perception",
+"topic_id": "07_autonomous_driving_perception"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Foundation Models for Medical Vision",
+"Medical Computer Vision",
+"Medical Reasoning with Vision Language Foundation Models",
+"Bridging AI and Medical Reality ... Clinical Translation",
+"Multimodal Microscopy Image Analysis",
+"Computer Vision for Biomechanics",
+"CV4Science",
+"Programmable Biology: Generative AI for Molecular Design",
+"Oral Session 6C: Medical Vision"
+],
+"rank": 8,
+"rationale": "A broad, well-represented domain spanning medical foundation models, clinical translation, microscopy, biomechanics, and science applications, plus a medical vision oral session and a molecular-design keynote.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 9
+},
+"starter_queries": [
+"CVPR 2026 medical vision foundation models clinical translation",
+"medical reasoning vision language models",
+"computer vision for science and biomechanics"
+],
+"title": "Medical, Biomedical, and Scientific Vision",
+"topic_id": "08_medical_biomed_vision"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Adversarial Machine Learning ... Safety of Vision-Language Agents",
+"Authenticity & Provenance in the age of Generative AI",
+"Synthetic & Adversarial ForEnsics",
+"AI-Generated Media and Security",
+"SPAR-3D: Security, Privacy, and Adversarial Robustness",
+"Machine Unlearning for Vision",
+"Misinformation Detection in Society",
+"Safe Artificial Intelligence for All Domains",
+"Oral Session 1B: Visual Security",
+"Trustworthy, Robust, Uncertainty-Aware, and Explainable"
+],
+"rank": 9,
+"rationale": "A cohesive responsible-AI cluster: adversarial ML, forensics, provenance, unlearning, safety of VL agents, and the Visual Security oral session.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 9
+},
+"starter_queries": [
+"CVPR 2026 vision-language agent safety adversarial robustness",
+"generative media provenance and deepfake forensics",
+"machine unlearning for vision privacy"
+],
+"title": "Trust, Safety, Security, Provenance, and Adversarial Robustness",
+"topic_id": "09_trustworthy_safe_secure_vision"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Efficient Deep Learning for Computer Vision",
+"Efficient and On-Device Generation (EDGE)",
+"Embedded Vision Workshop",
+"Mobile AI workshop",
+"Neural Architecture Search",
+"Test-time Scaling for Computer Vision",
+"Oral Session 1C: Efficient Reasoning"
+],
+"rank": 10,
+"rationale": "Deployment-oriented efficiency is a distinct thread across mobile AI, embedded vision, NAS, on-device generation, and an Efficient Reasoning oral session.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 6
+},
+"starter_queries": [
+"CVPR 2026 efficient on-device generation edge deployment",
+"test-time scaling computer vision",
+"neural architecture search mobile AI"
+],
+"title": "Efficiency, On-Device, and Test-Time Scaling",
+"topic_id": "10_efficiency_edge_ondevice"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Human Motion Generation",
+"Photorealistic 3D Head Avatars",
+"PhysHuman: Physically Grounded Human Perception",
+"Affective & Behavior Analysis in-the-wild",
+"Multimodal Human Motion Analysis",
+"Foundation and Generative Models in Biometrics",
+"Egocentric Vision (EgoVis)",
+"Oral Session 5D: Human-Centric Modeling & Lighting"
+],
+"rank": 11,
+"rationale": "A well-populated cluster on human motion generation, 3D head avatars, physically grounded humans, affective behavior, biometrics, and egocentric vision, echoed in a human-centric oral session.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 9
+},
+"starter_queries": [
+"CVPR 2026 human motion generation and avatars",
+"physically grounded human perception modeling",
+"biometrics foundation and generative models"
+],
+"title": "Human-Centric Perception: Motion, Avatars, Behavior, and Biometrics",
+"topic_id": "11_human_centric_perception"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Synthetic Data for Computer Vision",
+"Federated Learning for Computer Vision",
+"DataCV Workshop and Challenge",
+"Domain Generalization",
+"EarthVision ... Remote Sensing",
+"Agriculture-Vision",
+"Maritime Computer Vision",
+"Vision Based Industrial Inspection",
+"Artificial Intelligence for Space",
+"VizWiz ... Blind People",
+"Oral Session 5B: Generalization and Adaptation"
+],
+"rank": 12,
+"rationale": "A cross-cutting lens on data (synthetic, federated, next-gen), domain generalization, and diverse real-world verticals (remote sensing, agriculture, sports, maritime, space, industrial inspection, accessibility) that don't fit narrower method topics.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 1,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 20
+},
+"starter_queries": [
+"CVPR 2026 synthetic and federated data for vision",
+"domain generalization vision real-world robustness",
+"remote sensing agriculture industrial inspection vision applications"
+],
+"title": "Data Ecosystems, Domain Robustness, and Real-World Application Verticals",
+"topic_id": "12_data_domains_realworld"
+}
+]
+},
+{
+"coverage_warnings": [
+"The title spine heavily skews toward workshop titles and broad session names; specific paper-level nuances are missing.",
+"Quantum computing (from one keynote) and scaling laws are outliers not fully captured by a dedicated topic, but rather subsumed into efficiency or general modeling.",
+"No main oral paper titles or segmented workshop talks were provided in the spine, limiting granular paper-level analysis."
+],
+"error": null,
+"method_notes": [
+"Clustered titles by extracting core computer vision subfields (e.g., 3D/4D, Video, Generative AI) and application domains (Medical, Autonomous Driving, Society) evident in the workshop and session titles.",
+"Keynotes were mapped to their respective scientific domains (Biology, Quantum, Scaling Laws) or broader thematic buckets."
+],
+"model_spec": "gemini:gemini-3.1-pro-preview",
+"parsed_response_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/gemini-gemini-3.1-pro-preview_recommendation.json",
+"provider_receipt_path": "storage/workflow-runs/cvpr2026-live-production/provider-calls/topic-strategy-gemini-gemini-3.1-pro-preview/20260722T013359Z-e5b2dbe2db4f4811.json",
+"raw_response_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/gemini-gemini-3.1-pro-preview_raw.txt",
+"status": "succeeded",
+"topics": [
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Generative AI",
+"Content Creation",
+"Generative Diffusion Modeling",
+"Generative Editing",
+"Storytelling",
+"Movie-Grade Video Production"
+],
+"rank": 1,
+"rationale": "Captures the massive presence of generative models, diffusion techniques, and AI-driven content editing/creation across sessions and workshops.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 18
+},
+"starter_queries": [
+"Generative AI content creation CVPR 2026",
+"Diffusion models and generative editing"
+],
+"title": "Generative AI & Visual Content Creation",
+"topic_id": "01_generative_ai_content"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Multimodal Vision",
+"Vision-Language",
+"Multimodal Foundation Models",
+"Any-to-any Multimodal",
+"Multimodal Reasoning"
+],
+"rank": 2,
+"rationale": "Highlights the integration of vision with language and other modalities, a dominant theme in foundation models and reasoning.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 22
+},
+"starter_queries": [
+"Multimodal foundation models CVPR 2026",
+"Vision-language reasoning and alignment"
+],
+"title": "Multimodal & Vision-Language Foundation Models",
+"topic_id": "02_multimodal_vlm"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Embodied & Agentic Intelligence",
+"Agentic AI",
+"Robotic Vision",
+"ScaleBot",
+"Embodied Reasoning",
+"VLA"
+],
+"rank": 3,
+"rationale": "Groups research on agents, robotics, and embodied intelligence interacting with physical or simulated environments.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 19
+},
+"starter_queries": [
+"Embodied AI and robotics CVPR 2026",
+"Vision-Language-Action VLA models",
+"Agentic AI systems"
+],
+"title": "Embodied AI & Agentic Systems",
+"topic_id": "03_embodied_agentic_ai"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"3D Reconstruction",
+"Gaussian Splatting",
+"4D World Models",
+"Spatial Understanding",
+"OpenSUN3D",
+"Spatial Intelligence"
+],
+"rank": 4,
+"rationale": "Covers the evolution from 3D reconstruction and Gaussian Splatting to 4D dynamic world modeling and spatial reasoning.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 5,
+"workshop_segmented_talk": 0,
+"workshop_title": 20
+},
+"starter_queries": [
+"3D reconstruction and Gaussian Splatting CVPR 2026",
+"4D world models and spatial reasoning"
+],
+"title": "3D, 4D, and Spatial Intelligence",
+"topic_id": "04_3d_4d_spatial"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Visual Security",
+"Authenticity & Provenance",
+"Misinformation",
+"Adversarial Robustness",
+"Machine Unlearning",
+"Safe Artificial Intelligence"
+],
+"rank": 5,
+"rationale": "Addresses the critical need for safe AI, deepfake detection, provenance, and defense against adversarial attacks.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 12
+},
+"starter_queries": [
+"Visual security and deepfake detection CVPR 2026",
+"Adversarial robustness and machine unlearning"
+],
+"title": "Trust, Security, & Adversarial Robustness",
+"topic_id": "05_trust_security_safety"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Medical Vision",
+"Programmable Biology",
+"Biomedicine",
+"CV4Science",
+"Agriculture-Vision",
+"Space"
+],
+"rank": 6,
+"rationale": "Consolidates computer vision applications in healthcare, biology, agriculture, and broader scientific discovery.",
+"source_family_coverage": {
+"main_keynote": 1,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 14
+},
+"starter_queries": [
+"Medical computer vision CVPR 2026",
+"AI for science and programmable biology"
+],
+"title": "Medical, Biological & Scientific Vision",
+"topic_id": "06_medical_scientific_vision"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Human-Centric Modeling",
+"Human Motion Generation",
+"3D Head Avatars",
+"Biometrics",
+"Affective & Behavior",
+"Eye and Gaze"
+],
+"rank": 7,
+"rationale": "Focuses on modeling humans, including motion generation, avatars, facial analysis, gaze, and biometrics.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 15
+},
+"starter_queries": [
+"Human motion generation CVPR 2026",
+"Biometrics and affective behavior analysis"
+],
+"title": "Human-Centric Vision & Biometrics",
+"topic_id": "07_human_centric_biometrics"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Efficient Reasoning",
+"Efficient Deep Learning",
+"Small Data",
+"Embedded Vision",
+"On-Device Generation",
+"Mobile AI"
+],
+"rank": 8,
+"rationale": "Highlights research on making models smaller, faster, and deployable on edge devices or with limited data.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 11
+},
+"starter_queries": [
+"Efficient deep learning CVPR 2026",
+"Edge computing and small data vision"
+],
+"title": "Efficient, Edge, & Resource-Constrained Vision",
+"topic_id": "08_efficiency_edge_vision"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Autonomous Driving",
+"On-road Tasks",
+"Visual Odometry",
+"Simulation for Autonomous Driving"
+],
+"rank": 9,
+"rationale": "A major application domain requiring dedicated focus on perception, simulation, and foundation models for vehicles.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 0,
+"workshop_segmented_talk": 0,
+"workshop_title": 10
+},
+"starter_queries": [
+"Autonomous driving foundation models CVPR 2026",
+"Simulation and perception for autonomous vehicles"
+],
+"title": "Autonomous Driving & Navigation",
+"topic_id": "09_autonomous_driving"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Dynamic Perception",
+"Video World Models",
+"Long-form Video",
+"Video Generative Models",
+"Pixel-level Video"
+],
+"rank": 10,
+"rationale": "Captures the temporal aspect of vision, including long-form video analysis, dynamic perception, and video generative models.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 1,
+"workshop_segmented_talk": 0,
+"workshop_title": 12
+},
+"starter_queries": [
+"Video understanding and dynamic perception CVPR 2026",
+"Video world models and long-form video"
+],
+"title": "Video Understanding & Dynamic Perception",
+"topic_id": "10_video_dynamics"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"Computational Imaging",
+"Materials & Lighting",
+"Computational Cameras",
+"Physical Appearance Modeling",
+"Relighting"
+],
+"rank": 11,
+"rationale": "Groups topics related to camera hardware, optics, lighting, materials, and physics-based vision.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 2,
+"workshop_segmented_talk": 0,
+"workshop_title": 8
+},
+"starter_queries": [
+"Computational imaging CVPR 2026",
+"Materials, lighting, and physical modeling"
+],
+"title": "Computational Imaging & Physical Modeling",
+"topic_id": "11_computational_imaging_physics"
+},
+{
+"consensus_sources": [],
+"evidence_title_patterns": [
+"LatinX",
+"Women in Computer Vision",
+"Visual Arts",
+"VizWiz",
+"Cultural Heritage",
+"Education",
+"Art Exhibition"
+],
+"rank": 12,
+"rationale": "Highlights the human and societal impact of CV, including diversity workshops, visual arts, cultural heritage, and accessibility tools.",
+"source_family_coverage": {
+"main_keynote": 0,
+"main_oral": 0,
+"session_title": 6,
+"workshop_segmented_talk": 0,
+"workshop_title": 12
+},
+"starter_queries": [
+"Computer vision for accessibility and society CVPR 2026",
+"Visual arts and cultural heritage AI"
+],
+"title": "AI for Society, Arts, & Accessibility",
+"topic_id": "12_society_arts_accessibility"
+}
+]
+}
+],
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"status": "succeeded",
+"title_spine": {
+"path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/title_spine.json",
+"prompt_estimated_tokens": 16136,
+"prompt_path": "conferences/cvpr2026/storage/analysis/topic-strategy/cvpr2026-live-production/topic_strategy_prompt.txt",
+"prompt_sha256": "560b3344eceb3bd4f83e6e3009d742cb79cbd469c8124bb0ea03d6d166899554",
+"sha256": "e8660ee093680b6457b4105abb4ebc455a6a4b833ba12158eabcea628b5feb96",
+"summary": {
+"estimated_title_tokens": 3336,
+"include_workshop_paper_titles": false,
+"source_family_counts": {
+"main_keynote": 3,
+"session_title": 47,
+"workshop_title": 266
+},
+"title_count": 316,
+"workshop_talk_filter": "all",
+"workspace": "conferences/cvpr2026"
+}
+},
+"topic_count": 12,
+"workspace": "conferences/cvpr2026"
+}

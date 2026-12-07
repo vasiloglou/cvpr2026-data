@@ -1,7 +1,7 @@
 {
-  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.0.0/audio/11_realworld_domain_deployment/notebooklm_podcast/podcast.m4a",
+  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.1.0/audio/11_realworld_domain_deployment/notebooklm_podcast/podcast.m4a",
   "mime_type": "audio/mp4a-latm",
-  "object_key": "conferences/cvpr2026/cvpr2026-v1.0.0/audio/11_realworld_domain_deployment/notebooklm_podcast/podcast.m4a",
+  "object_key": "conferences/cvpr2026/cvpr2026-v1.1.0/audio/11_realworld_domain_deployment/notebooklm_podcast/podcast.m4a",
   "sha256": "ebbf3d4f904b3bb65209a260261047f62f63ba5d9ef46890168f488c830d1955",
   "size_bytes": 96444746,
   "source_filename": "podcast.m4a"

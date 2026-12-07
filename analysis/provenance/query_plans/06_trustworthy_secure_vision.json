@@ -1,0 +1,134 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 3,
+"program_tier": 7,
+"talk_corroborated": 0
+}
+},
+"generated_at": "2026-09-23T20:01:04Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"trust",
+"safety",
+"security",
+"provenance",
+"and adversarial robustness",
+"and",
+"adversarial",
+"robustness",
+"06 trustworthy secure vision",
+"trustworthy",
+"secure",
+"vision",
+"cvpr 2026 vision-language agent safety adversarial robustness",
+"cvpr",
+"vision-language",
+"agent",
+"cvpr 2026 authenticity provenance deepfake forensics",
+"authenticity",
+"deepfake",
+"forensics",
+"cvpr 2026 machine unlearning trustworthy explainable vision",
+"machine",
+"unlearning",
+"explainable"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 552,
+"transcript_segment": 1421
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:r7-caption-recovery:DNfzBTW-Drw:segment:00018",
+"event_media_caption:2B403Y4YPQg:segment:00009",
+"event_media_caption:yt-organizer-channels-20260917-caption:TMYRyenVdtg:segment:00052",
+"event_media_caption:2EN2lWkd4Os:segment:00001",
+"event_media_caption:5BlpfZ1MVBE:segment:00043",
+"event_media_caption:B9LmP2Jv3-g:segment:00010",
+"event_media_caption:r7-caption-recovery:DFr8UZkH29A:segment:00075",
+"event_media_caption:yt-organizer-channels-20260917-caption:qn0L2Im6OwA:segment:00081",
+"event_media_caption:yt-site-backlog-20260917-gemini:TCh6c6KW5SU:segment:00001",
+"event_media_caption:yt-site-backlog-20260917-gemini:tPz5426CdXc:segment:00000",
+"paper_abstract:c4729996fd1ccf9dde1ad75a8eeea9b7667e0fa682e3bd08687548ee706f63cc",
+"paper_abstract:f3949d701a8d378e968b6ca926ed122ab823ed84960e5aacc9988c87c5cf5187",
+"paper_abstract:d1a103f81cf9913e3859cb1c2e602dcad8e992bf52ab4679c79aa2b4860d3659",
+"paper_abstract:13b8cd55739eae4b0b64def6a5eec5b5172018abe8a7758a8fd2c59ef64bfd10",
+"paper_abstract:edb6643c222244a17f5b420e220d3263fd5ffd60d8e8f530e02f97d45fbb8745",
+"paper_abstract:7d1413ee08336264335496ae21c67efd27b81ca7f03cbce81ce781f2792d9f05",
+"paper_abstract:16f18c0e6ddb4df93df84c33dffad0e4246483ad44e44dad48bba88b6206f044",
+"paper_abstract:f14a55e91b7c7576b255b81ac269280d7d17ccac21499c0e212f458e1e5014f3",
+"paper_abstract:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56",
+"paper_abstract:6a2a675aee10c3879538359cff4130695db1f62330127c980335bddc7f32ada4"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/06_trustworthy_secure_vision.json",
+"topic_sha256": "317fcee694641a22fd537d0d69e2ab4e9781cbd8271db0040678438da4bae241",
+"unit_count": 1973
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 10,
+"path": "storage/paper-matching/cvpr2026-live-production/06_trustworthy_secure_vision/matched_papers.json",
+"priority_paper_count": 8,
+"sha256": "790bca71196fd17cc7a0dafc124dd90f1b3332df71bee89a118521014672566a",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:f14a55e91b7c7576b255b81ac269280d7d17ccac21499c0e212f458e1e5014f3:0",
+"paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56:0",
+"paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+"paper:d487a0115805a2774e4dcbe96a3ebcdb0831debafc7c93bc3c2854c854036017:0",
+"paper:21111f2481477d59fc2e7cd527f2672f5ce4d58633bafa1fdfe61142ed91d468:0",
+"paper:6a2a675aee10c3879538359cff4130695db1f62330127c980335bddc7f32ada4:0",
+"paper:8b9400fc500b2fd792ed52d33d2d7442ac505fe1478a0eaa99339c349e98f68d:0",
+"paper:3a9b3f18c49ea36aae971eb4eb207d1a1ba71e8db8c2c81b0743faf8a9361f33:0",
+"paper:32b93b6bdce12515d8d0c5a479e2c463af7c2a0803bae38aa200725f913cca85:0",
+"paper:379e21a014df63b3aaf006e28ff5f1aaab8d2a58e381bd7fb568110af3fd4adc:0",
+"paper:7edb677e3fc5f2fd767fcb02c5c86babdeaee6e0627399bed09face4534f15bd:0",
+"proceedings_paper:cvf_findings:cvf_c518569a4822f050b357:0",
+"proceedings_paper:cvf_findings:cvf_b4ad901cd2e0ae7a2fab:0",
+"proceedings_paper:cvf_findings:cvf_867b284f76f86707276e:0",
+"paper:0532ed1ecbe390ded9c3680fbe2866a14f3c4a582992955c78ab643fc4dc9a8a:0",
+"paper:12ae7814f45e6c26eaa13f7f296307ff81d7eec9ae6e63c5435ea19aa9a0d25a:0",
+"paper:73687f9b888db1c51386b467860ab0979d650318c4e00c9ad6ba89393651932e:0",
+"paper:7609eeec426e7d63e2755886d8cf40998eb20378c595c7ca836368c352f3a7e0:0",
+"paper:7a3d68b15b20f63b882f7ca198c59327c8dc333245505355ef6a06b287602113:0",
+"paper:a1489f946e90e45c82118685833018b0674c48fd0fc2e63444a28b58d2c2caac:0",
+"paper:b91e3f248e3b00da84ec5b4149387109ce478d920ec5d14222d194c3ea8e1f06:0",
+"paper:d0ae0d853c80fff31a117b1b990ef108bb54c1fadc7416e65acdfb9e9e56c4de:0",
+"paper:d6c45086a174c3b6837220f437f1fa1bad67151c4da9b1a4b2df20afeb148187:0",
+"paper:f343102b51bffca2d4af1389ae15e59e116365bab908c2d2e29bbc7f9b4842da:0",
+"paper:f375040c68cf8efa77458e14969dbbe045eda239f17e6458d1dcc03157a83cb4:0",
+"paper:ff37d53256abae439e2931e0918bc7dd42d681871794aed8513b60e198c27710:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Trust, Safety, Security, Provenance, and Adversarial Robustness",
+"topic_id": "06_trustworthy_secure_vision"
+}

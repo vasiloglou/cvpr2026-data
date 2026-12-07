@@ -1,0 +1,131 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 1,
+"program_tier": 3,
+"talk_corroborated": 1
+}
+},
+"generated_at": "2026-09-23T20:01:04Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"video understanding",
+"video",
+"understanding",
+"generation",
+"and world models",
+"and",
+"world",
+"models",
+"05 video world models",
+"cvpr 2026 video world models interaction memory efficiency",
+"cvpr",
+"interaction",
+"memory",
+"efficiency",
+"cvpr 2026 long-form video understanding generation action",
+"long-form",
+"action",
+"cvpr 2026 video llm benchmarks and evaluation",
+"llm",
+"benchmarks",
+"evaluation"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 401,
+"transcript_segment": 1224
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:yt-cjk-english-20260918-gemini:KyXkcofqBCI:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:8MgX61rXzU4:segment:00005",
+"event_media_caption:7NpMzIb3nIc:segment:00017",
+"event_media_caption:2rIZqw7v4qA:segment:00009",
+"event_media_caption:yt-organizer-channels-20260917-caption:sRvevEA-o28:segment:00090",
+"event_media_caption:4_I0bhyyaCQ:segment:00001",
+"event_media_caption:yt-organizer-channels-20260917-caption:s0MBIpWaxUs:segment:00073",
+"event_media_caption:yt-organizer-channels-20260917-caption:wvwUlcrLrTk:segment:00059",
+"event_media_caption:yt-organizer-channels-20260917-caption:Veih2QnfK4Y:segment:00015",
+"event_media_caption:yt-site-backlog-20260917-gemini:MWwwEkrv5lA:segment:00000",
+"paper_abstract:1971b6354bb23ddb77adf24d1878797d838fe233480f4c18ff02fbc7e859acc1",
+"paper_abstract:73e285222bd74a202c991b24cb76020c401c4a38b87c8708c066f8a723c7c891",
+"paper_abstract:4d6f684ce1654e905135be0a86766c1529c0a3aa768f96350c4f10904a057312",
+"paper_abstract:c557b78219a9410fcc2a333d8e561f643dd58e1dc3fccba8bcc560089022f377",
+"paper_abstract:95c7748541bf46996ac7e7436616f208c5da22a72e7a3d0964bd44aa4c38a4c7",
+"paper_abstract:2daa939d21bcf595b0513bce59ca4cddaf7f7a8812b897112125a3c1a2edd523",
+"paper_abstract:4dc191513171427227b4f6142b58fde7e1a178088ea8eef2ce3d105c4da31569",
+"paper_abstract:cvf_findings_cvf_2d94578b13e9041f31b6",
+"paper_abstract:thecvf.com_CVPR_2026_Workshop_VideoWorldModel_Non-Proceedings_Track_5enV7TePIX",
+"paper_abstract:thecvf.com_CVPR_2026_Workshop_VideoWorldModel_Non-Proceedings_Track_c7UEXxYkLp"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/05_video_world_models.json",
+"topic_sha256": "ffb05ef70c0f52cce56c20fa7cc724b17a719a39634adc237e9981ecf866761c",
+"unit_count": 1625
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 20,
+"path": "storage/paper-matching/cvpr2026-live-production/05_video_world_models/matched_papers.json",
+"priority_paper_count": 3,
+"sha256": "b19e92854ad3f52b88592b5f620f8c1ca187249f7d457cfef3e34ed5c833b2ef",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:b2d6383690eccd3b51ee3290aab10254df0ed4b50ecb006def3d3c5da81025aa:0",
+"paper:c557b78219a9410fcc2a333d8e561f643dd58e1dc3fccba8bcc560089022f377:0",
+"paper:beb4d2e1ae34a51c6905eb7ff1def0e1c4520facbc576b5bcb680030c50bec45:0",
+"proceedings_paper:cvf_findings:cvf_3219494a34bd1aee7d39:0",
+"paper:588e9b52cba72e9e4dd4972c67c7cac48c613b3f8e6d4c64b2fa95a82680923a:0",
+"paper:e69527b9d676242e4aa1486c67731e7c3c20e968cf1f638a75ca62cf413d071e:0",
+"proceedings_paper:cvf_findings:cvf_7f3b978f999be1bbf195:0",
+"paper:04f1df17c01e2752994170157676f09324e6c204af6d1aa85ee63cd6dfd4984d:0",
+"paper:0f0d012c7a24f475eed395fab49d35dd2627be094e73ae842855d4a9b894c76b:0",
+"paper:212f291c4e238d4fbe0bbdf4048d5d5a13a6484101506b9a9806d3e803d368ae:0",
+"paper:4ae87514a3d8e950b230bf95970844683fe68683804a8514b1978926a2077bc4:0",
+"paper:4dc41d6b1f82b5f9891105a03383c5d815a9321adf04485afcdb152bd84193bf:0",
+"paper:70b01c9439754e7a4cc28060b522a1c6c14265d42234b7f6a8c1e6d89ca402dd:0",
+"paper:77a87d8a7fff1dbcab9e28696fe9f208840420d6e41a6a8e131da1308a8a5351:0",
+"paper:7f279332f1b4183b3c82cd72f71db1f2ab356128b30e6689de9b9db09bd94e0e:0",
+"paper:acb9df058d61c2ca12bee1a630a0b508fbf35757500cd03e68cc27b7c61f4f7a:0",
+"paper:be2a75ae11076a3e8445806fa7e3f2887d0b6f7ae43163221103ad2d28d56c52:0",
+"paper:c98b9bcaf1a93760db32488cf5bcb5459c27e56553efa30b62585e668708b3eb:0",
+"paper:d7d92ac0c772d1557b1cb147322aa9cfcc47fbbf431b43a0ab949f6264fdf5af:0",
+"proceedings_paper:cvf_findings:cvf_9186bc483ec9bb923e24:0",
+"proceedings_paper:cvf_findings:cvf_712a460dba94358f9ddb:0",
+"proceedings_paper:cvf_findings:cvf_3379b898bddd80aeb7e3:0",
+"proceedings_paper:cvf_findings:cvf_e88efafaf79d89a272b5:0",
+"proceedings_paper:cvf_findings:cvf_741bcb68219a85b6cd52:0",
+"proceedings_paper:cvf_findings:cvf_2532b0f8abfb39d50fe3:0",
+"proceedings_paper:cvf_findings:cvf_ea991e8d6241ccdfd3d8:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Video Understanding, Generation, and World Models",
+"topic_id": "05_video_world_models"
+}

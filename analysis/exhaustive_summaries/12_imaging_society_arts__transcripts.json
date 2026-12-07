@@ -1,0 +1,348 @@
+{
+  "analysis_feed": {
+    "representative_examples": [
+      "'Lumis' and 'Metaspectral+' for fast hyperspectral imaging using chromatic focal stacks and metasurfaces.",
+      "'Optico' for embedding diffraction integrals into neural networks for lithography simulation.",
+      "'MM-Norm' for millimeter-wave neural radiance fields enabling non-line-of-sight 3D reconstruction.",
+      "'AutoMia' for generating physically realizable 3D-printable mirror illusions.",
+      "The 'GAP Benchmark' for reconstructing irregular archaeological fragments from Pompeii."
+    ],
+    "risks_or_caveats": [
+      "Generative priors in restoration tasks risk hallucinating arbitrary content, producing 'digital cousins' rather than true 'digital twins' if they lack strict physical accuracy.",
+      "Evaluating AI-generated art or CG quality using only numerical scores (like PSNR/SSIM) fails to capture the nuanced, multi-dimensional nature of human aesthetic perception.",
+      "Sim-to-real gaps remain a significant hurdle in computational imaging, especially for complex phenomena like atmospheric turbulence or millimeter-wave radar noise.",
+      "AI outputs in creative fields must be carefully vetted by human designers for material feasibility, as models lack real-world physical intuition."
+    ],
+    "what_to_emphasize": [
+      "The shift towards hardware-software co-design (differentiable acquisition) in computational imaging.",
+      "The critical need to embed physical laws (optics, wave propagation, light transport) into neural networks to prevent generative hallucinations.",
+      "The repurposing of generative models (diffusion, flow matching) as priors for solving complex physical inverse problems.",
+      "The expanding role of computer vision in society and arts, moving from passive digitization to active, conversational, and physically realizable artistic engagement."
+    ]
+  },
+  "category": "transcripts",
+  "chunk_count": 2,
+  "chunk_summaries": [
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "'Lumis' for fast hyperspectral imaging using chromatic focal stacks.",
+          "'AutoMia' for generating physically realizable 3D-printable mirror illusions.",
+          "'BlurRef' for achieving supervised-level deblurring in a fully unsupervised setting.",
+          "'Optico' for embedding diffraction integrals into neural networks for lithography simulation."
+        ],
+        "risks_or_caveats": [
+          "Generative priors in restoration tasks risk hallucinating arbitrary content, altering the original semantics or physical truth of the degraded input.",
+          "Applying models trained on one camera sensor directly to another often fails due to unmodeled ISP and noise statistic variations.",
+          "Evaluating AI-generated art or CG quality using only numerical scores fails to capture the nuanced, multi-dimensional nature of human aesthetic perception."
+        ],
+        "what_to_emphasize": [
+          "The shift from treating physical sensor artifacts (noise, chromatic aberration) as nuisances to utilizing them as features for computational encoding.",
+          "The integration of physical laws (diffraction, fluid dynamics, light transport) directly into neural network architectures.",
+          "The expanding role of computer vision in society and arts, moving from passive digitization to active, conversational, and physically realizable artistic engagement."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 2,
+      "chunk_index": 1,
+      "key_points": [
+        "Physical optics, including diffraction integrals and chromatic aberration, are being embedded into neural networks to optimize semiconductor lithography masks and enable fast hyperspectral imaging.",
+        "Extreme computational imaging is advancing through the use of single-photon detectors and event cameras, allowing for video reconstruction in severe photon-limited and high-speed dynamic environments.",
+        "Low-level vision tasks are moving towards physically plausible models, such as incorporating camera-specific ISP models to resolve geometric artifacts in 3D Gaussian Splatting and using Triangular Masked Blind Spot Networks to handle spatially correlated sRGB noise.",
+        "Unsupervised image restoration is achieving supervised-level performance by leveraging dense matching with unpaired, content-sharing reference images, avoiding the need for complex dual-camera setups.",
+        "Vision-language models and conversational AI are transforming cultural heritage engagement by shifting museum interactions from passive audio guides to active, reflective dialogues grounded in visual analysis.",
+        "Generative AI is being applied to physical arts and engineering, producing physically realizable 3D-printable mirror illusions and aerodynamic shapes optimized for stable airflow."
+      ],
+      "narrative": "The synthesis of computational imaging and physical modeling is fundamentally transforming how we capture, reconstruct, and interpret the visual world. By embedding physical laws directly into deep learning frameworks, researchers are overcoming traditional hardware limitations. For instance, systems like Lumis exploit chromatic aberration—traditionally an optical flaw—as an encoding mechanism for fast, light-efficient hyperspectral imaging. Similarly, models like Optico utilize diffraction integrals to optimize semiconductor masks, and physically plausible ISP modules are being used to disentangle photometric variations in 3D radiance fields. This physics-aware approach extends to extreme environments, where interphoton frequency parameterizations and event cameras enable robust video reconstruction in near-darkness. As these low-level vision techniques mature, their societal impact broadens significantly. In the arts and cultural heritage sectors, AI is moving beyond simple digitization. Conversational agents are mediating deep, reflective engagements with museum artifacts, analyzing artworks through literal, figurative, and emotional lenses. Furthermore, generative models are being constrained by physical realizability to create tangible art, such as 3D-printed mirror illusions, and to ensure engineering viability in aerodynamic design. However, this intersection also highlights a critical tension: the need for restoration and enhancement metrics that capture both physical accuracy and human perceptual quality, ensuring that AI-generated media remains faithful to artistic intent and physical reality without introducing hallucinatory artifacts.",
+      "notable_evidence": [
+        {
+          "claim": "Chromatic aberration can be repurposed as an optical encoding mechanism for fast, light-efficient hyperspectral imaging using off-the-shelf lenses.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:7NpMzIb3nIc:segment:00025",
+            "event_media_caption:7NpMzIb3nIc:segment:00026"
+          ]
+        },
+        {
+          "claim": "Real-world sRGB noise exhibits a spatially correlated 'diamond shape' due to ISP demosaicing, which can be effectively handled using Triangular Masked Blind Spot Networks (TMBBSN).",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:-lDSKTUaUMI:segment:00001",
+            "event_media_caption:-lDSKTUaUMI:segment:00002"
+          ]
+        },
+        {
+          "claim": "Conversational AI systems in museums shift visitor engagement from passive listening to active, reflective interpretation of artworks, improving emotional response.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:6okpLAfBfcc:segment:00014",
+            "event_media_caption:6okpLAfBfcc:segment:00016"
+          ]
+        },
+        {
+          "claim": "Unsupervised image deblurring can surpass supervised upper bounds by leveraging dense matching with unpaired, content-sharing reference images.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:r6-asr-fallback:bEGBgdCxGsk:segment:00000"
+          ]
+        },
+        {
+          "claim": "Embedding optical diffraction theory into neural networks via complex convolution significantly improves mask optimization for semiconductor lithography.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:0kkGkkQX3c0:segment:00002",
+            "event_media_caption:0kkGkkQX3c0:segment:00004"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can we develop automatic, objective metrics to evaluate abstract aesthetic qualities and topological entanglement in AI-generated physical art?",
+        "What are the most effective ways to transparently communicate the provenance (documented vs. reconstructed vs. fabricated) of AI-generated cultural heritage artifacts to museum audiences?",
+        "How can the cross-modal gap between asynchronous event streams and synchronous frame-based images be fully bridged without losing the unique advantages of either modality?",
+        "Can we establish a universal parameterization (like interphoton frequency) that unifies performance assessment across all passive and active imaging systems in extreme conditions?"
+      ],
+      "summary": "The provided evidence highlights a profound convergence of physical modeling, computational imaging, and low-level vision, bridging the gap between raw sensor physics and high-level semantic understanding. Researchers are increasingly embedding physical laws—such as optical diffraction, sensor noise statistics, fluid dynamics, and Image Signal Processing (ISP) pipelines—directly into neural network architectures to solve complex inverse problems in hyperspectral imaging, lithography, and HDR video reconstruction. Simultaneously, novel sensor paradigms like event cameras and single-photon detectors are pushing the boundaries of imaging in extreme conditions, such as photon starvation and high-speed motion. Beyond technical reconstruction, these visual technologies are being actively applied to society and the arts. Innovations include conversational AI that mediates reflective museum experiences, generative models constrained by physical realizability to create 3D-printable mirror illusions, and new benchmarks for assessing the perceptual quality of computer graphics. This synthesis underscores a shift from treating physical sensor artifacts as nuisances to leveraging them as computational features, while emphasizing the need for restoration techniques that preserve artistic intent and physical truth without hallucination.",
+      "tensions_or_contrasts": [
+        "Physical Accuracy vs. Visual Approximation: Generative models often prioritize visually pleasing results (e.g., hallucinating details in super-resolution) over physically or semantically faithful reconstructions required for scientific, engineering, or archival tasks.",
+        "Frame-based vs. Event-based Sensing: Traditional frame cameras offer dense spatial data but suffer from motion blur and low dynamic range, whereas event cameras offer high temporal resolution but struggle with spatial sparsity and cross-modal alignment.",
+        "Supervised vs. Unsupervised Restoration: Supervised methods rely on difficult-to-obtain paired data (e.g., exact sharp/blur pairs), while unsupervised methods traditionally sacrifice reconstruction quality, a gap now being bridged by dense matching references.",
+        "Artistic Intent vs. Algorithmic Grouping: In 3D mesh material analysis and CG quality assessment, subjective artistic intent often conflicts with rigid algorithmic material assignments, requiring refined, human-aligned benchmarks."
+      ],
+      "topic_id": "12_imaging_society_arts",
+      "unit_count": 173
+    },
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "Metaspectral+: A compact broadband metasurface camera for snapshot hyperspectral imaging.",
+          "Oliverse/Olbedo datasets: Large-scale real-world datasets with precise lighting control for physical appearance modeling and intrinsic decomposition.",
+          "GQIR: Generative Quanta Image Reconstruction for SPAD sensors dealing with extreme shot noise.",
+          "GAP Benchmark & PuzzleFlow: Reconstructing irregular archaeological fragments from Pompeii.",
+          "MM-Norm & Giraffe: Millimeter-wave neural radiance fields for non-line-of-sight 3D reconstruction."
+        ],
+        "risks_or_caveats": [
+          "Generative models used for inverse rendering may produce 'digital cousins' rather than true 'digital twins' if they lack strict physical accuracy.",
+          "Evaluation metrics for low-level vision (like PSNR/SSIM) often correlate poorly with human perception, requiring new frameworks like the Relative Quality Index (RQI).",
+          "Sim-to-real gaps remain a significant hurdle in computational imaging, especially for complex phenomena like atmospheric turbulence or millimeter-wave radar noise.",
+          "AI outputs in creative fields must be carefully vetted by human designers for material feasibility and organizational fit, as models lack real-world physical intuition."
+        ],
+        "what_to_emphasize": [
+          "The shift towards hardware-software co-design (differentiable acquisition) in computational imaging.",
+          "The repurposing of generative models (diffusion, flow matching) as priors for solving complex physical inverse problems.",
+          "The application of advanced computer vision to cultural heritage preservation and the assessment of traditional arts.",
+          "The critical need to embed physical laws (optics, wave propagation, light transport) into neural networks to prevent hallucinations."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 2,
+      "chunk_index": 2,
+      "key_points": [
+        "Differentiable acquisition systems jointly optimize physical hardware (e.g., lighting patterns, metasurfaces, coded apertures) and software decoders, drastically reducing the measurements needed for tasks like anisotropic reflectance capture and hyperspectral imaging.",
+        "Generative diffusion models are being adapted as robust priors for complex inverse problems, successfully handling spatially correlated sensor noise, SPAD camera demosaicing, and atmospheric turbulence without requiring task-specific retraining.",
+        "Physical modeling of light and wave transport remains critical; techniques leveraging Zernike polynomials, radiative transfer, and FMCW radar physics enable non-line-of-sight imaging, robust relighting, and accurate 3D reconstruction from degraded signals.",
+        "Event cameras and neuromorphic sensors are advancing through physics-grounded algorithms, such as sparsity-aware in-sensor denoising and structural valley detection for high-speed autofocus.",
+        "Frontier Vision-Language Models (VLMs) currently struggle with low-level computational imaging tasks (e.g., compressive sensing, lens design), often hallucinating physically incorrect structures, highlighting a critical gap in foundation model capabilities.",
+        "Vision technologies are expanding into cultural heritage and the arts, demonstrated by MLLM-based quality assessment of Japanese calligraphy and the reconstruction of irregular archaeological fragments from Pompeii."
+      ],
+      "narrative": "The field of computational imaging is undergoing a transformation driven by the fusion of physical optics and deep learning. A major theme is 'differentiable acquisition,' where the entire imaging pipeline—from the physical sensor and illumination to the final digital reconstruction—is optimized end-to-end. Examples include Metaspectral+, which uses a compact broadband metasurface for snapshot hyperspectral imaging, and systems that optimize programmable LED arrays to capture complex spatially varying bidirectional reflectance distribution functions (SVBRDFs) in a fraction of the traditional time. This co-design extends to novel sensor paradigms, such as 'one-bit computational video' that replaces multi-bit ADCs with time-varying thresholds to drastically reduce power and bandwidth, and the use of complementary vision sensors (CVS) that capture spatio-temporal differences to guide extreme motion deblurring.\n\nIn parallel, the community is grappling with the limitations of purely data-driven generative models, which often produce visually pleasing but physically inaccurate results (e.g., hallucinated shadows or corrupted epipolar geometry). To address this, researchers are injecting strict physical models into neural frameworks. For instance, atmospheric turbulence is being mitigated by modeling wavefront aberrations using Zernike polynomials, and inverse rendering pipelines are utilizing explicit light transport equations to separate albedo, shading, and specular highlights. This physical grounding is also evident in non-optical domains, such as millimeter-wave (FMCW) radar imaging, where neural radiance fields are adapted to model wave transmittance, opacity, and specular reflections for seeing through occlusions.\n\nFinally, the societal and artistic impact of these technologies is becoming a focal point. Computational imaging is being deployed to preserve and analyze cultural heritage, such as the GAP benchmark for solving jigsaw puzzles of irregular archaeological fragments from Pompeii, and the use of multimodal large language models (MLLMs) to assess the local brush stroke quality in traditional Japanese calligraphy. Furthermore, studies on generative AI in creative workflows reveal that human designers must actively navigate the 'material feasibility' and 'organizational compatibility' of AI outputs, emphasizing that computational tools must augment rather than replace human aesthetic and physical intuition.",
+      "notable_evidence": [
+        {
+          "claim": "Differentiable acquisition systems that jointly optimize hardware (e.g., lighting patterns) and software decoders significantly reduce the time and data required for high-quality material reflectance reconstruction.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00030",
+            "event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00033",
+            "event_media_caption:yt-organizer-channels-20260917-caption:rnAjRWq3ukw:segment:00054"
+          ]
+        },
+        {
+          "claim": "Generative diffusion models can be adapted to solve complex inverse problems like SPAD sensor reconstruction and spatially correlated noise removal without task-specific retraining.",
+          "source_labels": [
+            "talk",
+            "poster"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:_ao7yBxgpec:segment:00000",
+            "event_media_caption:yt-site-backlog-20260917-gemini:EmdxKelTAsM:segment:00000",
+            "event_media_caption:yt-site-backlog-20260917-gemini:SyxlOhg4PNs:segment:00000"
+          ]
+        },
+        {
+          "claim": "Frontier Vision-Language Models (VLMs) currently exhibit significant hallucinations and structural errors when applied to low-level computational imaging tasks like compressive sensing and lens design.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00045",
+            "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00058",
+            "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00059"
+          ]
+        },
+        {
+          "claim": "Millimeter-wave radar can be combined with neural radiance fields (NeRFs) to reconstruct hidden 3D geometry by modeling physical wave propagation, transmittance, and specular reflections.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:iNh4LRrXfsc:segment:00052",
+            "event_media_caption:yt-organizer-channels-20260917-caption:iNh4LRrXfsc:segment:00058"
+          ]
+        },
+        {
+          "claim": "Multimodal foundation models can be utilized to assess the quality of traditional art forms, such as evaluating local brush strokes in Japanese calligraphy.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:aV620lusbOI:segment:00041",
+            "event_media_caption:yt-organizer-channels-20260917-caption:aV620lusbOI:segment:00042"
+          ]
+        },
+        {
+          "claim": "Computational imaging techniques can bridge the gap between idealized puzzles and real-world cultural heritage reconstruction by modeling irregular archaeological fragments.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:zodAU0302fo:segment:00000"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can we effectively benchmark and improve the reliability of Vision-Language Models (VLMs) on low-level, physics-based computational imaging tasks where they currently hallucinate?",
+        "Can real-time, photorealistic global illumination and inverse rendering be achieved entirely through neural architectures (e.g., transformers) without relying on traditional path tracing?",
+        "How can generative AI tools be seamlessly integrated into professional creative workflows (e.g., architecture, industrial design) while ensuring material feasibility and adherence to organizational design systems?",
+        "What are the optimal strategies for modeling and mitigating complex, spatially correlated sensor noise and dynamic atmospheric turbulence in a purely unsupervised or zero-shot manner?"
+      ],
+      "summary": "The intersection of computational imaging, physical modeling, and vision for society and arts is defined by a paradigm shift toward hardware-software co-design and the integration of generative priors into rigorous physical frameworks. Researchers are moving beyond traditional image signal processing by developing differentiable acquisition systems that jointly optimize optical hardware—such as metasurfaces, programmable LED arrays, and single-bit sensors—with neural reconstruction algorithms. This enables breakthroughs in hyperspectral imaging, high-speed volumetric capture, and complex material reflectance modeling from sparse measurements. Concurrently, generative models (e.g., diffusion and flow matching) are being repurposed as powerful solvers for ill-posed inverse problems, tackling extreme degradations like SPAD sensor shot noise, spatially correlated sensor noise, and atmospheric turbulence. However, a core tension remains between the visual plausibility of data-driven generative outputs and the strict physical accuracy required for digital twins, relighting, and scientific imaging. To bridge this gap, methods are increasingly embedding physical laws—such as radiative transfer, Zernike polynomials for optical aberrations, and FMCW radar wave propagation—directly into neural architectures. Beyond technical imaging, these advancements are profoundly impacting society and the arts, enabling the digitization and reconstruction of cultural heritage (e.g., archaeological fragments), the automated assessment of traditional art forms like Japanese calligraphy, and the integration of AI into professional creative design workflows.",
+      "tensions_or_contrasts": [
+        "Data-Driven Hallucination vs. Physical Accuracy: Generative models (like diffusion) produce visually plausible and aesthetically pleasing images but often fail to respect physical laws (e.g., accurate shadows, epipolar geometry, or material properties), necessitating physics-informed constraints.",
+        "Dense Sampling vs. Computational Reconstruction: Traditional high-quality imaging relies on dense, exhaustive sampling (e.g., multi-bit ADCs, high frame rates), whereas modern computational imaging seeks to use sparse, noisy, or 1-bit measurements coupled with strong algorithmic priors to save power and bandwidth.",
+        "End-to-End Black Boxes vs. Interpretable Physical Pipelines: There is an ongoing debate between using massive, end-to-end neural networks for tasks like relighting and using modular, physically grounded pipelines that explicitly decompose scenes into albedo, normals, and illumination.",
+        "Human Perception vs. Machine Perception: Image restoration techniques optimized for human viewing (e.g., standard denoising) often differ significantly from those optimized for downstream machine tasks (e.g., robotic perception in adverse weather), requiring task-aware or bi-level optimization strategies."
+      ],
+      "topic_id": "12_imaging_society_arts",
+      "unit_count": 381
+    }
+  ],
+  "generated_at": "2026-09-22T05:29:50Z",
+  "input_chars": 2792185,
+  "input_sha256": "2a35711c3f51c6d2079491a8881c8f584dddcc1fcf54dab53f4f6aa0da486615",
+  "input_tokens": 797379,
+  "key_points": [
+    "Differentiable acquisition systems are jointly optimizing physical hardware (e.g., metasurfaces, coded apertures) and software decoders, drastically reducing the measurements needed for hyperspectral imaging and material reflectance capture.",
+    "Physical laws—including optical diffraction, Zernike polynomials, and FMCW radar wave propagation—are being embedded directly into neural networks to solve complex inverse problems and prevent generative hallucinations.",
+    "Extreme computational imaging is advancing through the use of single-photon detectors (SPADs), event cameras, and 1-bit sensors, allowing for robust reconstruction in severe photon-limited and high-speed dynamic environments.",
+    "Generative diffusion models are being adapted as robust priors for complex inverse problems like spatially correlated sensor noise and atmospheric turbulence, though they risk producing physically inaccurate 'digital cousins'.",
+    "Vision-language models and conversational AI are transforming cultural heritage engagement, shifting museum interactions from passive audio guides to active, reflective dialogues grounded in visual analysis.",
+    "Generative AI is being constrained by physical realizability to produce tangible art and engineering designs, such as 3D-printable mirror illusions and aerodynamic shapes optimized for stable airflow.",
+    "Frontier Vision-Language Models (VLMs) currently struggle with low-level computational imaging tasks (e.g., compressive sensing, lens design), highlighting a critical gap in foundation model capabilities."
+  ],
+  "markdown_sha256": "b10003970cabc172522da1e1dbba24fdcc52fa22ddc089c556719d615258d022",
+  "mode": "live",
+  "model": "gemini-3.1-pro-preview",
+  "narrative": "The field of computational imaging is undergoing a fundamental transformation driven by the fusion of physical optics and deep learning. A major theme is 'differentiable acquisition,' where the entire imaging pipeline—from the physical sensor and illumination to the final digital reconstruction—is optimized end-to-end. Systems like Lumis and Metaspectral+ exploit optical phenomena like chromatic aberration and broadband metasurfaces to enable fast, light-efficient hyperspectral imaging. This co-design extends to novel sensor paradigms, such as event cameras and single-photon detectors, which enable robust video reconstruction in near-darkness and high-speed environments.\n\nIn parallel, the community is grappling with the limitations of purely data-driven generative models. While diffusion models serve as powerful priors for inverse problems like denoising and turbulence mitigation, they often produce visually pleasing but physically inaccurate results—hallucinating details that compromise scientific or archival integrity. To address this, researchers are injecting strict physical models into neural frameworks. For instance, models like Optico utilize diffraction integrals to optimize semiconductor masks, atmospheric turbulence is mitigated using Zernike polynomials, and millimeter-wave (FMCW) radar imaging adapts neural radiance fields to model wave transmittance and specular reflections for seeing through occlusions.\n\nAs these low-level vision techniques mature, their societal and artistic impact broadens significantly. In the cultural heritage sector, AI is moving beyond simple digitization. Conversational agents are mediating deep, reflective engagements with museum artifacts, while computational techniques are reconstructing irregular archaeological fragments from Pompeii and assessing the brush stroke quality of traditional Japanese calligraphy. Furthermore, generative models are being constrained by physical realizability to create tangible art, such as 3D-printed mirror illusions. However, this intersection highlights a critical need: developing evaluation metrics that capture both physical accuracy and human perceptual quality, ensuring that AI-generated media remains faithful to artistic intent and physical reality without introducing hallucinatory artifacts.",
+  "notable_evidence": [
+    {
+      "claim": "Chromatic aberration can be repurposed as an optical encoding mechanism for fast, light-efficient hyperspectral imaging using off-the-shelf lenses.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:7NpMzIb3nIc:segment:00025",
+        "event_media_caption:7NpMzIb3nIc:segment:00026"
+      ]
+    },
+    {
+      "claim": "Embedding optical diffraction theory into neural networks via complex convolution significantly improves mask optimization for semiconductor lithography.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:0kkGkkQX3c0:segment:00002",
+        "event_media_caption:0kkGkkQX3c0:segment:00004"
+      ]
+    },
+    {
+      "claim": "Differentiable acquisition systems that jointly optimize hardware (e.g., lighting patterns) and software decoders significantly reduce the time and data required for high-quality material reflectance reconstruction.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00030",
+        "event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00033"
+      ]
+    },
+    {
+      "claim": "Millimeter-wave radar can be combined with neural radiance fields (NeRFs) to reconstruct hidden 3D geometry by modeling physical wave propagation, transmittance, and specular reflections.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:yt-organizer-channels-20260917-caption:iNh4LRrXfsc:segment:00052",
+        "event_media_caption:yt-organizer-channels-20260917-caption:iNh4LRrXfsc:segment:00058"
+      ]
+    },
+    {
+      "claim": "Frontier Vision-Language Models (VLMs) currently exhibit significant hallucinations and structural errors when applied to low-level computational imaging tasks like compressive sensing and lens design.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00045",
+        "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00058"
+      ]
+    },
+    {
+      "claim": "Conversational AI systems in museums shift visitor engagement from passive listening to active, reflective interpretation of artworks, improving emotional response.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:6okpLAfBfcc:segment:00014",
+        "event_media_caption:6okpLAfBfcc:segment:00016"
+      ]
+    },
+    {
+      "claim": "Computational imaging techniques can bridge the gap between idealized puzzles and real-world cultural heritage reconstruction by modeling irregular archaeological fragments.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:yt-site-backlog-20260917-gemini:zodAU0302fo:segment:00000"
+      ]
+    }
+  ],
+  "open_questions": [
+    "How can we effectively benchmark and improve the reliability of Vision-Language Models (VLMs) on low-level, physics-based computational imaging tasks where they currently hallucinate?",
+    "How can we develop automatic, objective metrics to evaluate abstract aesthetic qualities and topological entanglement in AI-generated physical art?",
+    "How can generative AI tools be seamlessly integrated into professional creative workflows while ensuring material feasibility and adherence to organizational design systems?",
+    "How can the cross-modal gap between asynchronous event streams and synchronous frame-based images be fully bridged without losing the unique advantages of either modality?"
+  ],
+  "owner_id": "analysis.exhaustive_topic_summarization",
+  "provider": "gemini",
+  "run_id": "cvpr2026-live-production",
+  "schema_version": 1,
+  "summary": "The intersection of computational imaging, physical modeling, and vision for society and arts is defined by a paradigm shift toward hardware-software co-design and the integration of physical laws into deep learning frameworks. Researchers are moving beyond traditional image signal processing by developing differentiable acquisition systems that jointly optimize optical hardware—such as metasurfaces, programmable LED arrays, and single-bit sensors—with neural reconstruction algorithms. This enables breakthroughs in hyperspectral imaging, high-speed volumetric capture, and complex material reflectance modeling from sparse measurements. Concurrently, generative models (e.g., diffusion) are being repurposed as powerful priors for ill-posed inverse problems, tackling extreme degradations like SPAD sensor shot noise and atmospheric turbulence. However, a core tension remains between the visual plausibility of data-driven generative outputs and the strict physical accuracy required for scientific imaging and digital twins. To bridge this gap, methods are increasingly embedding physical laws—such as optical diffraction, Zernike polynomials, fluid dynamics, and FMCW radar wave propagation—directly into neural architectures. Beyond technical imaging, these advancements are profoundly impacting society and the arts, enabling the digitization and reconstruction of cultural heritage (e.g., archaeological fragments), the automated assessment of traditional art forms, the deployment of conversational AI for reflective museum experiences, and the creation of physically realizable generative art like 3D-printable mirror illusions.",
+  "tensions_or_contrasts": [
+    "Data-Driven Hallucination vs. Physical Accuracy: Generative models produce visually plausible images but often fail to respect physical laws (e.g., accurate shadows, epipolar geometry), necessitating physics-informed constraints for scientific or archival tasks.",
+    "Dense Sampling vs. Computational Reconstruction: Traditional high-quality imaging relies on dense, exhaustive sampling, whereas modern computational imaging seeks to use sparse, noisy, or 1-bit measurements coupled with strong algorithmic priors to save power and bandwidth.",
+    "End-to-End Black Boxes vs. Interpretable Physical Pipelines: There is an ongoing debate between using massive, end-to-end neural networks for tasks like relighting and using modular, physically grounded pipelines that explicitly decompose scenes into albedo, normals, and illumination.",
+    "Human Perception vs. Machine Perception: Image restoration techniques optimized for human viewing (e.g., standard denoising) often differ significantly from those optimized for downstream machine tasks (e.g., robotic perception in adverse weather)."
+  ],
+  "title": "Computational Imaging, Physical Modeling, and Vision for Society & Arts",
+  "topic_id": "12_imaging_society_arts",
+  "unit_count": 554
+}

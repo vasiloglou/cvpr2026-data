@@ -1,0 +1,137 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 0,
+"program_tier": 5,
+"talk_corroborated": 3
+}
+},
+"generated_at": "2026-09-23T20:01:05Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"human-centric perception",
+"human-centric",
+"perception",
+"motion",
+"avatars",
+"behavior",
+"and inclusion",
+"and",
+"inclusion",
+"09 human centric perception",
+"human",
+"centric",
+"cvpr 2026 human motion generation and avatars",
+"cvpr",
+"generation",
+"cvpr 2026 affective behavior analysis biometrics gaze",
+"affective",
+"analysis",
+"biometrics",
+"gaze",
+"cvpr 2026 inclusive sign language accessible computer vision",
+"inclusive",
+"sign",
+"language",
+"accessible",
+"computer",
+"vision"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 396,
+"transcript_segment": 1472
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:2M8zjhSgwhk:segment:00004",
+"event_media_caption:89jso-uEXxA:segment:00021",
+"event_media_caption:yt-organizer-channels-20260917-caption:ofRYg0VtNG4:segment:00075",
+"event_media_caption:yt-site-backlog-20260917-gemini:WL0eT7BPlFM:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:mVAHEQn5Iuc:segment:00025",
+"event_media_caption:yt-organizer-channels-20260917-caption:MbvkBrsX5N0:segment:00107",
+"event_media_caption:yt-organizer-channels-20260917-caption:IXgwEVKl18g:segment:00014",
+"event_media_caption:1GTzTfqHi8w:segment:00004",
+"event_media_caption:r6-asr-fallback:om7TcUuiFLk:segment:00000",
+"event_media_caption:r6-asr-fallback:g8wxqYBlRGY:segment:00000",
+"paper_abstract:f7643a8f59b61f02c02173c7ecea7c327c464bf45673980e443ee9a32e5a56a5",
+"paper_abstract:ce25d706c59f538b73e8aa1af601ab8fd84db385c62ba62be4b452a084c3cf99",
+"paper_abstract:cfe83303249af9ca531772b6784ff57e2dd7bbd59d505b8b9b59fa906e03a7ae",
+"paper_abstract:bda79704c4756e47930d8503fbd67c0b5a240b70916491e500aaf2db3137a1d3",
+"paper_abstract:fe4ae71d85ad1d24021222f1c02a28b7149d60f5b1bf551f92ab9987057f48e0",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_GAZE_cvf_11d92e2cfd1332f768bf",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_GAZE_cvf_fd4f300af293b7098315",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_MSLR_cvf_274e6f4757e7965361e8",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_AI4RWC_cvf_da4ee5ca7ec85e0977ab",
+"paper_abstract:2d70c551b298abe5425b90762a80b8e269a2a6665c28fc8f2b41e7a77744716c"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/09_human_centric_perception.json",
+"topic_sha256": "ecf29b55c44e4df9d04f18d60a6a671ae3b47935a6e854020c73fda13bde3626",
+"unit_count": 1868
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 12,
+"path": "storage/paper-matching/cvpr2026-live-production/09_human_centric_perception/matched_papers.json",
+"priority_paper_count": 11,
+"sha256": "e91dc2589d1cd036e72d485c83df6683398cc61fae3073e576e0b75d15808ec3",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:113d89a585543d4d84bc3e4cf671df45a56f3cbfe6b45e3b7b18c797b61d49f9:0",
+"paper:25e14132f32a1b30ee80f1375ff2809d208d3773040c1a65cf11022fae935ed4:0",
+"paper:aedd822e6d81516c74154980362bca3366ec8392ba8438ebbf0a14150c53a5bd:0",
+"paper:501553e533197a837b8980d010e33ffd8df4e442dfec1dfbdcf13434af4bd9b0:0",
+"paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56:0",
+"paper:f81d3df09d9081ff3468c06e96996a10306a5a49c9bd8530741ed28350e3a8cd:0",
+"paper:79a5d9c6240416604f1ba25db2c784954f0d545fbe604cc57885e564a3fcc9d6:0",
+"paper:9d4c729ff241db789b5ced294f20736e6d331747f2ad8f416868eb3785b880ee:0",
+"paper:feb718aa805ca7b85c7e72e22ddb81bbc95d2aad06647793889f5b809c93641e:0",
+"paper:77b48be0433022709635f349db7fc77edac3a4277770bc2bded325180d6fbf12:0",
+"paper:f2fcb255fde4b5e77c177d167b15b362da39df1206821f1d2e9fda26e79feee1:0",
+"paper:21f9e0388334ca4f5a89025f2a23102b50cafbc42af9950147abfe1a387b219d:0",
+"paper:ba449500136445c2d530193b68050f364b57009df4dcb6bc94019ab134703151:0",
+"proceedings_paper:cvf_findings:cvf_75504000d637d23a5c2d:0",
+"paper:2d70c551b298abe5425b90762a80b8e269a2a6665c28fc8f2b41e7a77744716c:0",
+"paper:31e990e33b544df875296ea4bbda1d98b79f46722061b562e496aec428ce5f7b:0",
+"paper:33654ba336303d7cc5c1a09ed41b7a812d886ba1af1fa27a675f97eba7ff1968:0",
+"paper:3542f5131c7bf0d743dcd5a6c8231787579a174d1560bf50981a07c7aa390833:0",
+"paper:3aa4e8a10e8ce0da6f67add64ea87565c1647a762dff7a1f4c4f8388df570df9:0",
+"paper:5172280e7c1af243e86eba6fb51520bb770092da13dd23fd19346a29431a7e1e:0",
+"paper:5451c141c0fdea471996139e44aebe4fb5663537e624c7ecd144679664ad4a1c:0",
+"paper:57af263dfaa20c7469a5e49fd5716eccc1228986b14573018abf63681672d583:0",
+"paper:5c2494f18d717767f9da61e8dfcfb3e354ac68fa8ebe1f5acaf37509264d7a92:0",
+"paper:7036831f9a928db5a7a3fe9a268187a41faef6eae760e22ef9d7cb8e08a23fc2:0",
+"paper:9b8e7aa270f3c9ccb367c183efe882c902d8b55685266ec636f294e4652c8642:0",
+"paper:babbd7e480e194c83e3c3d102b8539a1e8c0f639e10e7817db8baf6daa0d8afe:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Human-Centric Perception: Motion, Avatars, Behavior, and Inclusion",
+"topic_id": "09_human_centric_perception"
+}

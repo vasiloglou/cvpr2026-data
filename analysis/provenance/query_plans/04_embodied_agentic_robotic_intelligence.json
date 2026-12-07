@@ -1,0 +1,132 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 5,
+"program_tier": 5,
+"talk_corroborated": 2
+}
+},
+"generated_at": "2026-09-23T20:01:03Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"embodied ai",
+"embodied",
+"robotics",
+"and vision-language-action agents",
+"and",
+"vision-language-action",
+"agents",
+"04 embodied agentic robotic intelligence",
+"agentic",
+"robotic",
+"intelligence",
+"cvpr 2026 embodied ai vision-language-action models",
+"cvpr",
+"models",
+"cvpr 2026 scalable robot learning systems deployment",
+"scalable",
+"robot",
+"learning",
+"systems",
+"deployment",
+"cvpr 2026 multi-agent agentic intelligence",
+"multi-agent"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 485,
+"transcript_segment": 1777
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:7CkEQLIcaeg:segment:00020",
+"event_media_caption:yt-organizer-channels-20260917-caption:vVrYXSLIqs0:segment:00093",
+"event_media_caption:yt-organizer-channels-20260917-gemini:vlTTg1puPo4:segment:00000",
+"event_media_caption:4vou8sENA4s:segment:00006",
+"event_media_caption:yt-cjk-english-20260918-gemini:KyXkcofqBCI:segment:00000",
+"event_media_caption:BCX-aStez6U:segment:00085",
+"event_media_caption:yt-organizer-channels-20260917-caption:Jmt6YCzY8ks:segment:00066",
+"event_media_caption:yt-site-backlog-20260917-gemini:YKZNcxH--aQ:segment:00000",
+"event_media_caption:2rIZqw7v4qA:segment:00009",
+"event_media_caption:r6-asr-fallback:hDumqRcNmcw:segment:00000",
+"paper_abstract:8feeaaf85874e6754798e4ae6e01d295b005054b8af90c1d764552dc89aa4711",
+"paper_abstract:97c637c523ef2f6bf0c7b57944a6ac2b97d4b0d703638b589778aeb88e926ef4",
+"paper_abstract:b3251e76730de384b47544080a25c2ddd0cc91ed32ee630dd83d81983930cc88",
+"paper_abstract:f2a0dd39c847f68f77fb6f4177152b0025fb68bbf8c26d230f26de65084a80d6",
+"paper_abstract:1a9c308f58242b821db083a61f2f12c6e6dd5e6bd933bc2e494db12588ac3d17",
+"paper_abstract:64291e2fdf44674b0312e68bec8928547c297041e26dfb1af353b4c8e6e8ea09",
+"paper_abstract:5dfd5a554158d89771f3e9ed39d75546be931e3df8e3fc0bb4aeb938da36403c",
+"paper_abstract:b96584c7f9f183ff1378713bfd81ba420afe4582063bbeecb6579136c58ba4db",
+"paper_abstract:dd4cd57b200ef9bbbc3ed9e386f1a9546f0159415c4722fa5c8e133fcb9b7771",
+"paper_abstract:021f2c2829f7c25887cc0e8730208173ce59d6257e78bebe0c592b7f254b1681"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/04_embodied_agentic_robotic_intelligence.json",
+"topic_sha256": "b76c9c78df6d427c08c51c8d34273fccceae935aab4bb35d628d9cae2c8eed48",
+"unit_count": 2262
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 11,
+"path": "storage/paper-matching/cvpr2026-live-production/04_embodied_agentic_robotic_intelligence/matched_papers.json",
+"priority_paper_count": 8,
+"sha256": "5d4d2b8be66fb444d30913e8cda088ef76091cc13ac5f5e9ac315c3f2ebadbc8",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:588e9b52cba72e9e4dd4972c67c7cac48c613b3f8e6d4c64b2fa95a82680923a:0",
+"paper:64291e2fdf44674b0312e68bec8928547c297041e26dfb1af353b4c8e6e8ea09:0",
+"paper:5dfd5a554158d89771f3e9ed39d75546be931e3df8e3fc0bb4aeb938da36403c:0",
+"paper:b96584c7f9f183ff1378713bfd81ba420afe4582063bbeecb6579136c58ba4db:0",
+"paper:dd4cd57b200ef9bbbc3ed9e386f1a9546f0159415c4722fa5c8e133fcb9b7771:0",
+"paper:021f2c2829f7c25887cc0e8730208173ce59d6257e78bebe0c592b7f254b1681:0",
+"paper:a798a5227e8b69eae56f622c6e85244b3bbef99b399325080c5c537ce697bc5a:0",
+"paper:350e8c85bd43979f2a4a9bb67da14578a3657e31211b2a7e5f578026c227021c:0",
+"paper:3617ca921c09297543aaae6fc8da1db43e399f535db15840b693309d324fd556:0",
+"paper:2d18ceb4ea8b69f25e3672d9b62fe88dace334757079dafe7fd8579cc89076d7:0",
+"proceedings_paper:cvf_findings:cvf_7600cf9333d5ef14432f:0",
+"proceedings_paper:cvf_findings:cvf_28b829e3e0c905438f5a:0",
+"proceedings_paper:cvf_findings:cvf_c6deb77c861e1f06c257:0",
+"paper:0d774308424cd1ccb6d3f59b427146e3fac446cfd7cd5c6ac71dc58846431e7a:0",
+"paper:42c5c1c5b1448baf307c717158ca0c293134b96644937ad8911d96e544c6eade:0",
+"paper:51a11a2d28ad352f0315946c72d9f2ab723188f00e61916b85b8fbb6a7b44f91:0",
+"paper:5cb38a4a846d89cfcb65abf38fe41337f464f5d4a78e3b7c72fb37076eb1a8d1:0",
+"paper:67ef451925bb7a4813a2cb63a15e8a89701b7b003ca71797783d4dcf21c58825:0",
+"paper:7008af42b2669f71e4c0ccf151f23cf89079ff596b89d5840c96cefee9319db2:0",
+"paper:a4ef0ec1569844b368376a400427ddaf96f90bb64e30973b24a3c54e9efcff1e:0",
+"paper:dc8e9fe5ea654fec3d5c3858697f26f9c2243b990b2f283a6e846d833c0052a8:0",
+"paper:f1d7c08285c76b689597f9ebda1bac528fcbb0dfb2f5f529aafa70cff6e2aa86:0",
+"proceedings_paper:cvf_findings:cvf_797113fb1eaac65d7e72:0",
+"proceedings_paper:cvf_findings:cvf_93353736cf9efbaa8abb:0",
+"proceedings_paper:cvf_findings:cvf_b1753690686e4446638d:0",
+"proceedings_paper:cvf_findings:cvf_42345e60aac5c6237f0d:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Embodied AI, Robotics, and Vision-Language-Action Agents",
+"topic_id": "04_embodied_agentic_robotic_intelligence"
+}

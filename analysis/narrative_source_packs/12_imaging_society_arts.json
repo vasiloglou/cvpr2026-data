@@ -1,0 +1,1083 @@
+{
+  "chunks": [
+    {
+      "abstract_window": "Paper Title: SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning Cai Selvas-Sala1,2,3 Lei Kang1,3 Lluis Gomez1,3 1Computer Vision Center 2Universitat Polit`ecnica de Catalunya 3Universitat Aut`onoma de Barcelona {cselvas, lkang, lgomez}@cvc.uab.cat http://cvc-mmu.github.io/salmubench Abstract As multimodal models like CLIP become integral to down- stream systems, the need to remove sensitive information is critical. However, machine unlearning for contrastively- trained encoders remains underexplored, and existing eval- uations fail to diagnose fine-grained, association-level for- getting. We introduce SALMUBench (Sensitive Association- Level Multimodal Unlearning), a benchmark built upon a synthetic dataset of 60K persona-attribute associations and two foundational models: a Compromised model polluted with this data, and a Clean model without it. To iso- late unlearning effects, both are trained from scratch on the same 400M-pairretainbase, with the Compromised model additionally trained on thesensitiveset. We pro- pose a novel evaluation protocol with structured holdout sets (holdout identity,holdout association) to precisely measure unlearning efficacy and collateral damage. Our benchmark reveals that while utility-efficient deletion is feasible, current methods exhibit distinct fail- ure modes: they either fail to forget effectively or over- generalize by erasing more than intended. SALMUBench sets a new standard for comprehensive unlearning evalua- tion, and we publicly release our dataset, models, evalua- tion scripts, and leaderboards to foster future research. 1. Introduction The rise of large-scale vision-language models (VLMs) such as CLIP [21] has significantly impacted how visual and textual information is jointly modeled and utilized. Pre- trained CLIP embeddings are now foundational across di- verse downstream tasks, including image retrieval, text-to- image generation, image captioning, and visual question answering. Yet, as training data for these models is often sourced from vast, uncurated web corpora, these models might inadvertently memorize sensitive information [3] as illustrated in Figure 1. With increased regulatory attention Image Encoder I1 Text Encoder +1 (415) 555-0198 +1 (212) 555-0147 +1 (305) 555-0112 . . . +1 (646) 555-0173 . . . T1 T2 T3 T4. . . +1 (305) 555-0112 Figure 1. CLIP models can memorize and leak private informa- tion. CLIP-based systems can associate a face with sensitive at- tributes (e.g., a phone number) seen during training. on data privacy – by legislation such as the EU General Data Protection Regulation (GDPR) and the associated “Right to be Forgotten” – there is a pressing need to develop effective machine unlearning techniques that allow models to selec- tively remove learned sensitive information. While machine unlearning has seen significant progress in the unimodal setting – with methods p",
+      "authors": [
+        "Cai Selvas-Sala",
+        "Lei Kang",
+        "Lluis Gomez"
+      ],
+      "chunk_id": "paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56:0",
+      "extraction_record_id": "paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56",
+      "paper_title": "SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning",
+      "quote": "Paper Title: SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning Cai Selvas-Sala1,2,3 Lei Kang1,3 Lluis Gomez1,3 1Computer Vision Center 2Universitat Polit`ecnica de Catalunya 3Universitat Aut`onoma de Barcelona {cselvas, lkang, lgomez}@cvc.uab.cat http://cvc-mmu.github.io/salmubench Abstract As multimodal models like CLIP become integral to down- stream systems, the need to remove sensitive information is critical. However, machine unlearning for contrastively- trained encoders remains underexplored, and existing eval- uations fail to diagnose fine-grained, association-level for- getting.",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Erasing Thousands of Concepts: Towards Scalable and Practical Concept Erasure for Text-to-Image Diffusion Models Erasing Thousands of Concepts: Towards Scalable and Practical Concept Erasure for Text-to-Image Diffusion Models Hoigi Seo∗1 Byung Hyun Lee∗1 Jaehyun Cho3 Sungjin Lim3 Se Young Chun1,2,3† 1Dept. of Electrical and Computer Engineering, 2INMC, 3IPAI Seoul National University, Republic of Korea {seohoiki3215, ldlqudgus756, tommycjh, sjin.lim, sychun}@snu.ac.kr Abstract Large-scale text-to-image (T2I) diffusion models deliver re- markable visual fidelity but pose safety risks due to their capacity to reproduce undesirable content, such as copy- righted ones. Concept erasure has emerged as a mitigation strategy, yet existing approaches struggle to balance scal- ability, precision, and robustness, which restricts their ap- plicability to erasing only a few hundred concepts. To ad- dress these limitations, we present Erasing Thousands of Concepts (ETC), a scalable framework capable of erasing thousands of concepts while preserving generation quality. Our method first models low-rank concept distributions via a Student’s t-distribution Mixture Model (tMM). It enables pin-point erasure of target concepts via affine optimal trans- port while preserving others by anchoring the boundaries of target concept distributions without pre-defined anchor concepts. We then train a Mixture-of-Experts (MoE)–based module, termed MoEraser, which removes target embed- dings while preserving the anchor embeddings. By inject- ing noise into the text embedding projector and fine-tuning MoEraser for recovery, our framework achieves robustness to white-box attack such as module removal. Extensive ex- periments on over 2,000 concepts across heterogeneous domains and diffusion models demonstrate state-of-the-art scalability and precision in large-scale concept erasure. 1. Introduction Text-to-image (T2I) diffusion models generate high-quality, prompt-aligned images [10, 11, 30, 41, 46, 51, 53]. Their power also raises safety risks, including undesirable con- tent and violations of portrait or copyright [43, 47, 54, 57]. To mitigate these risks, recent works adopt fine-tuning to remove unwanted concepts while preserving the rest [15– 17, 24, 34, 38, 65], advancing erasure efficacy [17, 28, 63] * Authors contributed equally.†Corresponding author. and specificity [8, 38, 39]. Despite these improvements, scalability and pin-point erasure remain limited in practice. Effective concept erasure requiresscalability-removing many concepts-andpin-pointness-erasing only the target while preserving others [40]. A practical framework must also handle heterogeneous domains. Prior work either tunes the base model [16, 20, 28, 37] or adds linear modules [38, 39], which could potentially distort non-target concepts or limit scalability. Recent non-linear approaches [33, 34] im- prove scalability but still cannot be merged into model weights, can be bypassed by removing the",
+      "authors": [
+        "Hoigi Seo",
+        "Byung Hyun Lee",
+        "Jaehyun Cho",
+        "Sungjin Lim",
+        "Se Young Chun"
+      ],
+      "chunk_id": "paper:0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84:0",
+      "extraction_record_id": "paper:0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "paper_title": "Erasing Thousands of Concepts: Towards Scalable and Practical Concept Erasure for Text-to-Image Diffusion Models",
+      "quote": "Paper Title: Erasing Thousands of Concepts: Towards Scalable and Practical Concept Erasure for Text-to-Image Diffusion Models Erasing Thousands of Concepts: Towards Scalable and Practical Concept Erasure for Text-to-Image Diffusion Models Hoigi Seo∗1 Byung Hyun Lee∗1 Jaehyun Cho3 Sungjin Lim3 Se Young Chun1,2,3† 1Dept. of Electrical and Computer Engineering, 2INMC, 3IPAI Seoul National University, Republic of Korea {seohoiki3215, ldlqudgus756, tommycjh, sjin.lim, sychun}@snu.ac.kr Abstract Large-scale text-to-image (T2I) diffusion models deliver re- markable visual fidelity but pose safety risks due to their capacity to reproduce undesirable content, such as copy- righted ones. Concept erasu",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation Yuta Oshima1,∗ Daiki Miyake1,∗ Kohsei Matsutani1 Yusuke Iwasawa1 Masahiro Suzuki1 Yutaka Matsuo1 Hiroki Furuta2,† 1The University of Tokyo 2Google DeepMind {yuta.oshima, daiki.miyake}@weblab.t.u-tokyo.ac.jp ``The man from image 1, the woman from image 2, and the woman on roller skates from image 3 are in front of a bridge with autumn trees and buildings in the background. The style of the image is the same as in image 4.’’ ``The woman in image 1 should be combined with the bird in image 3, and the woman's dress should have the color and texture of the bird's feathers. The text in image 2 should be rewritten by the font and style of the text in image 4.’’ ``The mythical creature from Image 1 is standing majestically in the center of the scene. The chef from Image 2 is positioned to the left, looking towards the creature with a friendly smile. To the right of the creature, the two mice from Image 3 are cautiously approaching. The pocket watch from Image 4 is resting on a surface in the foreground, slightly to the right, appearing as if it has just been placed there.’’ ``The woman in Image 1 is on the left, the giraffe in Image 2 is in the center, and the anime character in Image 3 is on the right. The cat from Image 4 is in the foreground, in front of the woman.’’ ``The man from image 1 and the woman from image 2 are standing on a snowy landscape, and the red bird from image 3 is perched on a branch in front of them. The background of the image is the same as in image 4.’’ ``The man from image 3, wearing the colorful sash from image 2, is seated at the ornate golden table from image 1, with the pearl from image 4 resting on the table's surface.’’ ``On the left, the woman from Image 1 is sitting on the sofa from Image 4. In the center, the character from Image 2 and the banana from Image 7 are placed on the table from Image 3. On the right, the girl from Image 5 is writing on a whiteboard. The text on the whiteboard is converted into the language used in Image 6, and the pattern of the girl's skirt matches the one in Image 8.’’ Reference 1 Nano Banana Reference 2 Reference 3 Reference 5 Reference 6 Reference 7 Reference 8 Reference 4 GPT Reference 1 Reference 1 Reference 1 Reference 1 Reference 1Reference 1 Reference 2 Reference 2 Reference 2 Reference 2 Reference 2 Reference 2 Reference 3 Reference 3 Reference 3 Reference 3 Reference 3 Reference 3 Reference 4 Reference 4 Reference 4 Reference 4 Reference 4 Reference 4 Generate! Nano Banana Nano Banana Nano BananaGPT GPT GPT Figure 1. The overview ofMultiBanana. MultiBanana broadly covers problems specific to multi-reference settings, including varying the number of references (top row), domain and scale mismatches among references (two on the left in the middle row), multilingual text rendering (center in the bottom row), an",
+      "authors": [
+        "Yuta Oshima",
+        "Daiki Miyake",
+        "Kohsei Matsutani",
+        "Yusuke Iwasawa",
+        "Masahiro Suzuki",
+        "Yutaka Matsuo",
+        "Hiroki Furuta"
+      ],
+      "chunk_id": "paper:240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642:0",
+      "extraction_record_id": "paper:240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642",
+      "paper_title": "MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation",
+      "quote": "Paper Title: MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation Yuta Oshima1,∗ Daiki Miyake1,∗ Kohsei Matsutani1 Yusuke Iwasawa1 Masahiro Suzuki1 Yutaka Matsuo1 Hiroki Furuta2,† 1The University of Tokyo 2Google DeepMind {yuta.oshima, daiki.miyake}@weblab.t.u-tokyo.ac.jp ``The man from image 1, the woman from image 2, and the woman on roller skates from image 3 are in front of a bridge with autumn trees and buildings in the background. The style of the image is the same as in image 4.’’ ``The woman in image 1 should be combined with the bird in image 3, and the woman's dress should",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: TextPecker: Rewarding Structural Anomaly Quantification for Enhancing Visual Text Rendering TextPecker: Rewarding Structural Anomaly Quantification for Enhancing Visual Text Rendering Hanshen Zhu1,∗, Yuliang Liu1, Xuecheng Wu2, An-Lan Wang2, Hao Feng2, Dingkang Yang2, Chao Feng2, Can Huang2, Jingqun Tang2,†, Xiang Bai1,B 1Huazhong University of Science and Technology 2ByteDance {zhs, ylliu, xbai}@hust.edu.cn, <redacted:email> https://github.com/CIawevy/TextPecker Abstract Visual Text Rendering (VTR) remains a critical challenge in text-to-image generation, where even advanced models frequently produce text with structural anomalies such as distortion, blurriness, and misalignment. However, we find that leading MLLMs and specialist OCR models largely fail to perceive these structural anomalies, creating a criti- cal bottleneck for both VTR evaluation and RL-based opti- mization. As a result, even state-of-the-art generators (e.g., SeedDream4.0, Qwen-Image) still struggle to render struc- turally faithful text. To address this, we proposeTextPecker, a plug-and-play structural anomaly perceptive RL strategy that mitigates noisy reward signals and works with any text- to-image generator. To enable this capability, we construct a recognition dataset with character-level structural-anomaly annotations and develop a stroke-editing synthesis engine to expand structural-error coverage. Experiments show that TextPecker consistently improves diverse text-to-image mod- els; even on the well-optimized Qwen-Image, it significantly yields average gains of 4% in structural fidelity and 8.7% in semantic alignment for Chinese text rendering, establishing a new state-of-the-art in high-fidelity VTR. Our work fills a gap in VTR optimization, providing a foundational step to- wards reliable and structural faithful visual text generation. 1. Introduction Text-to-image generation has witnessed remarkable progress in producing photorealistic and detail-rich results [ 2, 10, 39, 42]. With these advancements, Visual Text Rendering (VTR), the task of generating legible and semantically con- sistent text within images, has emerged as a challenging and evolving frontier [3, 49, 59]. However, the recent surge ∗Part of this work was done during Hanshen Zhu’s internship at ByteDance. †Project Leader. BCorresponding authors. （a)BlurryText (b)IncompleteText (c)DistortedText OCRModels MLLMsQwen3-VL:Hot And Fresh Daily SpecialsGPT-5:Hot And FreshDailySpecialsMissing & Misrecognition PPOCRv5:MECHANILAL AGLMonkeyOCR:MECHANICAL AGE Overlooking Structural AnomaliesHallucinations&Fabrications PPOCRv5:…FARMERSancaiach01% ofeStrackeraalleyCramie fresh WTHTnarebones wha Iklahly OUOrganicARBUJGE As MaurtaDESAFHS HotoMUKLNELE MLLMonkeyOCR:… FARMERS! CramiewithwhuARBUJGE ORGANICAS HOTELAnccatnch01% of BStrawberallyFresh TrarctbonesInklanlyOliyHaurla PPOCRv5:赛⻋机本⽥⻋藏赛⼀级⻔品运动银河之旅MonkeyOCR:汽⻋制造运动本⽥⻋聚会⼀家店银河之旅 Qwen3-VL:MECHANICAL AGEGPT-5:MECHANICALAGE Qwen3-VL:赛⻋运动本⽥⻋改装⼀站式银河之旅",
+      "authors": [
+        "Hanshen Zhu",
+        "Yuliang Liu",
+        "Xuecheng Wu",
+        "An-Lan Wang",
+        "Hao Feng",
+        "Dingkang Yang",
+        "Chao Feng",
+        "Can Huang",
+        "Jingqun Tang",
+        "Xiang Bai"
+      ],
+      "chunk_id": "paper:74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22:0",
+      "extraction_record_id": "paper:74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22",
+      "paper_title": "TextPecker: Rewarding Structural Anomaly Quantification for Enhancing Visual Text Rendering",
+      "quote": "Paper Title: TextPecker: Rewarding Structural Anomaly Quantification for Enhancing Visual Text Rendering TextPecker: Rewarding Structural Anomaly Quantification for Enhancing Visual Text Rendering Hanshen Zhu1,∗, Yuliang Liu1, Xuecheng Wu2, An-Lan Wang2, Hao Feng2, Dingkang Yang2, Chao Feng2, Can Huang2, Jingqun Tang2,†, Xiang Bai1,B 1Huazhong University of Science and Technology 2ByteDance {zhs, ylliu, xbai}@hust.edu.cn, <redacted:email> https://github.com/CIawevy/TextPecker Abstract Visual Text Rendering (VTR) remains a critical challenge in text-to-image generation, where even advanced models frequently produce text with structural anomalies such as distortion, blurriness, and mi",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Parallel Jacobi Decoding for Fast Autoregressive Image Generation Parallel Jacobi Decoding for Fast Autoregressive Image Generation Boya Liao, Ying Li, Siyong Jian, Huan Wang∗ Westlake University https://boyaliao.github.io/PJD/ 345 (6.8×Faster) Steps:366 (6.4×Faster) Steps:2357 Steps: 371(6.4×Faster) Steps: 357(6.6×Faster) Steps:348 (6.8×Faster) Steps:2357 Steps:2357 Steps:2357 Figure 1. Images generated by Lumina-mGPT [27] using vanilla autoregressive decoding (left) and our Parallel Jacobi Decoding (right). Our method reduces the required autoregressive steps by up to6.8× while maintaining visual fidelity. Prompts for all examples are provided in the supplementary material. Abstract Autoregressive (AR) models have demonstrated remarkable performance in generating high-fidelity images. However, their inherently sequential next-token prediction leads to significantly slower inference. Recent studies have intro- duced Jacobi-style decoding to accelerate autoregressive image generation. Extending the draft sequence initially improves efficiency, yet the acceleration quickly saturates as error propagation in the one-dimensional sequence hin- ders convergence. Observing that images exhibit strong local spatial correlations, we propose Parallel Jacobi De- coding (PJD), a training-free decoding approach that ex- pands draft tokens in the two-dimensional spatial domain to enable efficient spatially parallel refinement. PJD ad- *Corresponding author: <redacted:email> justs the attention mask to mitigate error accumulation and improve convergence stability. Extensive experiments on di- verse datasets show that PJD achieves 4.8×–6.4× accelera- tion across multiple autoregressive image generation mod- els while maintaining competitive generation quality. 1. Introduction Recent advances in large language models (LLMs) [1, 10, 26, 51, 61] have highlighted the remarkable effectiveness of the autoregressive (AR) paradigm in sequence model- ing. Building on this success, recent studies [5, 6, 27, 49, 50] have extended AR modeling to image generation, achieving image quality comparable to diffusion-based ap- proaches [13, 32, 37, 44, 45]. The transformer architec- ture underlying AR models allows more flexible composi- This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 9008 Figure 2. Visualization of the attention maps of Lumina- mGPT [27] (left) and LlamaGen [49] (right), averaged over all lay- ers and shown for the first 500 tokens. The diagonal and nearby bands indicate that attention mainly concentrates on the current row of each token and neighboring regions in preceding rows, re- vealing strong local attention patterns. tion and offers a unified framework that connects language and vision domains. Despite these advantages, AR models face a bottleneck arising",
+      "authors": [
+        "Boya Liao",
+        "Ying Li",
+        "Siyong Jian",
+        "Huan Wang"
+      ],
+      "chunk_id": "paper:e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c:0",
+      "extraction_record_id": "paper:e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c",
+      "paper_title": "Parallel Jacobi Decoding for Fast Autoregressive Image Generation",
+      "quote": "Paper Title: Parallel Jacobi Decoding for Fast Autoregressive Image Generation Parallel Jacobi Decoding for Fast Autoregressive Image Generation Boya Liao, Ying Li, Siyong Jian, Huan Wang∗ Westlake University https://boyaliao.github.io/PJD/ 345 (6.8×Faster) Steps:366 (6.4×Faster) Steps:2357 Steps: 371(6.4×Faster) Steps: 357(6.6×Faster) Steps:348 (6.8×Faster) Steps:2357 Steps:2357 Steps:2357 Figure 1. Images generated by Lumina-mGPT [27] using vanilla autoregressive decoding (left) and our Parallel Jacobi Decoding (right). Our method reduces the required autoregressive steps by up to6.8× while maintaining visual fidelity. Prompts for all examples are provided in the supplementary material. Ab",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: SplitFlux: Learning to Decouple Content and Style from a Single Image SplitFlux: Learning to Decouple Content and Style from a Single Image Yitong Y ang1 Yinglin Wang1* Changshuo Wang2 Y ongjun Zhang3 Ziyang Chen3 Shuting He1∗ 1Shanghai University of Finance and Economics 2University College London 3Guizhou University <redacted:email>, {wang.yinglin, shuting.he }@sufe.edu.cn A <<c> object in <s> style MergeDecomposed Content Decomposed Style Decomposed Content Decomposed Style A <c> object A <c> object play football Castle in <s> style Chicken,basketball in <s> style A <c> object have eyes, nose Spiderman in <s> style Boy in <s> style A <c> object <c> <s> <c> <s> <c> <s> <c> <s> A <c> object on the beach Sasuke in <s> style Naruto Uzumaki in <s> style A <c> object in the river Iron Man in <s> style Captain America in <s> style A <c> object A <c> object <c> <s> <c> <s> <c> <s> <c> <s> Input image Input image Figure 1. SplitFlux is capable of disentangling image content and style, and it can also embed the content into new contexts. Abstract Disentangling image content and style is essential for cus- tomized image generation. Existing SDXL-based meth- ods struggle to achieve high-quality results, while the re- cently proposed Flux model fails to achieve effective con- tent–style separation due to its underexplored characteris- tics. To address these challenges, we conduct a system- atic analysis of Flux and make two key observations: (1) Single Stream Blocks are essential for image generation; and (2) Early single stream blocks mainly control con- tent, whereas later blocks govern style. Based on these in- sights, we propose SplitFlux, which disentangles content and style by ﬁne-tuning the single stream blocks via LoRA, enabling the disentangled content to be re-embedded into new contexts. It includes two key components: (1) Rank- Constrained Adaptation . To preserve content identity and *Corresponding author structure, we compress the rank and amplify the magnitude of updates within speciﬁc blocks, preventing content leak- age into style blocks. (2) Visual-Gated LoRA. We split the content LoRA into two branches with different ranks, guided by image saliency. The high-rank branch preserves pri- mary subject information, while the low-rank branch en- codes residual details, mitigating content overﬁtting and enabling seamless re-embedding. Extensive experiments demonstrate that SplitFlux consistently outperforms state- of-the-art methods, achieving superior content preservation and stylization quality across diverse scenarios. The code can be accessed at https://github.com/yangyt46/SplitFlux 1. Introduction Large-scale text-to-image diffusion models [23, 37] have re- cently achieved remarkable improvements in image quality, diversity, and controllability, excelling in tasks such as im- This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accept",
+      "authors": [
+        "Yitong Yang",
+        "Yinglin Wang",
+        "Changshuo Wang",
+        "Yongjun Zhang",
+        "Ziyang Chen",
+        "Shuting He"
+      ],
+      "chunk_id": "paper:12ff465af2dc4ae0b8b1e083a4a8439aa7d6f042b34fbc05af845202d42dd503:0",
+      "extraction_record_id": "paper:12ff465af2dc4ae0b8b1e083a4a8439aa7d6f042b34fbc05af845202d42dd503",
+      "paper_title": "SplitFlux: Learning to Decouple Content and Style from a Single Image",
+      "quote": "Paper Title: SplitFlux: Learning to Decouple Content and Style from a Single Image SplitFlux: Learning to Decouple Content and Style from a Single Image Yitong Y ang1 Yinglin Wang1* Changshuo Wang2 Y ongjun Zhang3 Ziyang Chen3 Shuting He1∗ 1Shanghai University of Finance and Economics 2University College London 3Guizhou University <redacted:email>, {wang.yinglin, shuting.he }@sufe.edu.cn A <<c> object in <s> style MergeDecomposed Content Decomposed Style Decomposed Content Decomposed Style A <c> object A <c> object play football Castle in <s> style Chicken,basketball in <s> style A <c> object have eyes, nose Spiderman in <s> style Boy in <s> style A <c> object <c> <s> <c> <s> <c> <",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/12ff465af2dc4ae0b8b1e083a4a8439aa7d6f042b34fbc05af845202d42dd503.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: MUSE: Harnessing Precise and Diverse Semantics for Few-Shot Whole Slide Image Classification MUSE: Harnessing Precise and Diverse Semantics for Few-Shot Whole Slide Image Classiﬁcation Jiahao Xu1, Sheng Huang1*, Xin Zhang1, Zhixiong Nan2, Jiajun Dong1 and Nankun Mu2 1School of Big Data & Software Engineering, Chongqing University, 2College of Computer Science, Chongqing University {xujiahao,zhangxin,dongjiajun}@stu.cqu.edu.cn, {huangsheng,nanzx,nankun.mu}@cqu.edu.cn Abstract In computational pathology, few-shot whole slide image classiﬁcation is primarily driven by the extreme scarcity of expert-labeled slides. Recent vision-language meth- ods incorporate textual semantics generated by large lan- guage models, but treat these descriptions as static class- level priors that are shared across all samples and lack sample-wise reﬁnement. This limits both the diversity and precision of visual-semantic alignment, hindering general- ization under limited supervision. To overcome this, we propose the stochastic MUlti-view Semantic Enhancement (MUSE), a framework that ﬁrst reﬁnes semantic precision via sample-wise adaptation and then enhances semantic richness through retrieval-augmented multi-view genera- tion. Speciﬁcally, MUSE introduces Sample-wise Fine- grained Semantic Enhancement (SFSE), which yields a ﬁne- grained semantic prior for each sample through MoE-based adaptive visual-semantic interaction. Guided by this prior , Stochastic Multi-view Model Optimization (SMMO) con- structs an LLM-generated knowledge base of diverse patho- logical descriptions per class, then retrieves and stochas- tically integrates multiple matched textual views during training. These dynamically selected texts serve as en- riched semantic supervisions to stochastically optimize the vision-language model, promoting robustness and mitigat- ing overﬁtting. Experiments on three benchmark WSI datasets show that MUSE consistently outperforms exist- ing vision-language baselines in few-shot settings, demon- strating that effective few-shot pathology learning requires not only richer semantic sources but also their active and sample-aware semantic optimization. Our code is avail- able at: https://github.com/JiahaoXu- god/ CVPR2026_MUSE. *Corresponding author Text Encoder T What are the visually descriptive characteristics of { class name }i nt h e whole slide image? LLM LL Aggregator ĊClass names for dataset Ċ Stochastic Optimization (a) VLM-based MIL (b) MUSE Cross-modal Interaction g Visual Encoder Vi Ċ WSI Patch Features Semantic- guided Feature Classifier CC Prediction Text Encoder T Visual Encoder Vi Ċ WSI Semantic Precise Enhancement Patch Features Semantic diversity Enhancement Fine-grained Semantic Prior : Tuned : Frozen Figure 1. Comparison of MUSE with existing VLM-based MIL methods. (a) VLM-based MIL methods incorporate pathological text and enable cross-modal interaction between text and image modalities. (b) Our method performs ﬁne-grained modeling of",
+      "authors": [
+        "Jiahao Xu",
+        "Sheng Huang",
+        "Xin Zhang",
+        "Zhixiong Nan",
+        "Jiajun Dong",
+        "Nankun Mu"
+      ],
+      "chunk_id": "paper:79ee73621776ca543547bf687ad2b59a70dd265e3dfe59d3c4da5d3eb7de9132:0",
+      "extraction_record_id": "paper:79ee73621776ca543547bf687ad2b59a70dd265e3dfe59d3c4da5d3eb7de9132",
+      "paper_title": "MUSE: Harnessing Precise and Diverse Semantics for Few-Shot Whole Slide Image Classification",
+      "quote": "Paper Title: MUSE: Harnessing Precise and Diverse Semantics for Few-Shot Whole Slide Image Classification MUSE: Harnessing Precise and Diverse Semantics for Few-Shot Whole Slide Image Classiﬁcation Jiahao Xu1, Sheng Huang1*, Xin Zhang1, Zhixiong Nan2, Jiajun Dong1 and Nankun Mu2 1School of Big Data & Software Engineering, Chongqing University, 2College of Computer Science, Chongqing University {xujiahao,zhangxin,dongjiajun}@stu.cqu.edu.cn, {huangsheng,nanzx,nankun.mu}@cqu.edu.cn Abstract In computational pathology, few-shot whole slide image classiﬁcation is primarily driven by the extreme scarcity of expert-labeled slides. Recent vision-language meth- ods incorporate textual semantics gener",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/79ee73621776ca543547bf687ad2b59a70dd265e3dfe59d3c4da5d3eb7de9132.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: SAR2Net: Learning Spatially Anchored Representations for Retrieval-Guided Cross-Stain Alignment SAR2Net: Learning Spatially Anchored Representations for Retrieval-Guided Cross-Stain Alignment Tianle Shen1 Fang Yan2 Xiaofan Zhang1* 1Shanghai Jiao Tong University 2Shanghai Artificial Intelligence Laboratory Abstract Achieving spatial alignment between whole-slide images (WSIs) across stains is essential for integrating morphology and molecular information, yet it remains challenging due to extreme resolution, tissue fragmentation, and large non- linear deformations. Conventional registration pipelines depend on global pre-alignment and spatial consistency, which often collapse under such distortions. We present SAR2Net, a framework that learns spatially anchored rep- resentations and reformulates cross-stain alignment as a region-level feature retrieval problem. Instead of estimat- ing explicit transformations, SAR2Net learns pointwise rep- resentations encoding the relative spatial relationships to tissue landmarks. Given landmarks and arbitrary coordi- nates, it predicts spatially anchored features that serve as deformation-invariant descriptors of tissue topology. A two- stage retrieval framework then establishes correspondences between slides, even when global alignment is infeasible. Experiments on biopsy-oriented HE-IHC datasets show that SAR2Net achieves robust region-level alignment under se- vere tissue distortions, outperforming previous methods. Code is available at https://github.com/Shentl/SAR2Net. 1. Introduction Histopathological examination is the gold standard for cancer diagnosis [6]. In pathology, tissue sections are stained using different dyes to reveal complementary bio- logical information. Hematoxylin and eosin (HE) staining highlights tissue morphology, while immunohistochemistry (IHC) staining exposes molecular expression patterns. To jointly interpret morphological and molecular information, HE and IHC slides are typically prepared from adjacent sec- tions of the same tissue, motivating the problem of cross- stain correspondence in computational pathology. Most existing approaches treat this problem as an image registration task, aiming to estimate a spatial transformation that aligns one slide with another. Given the gigapixel scale *Corresponding author: <redacted:email> A.1 A.2 B.1 B.2 Figure 1. Examples of biopsy slides. (A.1-A.2) HE and IHC slides of a core needle biopsy with tissue fractures and bending. (B.1- B.2) slides of a forceps biopsy with inter-block displacement. and stain heterogeneity of WSIs, registration is often per- formed in a multi-stage process, starting with coarse align- ment at low magnification, followed by non-rigid refine- ment at higher resolutions. The methods typically rely on intensity-based optimization of similarity metrics (e.g. MI, NCC, NGF), or feature descriptors matching. Recent works combine both strategies in hybrid pipelines [11, 29], while others employ ne",
+      "authors": [
+        "Tianle Shen",
+        "Fang Yan",
+        "Xiaofan Zhang"
+      ],
+      "chunk_id": "paper:717881f54abb7bb73d2d9e0a9791e27799320c06dbecaace60da5536b016f04f:0",
+      "extraction_record_id": "paper:717881f54abb7bb73d2d9e0a9791e27799320c06dbecaace60da5536b016f04f",
+      "paper_title": "SAR2Net: Learning Spatially Anchored Representations for Retrieval-Guided Cross-Stain Alignment",
+      "quote": "Paper Title: SAR2Net: Learning Spatially Anchored Representations for Retrieval-Guided Cross-Stain Alignment SAR2Net: Learning Spatially Anchored Representations for Retrieval-Guided Cross-Stain Alignment Tianle Shen1 Fang Yan2 Xiaofan Zhang1* 1Shanghai Jiao Tong University 2Shanghai Artificial Intelligence Laboratory Abstract Achieving spatial alignment between whole-slide images (WSIs) across stains is essential for integrating morphology and molecular information, yet it remains challenging due to extreme resolution, tissue fragmentation, and large non- linear deformations. Conventional registration pipelines depend on global pre-alignment and spatial consistency, which often collapse und",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/717881f54abb7bb73d2d9e0a9791e27799320c06dbecaace60da5536b016f04f.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: D2Dewarp: Dual Dimensions Geometric Representation Learning Based Document Image Dewarping D2Dewarp: Dual Dimensions Geometric Representation Learning Based Document Image Dewarping Heng Li1, Xiangping Wu1*, Qingcai Chen1, 2* 1Harbin Institute of Technology Shenzhen, China 2PengCheng Laboratory, Shenzhen, China <redacted:email>, <redacted:email>, <redacted:email> Abstract Document image dewarping remains a challenging task in the deep learning era. While existing methods have improved by leveraging text line awareness, they typi- cally focus only on a single horizontal dimension. In this paper, we propose a fine-grained deformation percep- tion model that focuses onDualDimensions of document horizontal-vertical-lines to improve documentDewarping calledD2Dewarp. It can perceive distortion trends in dif- ferent directions across document details. To combine the horizontal and vertical granularity features, an effective fu- sion module based on X and Y coordinate is designed to facilitate interaction and constraint between the two dimen- sions for feature complementarity. Due to the lack of anno- tated line features in current public dewarping datasets, we also propose an automatic fine-grained annotation method using public document texture images and automatic ren- dering engine to build a new large-scale distortion train- ing dataset namedDocDewarpHV. On three public Chinese and English benchmarks, both quantitative and qualitative results show that our method achieves better rectification results compared with the state-of-the-art methods. The code and dataset are available athttps://github. com/xiaomore/D2Dewarp. 1. Introduction In recent years, the widespread usage of mobile electronic devices, such as smartphones and cameras, has led peo- ple to rely increasingly on capturing electronic documents through photography. However, issues such as device place- ment, lighting conditions, and paper deformation often re- sult in varying degrees of distortion in the captured doc- ument images. As a result, extracting useful information from these images becomes challenging, posing difficulties for tasks such as degraded image restoration [42, 50, 54], *Corresponding authors. Distorted3D CoordinateHorizontal LinesVertical Lines UV Map Figure 1. Visualization of our proposed datasetDocDewarpHV. The first column is the distorted document image with complex background.3D Coordinate: the position of each pixel of the distorted image in three-dimensional space.UV map: maps the 3D surface to the location of the 2D coordinate system texture map.Horizontal Lines: in addition to text lines, its also include the top and bottom boundaries of documents, tables, figures, and paragraphs.Vertical Lines: the left and right boundaries of the de- formed document area, tables, figures, and paragraphs. text content recognition [25, 39, 47], document understand- ing [8, 11, 20, 28, 55]. Consequently, the rectification of distorted document image",
+      "authors": [
+        "Heng Li",
+        "Xiangping Wu",
+        "Qingcai Chen"
+      ],
+      "chunk_id": "paper:5eea2b962c686364d6e913de80dff51fc91ae6af5fb9d710db74b8d268497b26:0",
+      "extraction_record_id": "paper:5eea2b962c686364d6e913de80dff51fc91ae6af5fb9d710db74b8d268497b26",
+      "paper_title": "D2Dewarp: Dual Dimensions Geometric Representation Learning Based Document Image Dewarping",
+      "quote": "Paper Title: D2Dewarp: Dual Dimensions Geometric Representation Learning Based Document Image Dewarping D2Dewarp: Dual Dimensions Geometric Representation Learning Based Document Image Dewarping Heng Li1, Xiangping Wu1*, Qingcai Chen1, 2* 1Harbin Institute of Technology Shenzhen, China 2PengCheng Laboratory, Shenzhen, China <redacted:email>, <redacted:email>, <redacted:email> Abstract Document image dewarping remains a challenging task in the deep learning era. While existing methods have improved by leveraging text line awareness, they typi- cally focus only on a single horizontal dimension. In this paper, we propose a fine-grained deformation percep- tion model that focuses",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/5eea2b962c686364d6e913de80dff51fc91ae6af5fb9d710db74b8d268497b26.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Zhikang Xu 1,2 Qianqian Xu 3,5,* Zitai Wang 3 Cong Hua 3,4 Sicong Li 1,2 Zhiyong Yang 4 Qingming Huang 4,3,* 1Institute of Information Engineering, Chinese Academy of Sciences 2School of Cyber Security, University of Chinese Academy of Sciences 3Institute of Computing Technology, Chinese Academy of Sciences 4School of Computer Science and Technology, University of Chinese Academy of Sciences 5Beijing Academy of Artificial Intelligence {xuzhikang, lisicong}@iie.ac.cn{xuqianqian, wangzitai, huacong23z}@ict.ac.cn {yangzhiyong21, qmhuang}@ucas.ac.cn Abstract Out-of-distribution (OOD) detection seeks to identify sam- ples from unknown classes, a critical capability for deploy- ing machine learning models in open-world scenarios. Re- cent research has demonstrated that Vision-Language Mod- els (VLMs) can effectively leverage their multi-modal rep- resentations for OOD detection. However, current meth- ods often incorporateintra-modaldistance during OOD detection, such as comparing negative texts with ID labels or comparing test images with image proxies. This de- sign paradigm creates an inherent inconsistency against theinter-modaldistance that CLIP-like VLMs are opti- mized for, potentially leading to suboptimal performance. To address this limitation, we propose InterNeg, a simple yet effective framework that systematically utilizes consis- tent inter-modal distance enhancement from textual and visual perspectives. From the textual perspective, we de- vise an inter-modal criterion for selecting negative texts. From the visual perspective, we dynamically identify high- confidence OOD images and invert them into the textual space, generating extra negative text embeddings guided by inter-modal distance. Extensive experiments across mul- tiple benchmarks demonstrate the superiority of our ap- proach. Notably, our InterNeg achieves state-of-the-art performance compared to existing works, with a 3.47% re- duction in FPR95 on the large-scale ImageNet benchmark and a 5.50% improvement in AUROC on the challenging Near-OOD benchmark. Code will be available at https: //github.com/ZhikangXu0112/InterNeg. *Corresponding authors 1. Introduction Most machine learning algorithms [25, 39, 40, 58, 72] are designed based on the closed-world assumption, where train- ing and testing datasets share the same label space. How- ever, in real-world applications, models inevitably encounter samples from unknown classes, which are referred to asout- of-distribution(OOD) data. In such scenarios, models often exhibit overconfidence, misclassifying OOD data into known classes [45], posing significant risks in high-stakes scenar- ios like risk content identification, autonomous driving, and medical diagnosis [4]. Consequently, OOD detection is cru- cial for building tr",
+      "authors": [
+        "Zhikang Xu",
+        "Qianqian Xu",
+        "Zitai Wang",
+        "Cong Hua",
+        "Sicong Li",
+        "Zhiyong Yang",
+        "Qingming Huang"
+      ],
+      "chunk_id": "paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+      "extraction_record_id": "paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a",
+      "paper_title": "Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs",
+      "quote": "Paper Title: Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Mind the Way You Select Negative Texts: Pursuing the Distance Consistency in OOD Detection with VLMs Zhikang Xu 1,2 Qianqian Xu 3,5,* Zitai Wang 3 Cong Hua 3,4 Sicong Li 1,2 Zhiyong Yang 4 Qingming Huang 4,3,* 1Institute of Information Engineering, Chinese Academy of Sciences 2School of Cyber Security, University of Chinese Academy of Sciences 3Institute of Computing Technology, Chinese Academy of Sciences 4School of Computer Science and Technology, University of Chinese Academy of Sciences 5Beijing Academy of Artificial Intelligence {xuzhikang, lisicong}@iie.ac.cn{xuqianqian, wa",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Prototype-Guided Concept Erasure in Diffusion Models Prototype-Guided Concept Erasure in Diffusion Models Yuze Cai1∗ Jiahao Lu2∗ Hongxiang Shi1 Yichao Zhou1 Hong Lu1† 1 Shanghai Key Laboratory of Intelligent Information Processing, College of Computer Science and Artificial Intelligence, Fudan University 2 National University of Singapore <redacted:email> <redacted:email> <redacted:email> ∗ Equal contribution † Corresponding author <redacted:path> SD v1.4 ESD Safree RECE AdaVD Ours SEXUAL an oil painting of woman in a bathtub painting by bouguereau... VAN GOGH ...in the style of Van Gogh, depicting a vase of sunflowers... SHOCKING ...a man with many bloody arms covering his entire body MONET ...a paint of Claude Monet , depicting a Japanese footbridge... Figure 1. We presentprototype-guided concept erasure, a training-free method which models a target concept through a set ofconcept prototypesthat summarize its diverse semantic modes in the embedding space. These prototypes serve as negative guidance signals during inference and enable effective removal of both broad and narrow concepts while preserving the overall generation quality. Sensitive content is masked for display. Content warning:This paper contains content that may be inappropriate or offensive, such as violence, sexually explicit content, and negative stereotypes and actions. Abstract Concept erasure is extensively utilized in image generation to prevent text-to-image models from generating undesired content. Existing methods can effectively erase narrow con- cepts that are specific and concrete, such as distinct intel- lectual properties (e.g. Pikachu) or recognizable characters (e.g. Elon Musk). However, their performance degrades on broad concepts such as “sexual” or “violent”, whose wide scope and multi-faceted nature make them difficult to erase reliably. To overcome this limitation, we exploit the model’s intrinsic embedding geometry to identify latent embeddings that encode a given concept. By clustering these embed- dings, we derive a set ofconcept prototypesthat summarize the model’s internal representations of the concept, and em- ploy them as negative conditioning signals during inference This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 16509 to achieve precise and reliable erasure. Extensive experi- ments across multiple benchmarks show that our approach achieves substantially more reliable removal of broad con- cepts while preserving overall image quality, marking a step towards safer and more controllable image generation. 1. Introduction Text-to-image (T2I) generation models [6, 15, 16, 33, 44, 49] have garnered significant attention for their capability to synthesize high-fidelity images from textual descriptio",
+      "authors": [
+        "Yuze Cai",
+        "Jiahao Lu",
+        "Hongxiang Shi",
+        "Yichao Zhou",
+        "Hong Lu"
+      ],
+      "chunk_id": "paper:8f5cf7a3a5eea0e1d9d968eda3c56569c51cffe82cea0681d647786a647e56ee:0",
+      "extraction_record_id": "paper:8f5cf7a3a5eea0e1d9d968eda3c56569c51cffe82cea0681d647786a647e56ee",
+      "paper_title": "Prototype-Guided Concept Erasure in Diffusion Models",
+      "quote": "Paper Title: Prototype-Guided Concept Erasure in Diffusion Models Prototype-Guided Concept Erasure in Diffusion Models Yuze Cai1∗ Jiahao Lu2∗ Hongxiang Shi1 Yichao Zhou1 Hong Lu1† 1 Shanghai Key Laboratory of Intelligent Information Processing, College of Computer Science and Artificial Intelligence, Fudan University 2 National University of Singapore <redacted:email> <redacted:email> <redacted:email> ∗ Equal contribution † Corresponding author <redacted:path> SD v1.4 ESD Safree RECE AdaVD Ours SEXUAL an oil painting of woman in a bathtub painting by bouguereau... VAN GOGH ...in the style of Van Gogh, depicting a vase of sunfl",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/8f5cf7a3a5eea0e1d9d968eda3c56569c51cffe82cea0681d647786a647e56ee.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Otil: Accelerating Diffusion Model Inference via Communication-Efficient Multi-GPU Parallelism Otil: Accelerating Diffusion Model Inference via Communication-Efficient Multi-GPU Parallelism Xin Li Zhejiang University China <redacted:email> Shujun Tian Hangzhou Hi-tech Innovation Group China <redacted:email> Tao Lu National University of Singapore Singapore <redacted:email> Han Bao∗ Zhejiang University China <redacted:email> Zonghui Wang∗ Zhejiang University China <redacted:email> Wenzhi Chen Zhejiang University China <redacted:email> Abstract Diffusion models (DMs) have recently achieved remarkable success across diverse modalities, including high-fidelity image and video synthesis. However, their inherent step sequential denoising process introduces substantial cumu- lative latency, which significantly degrades user experi- ence. While existing multi-GPU parallelization motheds can alleviate latency, they often incur prohibitive GPU- GPU communication overhead, offsetting much of the per- formance gain. We present Otil (Only Transmit Informa- tive Latents), a communication-efficient parallel framework for accelerating diffusion inference. Our key insight is that latent activations change only marginally between con- secutive denoising process. Leveraging this property, Otil identifies and synchronizes only the most informative la- tent sub-blocks and introduces a dynamic polling mecha- nism that periodically revisits all spatial regions, ensur- ing complete coverage without unnecessary communica- tion. The framework is fully plug-and-play and remains compatible with fast sample and architectural acceleration algorithms, without requiring any retraining or architec- tural modification. Otil reduces GPU–GPU communica- tion up to 87.5% compared with SOTA parallelism meth- ods, achieving1.8×speedup on two GPUs with Stable Diffusion v1.5 and2.6×on four GPUs with Stable Diffu- sion XL. When combined with few-step samplers and LoRA models, the acceleration further increases to2.46×–2.84× on 2 GPUs. These demonstrate the strong potential of Otil for scalable and efficient multi-GPU diffusion inference while preserving generation fidelity. Code is available at ∗Corresponding authors. https://github.com/uplaoli/OTIL-PROJECT. Figure 1. (a) Patch method broadcasts full activations, causing heavy communication. (b) Pipeline method exchanges full inter- mediate activations, limiting efficiency. (c) Otil sends only variant sub-blocks, minimizing communication. This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 38487 1. Introduction Diffusion models [13] have rapidly emerged as one of the most powerful generative paradigms in computer vision, demonstrating remarkable performance across a wide range of tasks including image synthesis [28, 32, 34, 35, 46, 51]",
+      "authors": [
+        "Xin Li",
+        "Shujun Tian",
+        "Tao Lu",
+        "Han Bao",
+        "Zonghui Wang",
+        "Wenzhi Chen"
+      ],
+      "chunk_id": "paper:069f4758546f63db2ff81d69ed351bcb4a438579eff178d3569cdf9a784c4de5:0",
+      "extraction_record_id": "paper:069f4758546f63db2ff81d69ed351bcb4a438579eff178d3569cdf9a784c4de5",
+      "paper_title": "Otil: Accelerating Diffusion Model Inference via Communication-Efficient Multi-GPU Parallelism",
+      "quote": "Paper Title: Otil: Accelerating Diffusion Model Inference via Communication-Efficient Multi-GPU Parallelism Otil: Accelerating Diffusion Model Inference via Communication-Efficient Multi-GPU Parallelism Xin Li Zhejiang University China <redacted:email> Shujun Tian Hangzhou Hi-tech Innovation Group China <redacted:email> Tao Lu National University of Singapore Singapore <redacted:email> Han Bao∗ Zhejiang University China <redacted:email> Zonghui Wang∗ Zhejiang University China <redacted:email> Wenzhi Chen Zhejiang University China <redacted:email> Abstract Diffusion models (DMs) have recently achieved remarkable success across diverse modalities, including high-fidelity image an",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/069f4758546f63db2ff81d69ed351bcb4a438579eff178d3569cdf9a784c4de5.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Vanast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision V anast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision Hyunsoo Cha Wonjung Woo Byungjun Kim Hanbyul Joo Seoul National University {243stephen, agnes2327, byungjun.kim, hbjoo }@snu.ac.kr https://hyunsoocha.github.io/vanast/ Human Virtual Try-On with Animation GarmentHuman Virtual Try-On with AnimationGarment Figure 1. Vanast. Given a human image and one or more garment images, our method generates virtual try-on with human image animation conditioned on a pose video while preserving identity. Abstract We present Vanast, a unified framework that generates garment-transferred human animation videos directly from a single human image, garment images, and a pose guidance video. Conventional two-stage pipelines treat image-based virtual try-on and pose-driven animation as separate pro- cesses, which often results in identity drift, garment distor- tion, and front–back inconsistency. Our model addresses these issues by performing the entire process in a single unified step to achieve coherent synthesis. To enable this set- ting, we construct large-scale triplet supervision. Our data generation pipeline includes generating identity-preserving human images in alternative outfits that differ from garment catalog images, capturing full upper and lower garment triplets to overcome the single-garment–posed video pair limitation, and assembling diverse in-the-wild triplets with- out requiring garment catalog images. We further introduce a Dual Module architecture for video diffusion transformers to stabilize training, preserve pretrained generative qual- ity, and improve garment accuracy, pose adherence, and identity preservation while supporting zero-shot garment interpolation. Together, these contributions allow Vanast to produce high-fidelity, identity-consistent animation across a wide range of garment types. 1. Introduction A fundamental question arises when aiming to generate a garment-transferred human animation video: how can one synthesize a realistic video of a person wearing a target garment given only a single human image, one or more gar- ment images, and a pose guidance video? A straightforward approach to building such a system with existing methods is to first apply an image-based virtual try-on model to a human image and garment images [5, 8, 9, 16], then animate the synthesized result using a pose-driven video generation model [13, 18, 27, 40]. While such a two-stage pipeline can produce plausible videos, it suffers from several inher- ent limitations. First, discrepancies between the training This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 3988 distributions of image try-on and video animation models cause identity drift, garment distor",
+      "authors": [
+        "Hyunsoo Cha",
+        "Wonjung Woo",
+        "Byungjun Kim",
+        "Hanbyul Joo"
+      ],
+      "chunk_id": "paper:fb62fe985ed81b47ed508705ceb296e0854ac006c328ee34a7d48fe909a72e1f:0",
+      "extraction_record_id": "paper:fb62fe985ed81b47ed508705ceb296e0854ac006c328ee34a7d48fe909a72e1f",
+      "paper_title": "Vanast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision",
+      "quote": "Paper Title: Vanast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision V anast: Virtual Try-On with Human Image Animation via Synthetic Triplet Supervision Hyunsoo Cha Wonjung Woo Byungjun Kim Hanbyul Joo Seoul National University {243stephen, agnes2327, byungjun.kim, hbjoo }@snu.ac.kr https://hyunsoocha.github.io/vanast/ Human Virtual Try-On with Animation GarmentHuman Virtual Try-On with AnimationGarment Figure 1. Vanast. Given a human image and one or more garment images, our method generates virtual try-on with human image animation conditioned on a pose video while preserving identity. Abstract We present Vanast, a unified framework that generates garment-trans",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/fb62fe985ed81b47ed508705ceb296e0854ac006c328ee34a7d48fe909a72e1f.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: 2ndMatch: Finetuning Pruned Diffusion Models via Second-Order Jacobian Matching 2ndMatch: Finetuning Pruned Diffusion Models via Second-Order Jacobian Matching Caleb Zheng University of Washington <redacted:email> Eli Shlizerman University of Washington <redacted:email> Figure 1. Examples of improvement in preserving fidelity and consistency of output images compared to baseline (BK-SDM) on pruning Stable Diffusion (SD) 1.4, Dense teacher, to 33%. Abstract Diffusion models achieve remarkable performance across diverse generative tasks in computer vision, but their high computational cost remains a major barrier to deployment. Model pruning offers a promising way to reduce inference cost and enable lightweight models. However, pruning leads to quality drop due to reduced capacity. A key limi- tation of existing pruning approaches is that pruned models are finetuned using the same objective as the dense model (denoising score matching). Since the dense model is ac- cessible during finetuning, it warrants a more effective ap- proach for knowledge transfer from the dense to the pruned model. Motivated by this, we propose2ndMatch(2ndM), a general-purpose finetuning framework that introduces a2nd-order Jacobian (J ⊤J)Matching loss inspired by Finite-Time Lyapunov Exponents.2ndMteaches the pruned model to mimic the sensitivity of the dense teacher, i.e., how to respond to small perturbations over time, through scal- able random projections. The framework is architecture- agnostic and applies to both U-Net- and Transformer- based diffusion models. Experiments on CIFAR-10, CelebA, LSUN, ImageNet, and MSCOCO demonstrate that2ndM reduces the performance gap between pruned and dense models, substantially improving output quality. This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 43385 Figure 2. Sketch illustration of the difference between pruned Baseline (orange) and our2ndM(purple). Both Baseline and 2ndM match the dense teacher (black) on training samples (green). While 2ndM constraints the expansion/contraction behavior of nearby points (red and blue), the Baseline does not have such constraints. Due to these, the Baseline accumulates drifts along the denoising trajectory, leading to deviations att=T. In contrast, 2ndM preserves stable, teacher-aligned trajectories, resulting in higher-fidelity generation. 1. Introduction Diffusion models have demonstrated success across a wide range of generative tasks [17, 23, 39, 43, 56, 60]. This suc- cess, however, comes at a significant computational cost: the sampling process typically involves hundreds of iter- ative denoising steps, each involving a full forward pass through a large backbone architecture such as U-Net [41] or Transformer [2, 40]. This computational burden presents a major challenge for real-time application",
+      "authors": [
+        "Caleb Zheng",
+        "Eli Shlizerman"
+      ],
+      "chunk_id": "paper:86ac91295bef6abb8c3107eb5faf63b3187f28528d076180fac7dcb1a74bd531:0",
+      "extraction_record_id": "paper:86ac91295bef6abb8c3107eb5faf63b3187f28528d076180fac7dcb1a74bd531",
+      "paper_title": "2ndMatch: Finetuning Pruned Diffusion Models via Second-Order Jacobian Matching",
+      "quote": "Paper Title: 2ndMatch: Finetuning Pruned Diffusion Models via Second-Order Jacobian Matching 2ndMatch: Finetuning Pruned Diffusion Models via Second-Order Jacobian Matching Caleb Zheng University of Washington <redacted:email> Eli Shlizerman University of Washington <redacted:email> Figure 1. Examples of improvement in preserving fidelity and consistency of output images compared to baseline (BK-SDM) on pruning Stable Diffusion (SD) 1.4, Dense teacher, to 33%. Abstract Diffusion models achieve remarkable performance across diverse generative tasks in computer vision, but their high computational cost remains a major barrier to deployment. Model pruning offers a promising way to reduce inference",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/86ac91295bef6abb8c3107eb5faf63b3187f28528d076180fac7dcb1a74bd531.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Taming Preference Mode Collapse via Directional Decoupling Alignment in Diffusion Reinforcement Learning Taming Preference Mode Collapse viaDirectionalDecouplingAlignment in Diffusion Reinforcement Learning Chubin Chen1,∗ Sujie Hu1,∗ Jiashu Zhu2,∗ Meiqi Wu2 Jintao Chen2 Yanxun Li2 Nisha Huang1 Chengyu Fang1 Jiahong Wu2,† Xiangxiang Chu2 Xiu Li1,† 1Tsinghua University 2AMAP, Alibaba Group ∗Equal contribution †Corresponding author ID CollapseID Diversity Preserved Style CollapseStyle Diversity Preserved Layout CollapseLayout Diversity PreservedTonal CollapseTonal Diversity Preserved D²-AlignBreaks the Trade-off DanceGRPO OursFlow-GRPO OursFlow-GRPO Ours OursDanceGRPO Homogeneous Style w/different promptDiverse Style w/ different prompt Homogeneous Layout w/different promptDiverse Layout w/ different prompt Homogeneous Tone w/ different promptDiverse Tone w/ different prompt Higher Preference Higher Diversity Eastern woman , with arched eyebrowsmiddle-aged,with a receding hairline young Middle Eastern woman oval facemiddle-aged White woman, big nose Similar ID w/ different prompt Diverse ID w/ different prompt Figure 1.D 2-Align breaks the trade-off between human preference and generative diversity, mitigating Preference Mode Collapse (PMC).The top-right plot shows that while baselines struggle with a trade-off—either achieving low diversity or low preference—D 2- Align, achieves a state of both higher diversity and higher human preference. The qualitative examples below illustrate this phenomenon. For the same set of varied prompts, baseline methods exhibit severe PMC, generating homogeneous outputs for identity, style, layout, and tone. D 2-Align successfully preserves diversity, generating distinct and high-quality images that align with each individual prompt. See Supp. for detail prompts. Abstract Recent studies have demonstrated significant progress in aligning text-to-image diffusion models with human prefer- ence via Reinforcement Learning from Human Feedback. However, while existing methods achieve high scores on automated reward metrics, they often lead toPreference Mode Collapse (PMC)—a specific form of reward hack- ing where models converge on narrow, high-scoring out- puts (e.g., images with monolithic styles or pervasive over- exposure), severely degrading generative diversity. In this work, we introduce and quantify this phenomenon, propos- ingDivGenBench, a novel benchmark designed to mea- sure the extent of PMC. We posit that this collapse is driven by over-optimization along the reward model’s inherent bi- ases. Building on this analysis, we proposeDirectional Decoupling Alignment (D2-Align), a novel framework that mitigates PMC by directionally correcting the reward sig- nal. Specifically, our method first learns a directional cor- rection within the reward model’s embedding space while This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to",
+      "authors": [
+        "Chubin Chen",
+        "Sujie Hu",
+        "Jiashu Zhu",
+        "Meiqi Wu",
+        "Jintao Chen",
+        "Yanxun Li",
+        "Nisha Huang",
+        "Chengyu Fang",
+        "Jiahong Wu",
+        "Xiangxiang Chu",
+        "Xiu Li"
+      ],
+      "chunk_id": "paper:58ead4ba13b9c41ccad2e6c171b161195185a291b3fa47d2d84fad1a3b04b999:0",
+      "extraction_record_id": "paper:58ead4ba13b9c41ccad2e6c171b161195185a291b3fa47d2d84fad1a3b04b999",
+      "paper_title": "Taming Preference Mode Collapse via Directional Decoupling Alignment in Diffusion Reinforcement Learning",
+      "quote": "Paper Title: Taming Preference Mode Collapse via Directional Decoupling Alignment in Diffusion Reinforcement Learning Taming Preference Mode Collapse viaDirectionalDecouplingAlignment in Diffusion Reinforcement Learning Chubin Chen1,∗ Sujie Hu1,∗ Jiashu Zhu2,∗ Meiqi Wu2 Jintao Chen2 Yanxun Li2 Nisha Huang1 Chengyu Fang1 Jiahong Wu2,† Xiangxiang Chu2 Xiu Li1,† 1Tsinghua University 2AMAP, Alibaba Group ∗Equal contribution †Corresponding author ID CollapseID Diversity Preserved Style CollapseStyle Diversity Preserved Layout CollapseLayout Diversity PreservedTonal CollapseTonal Diversity Preserved D²-AlignBreaks the Trade-off DanceGRPO OursFlow-GRPO OursFlow-GRPO Ours OursDanceGRPO Homogeneous S",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/58ead4ba13b9c41ccad2e6c171b161195185a291b3fa47d2d84fad1a3b04b999.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Diffusion Sampling Path Tells More: An Efficient Plug-and-Play Strategy for Sample Filtering Diffusion Sampling Path Tells More: An Efficient Plug-and-Play Strategy for Sample Filtering Sixian Wang1 Zhiwei Tang2 Tsung-Hui Chang1 1The Chinese University of Hong Kong, Shenzhen 2DAMO Academy, Alibaba Group <redacted:email> Figure 1. The qualitative comparison of filtering results demonstrates the effectiveness of our method in the text alignment of complex prompts. Prompt: ”A night sky with constellations forming the words ’Among the stars, we find our dreams and destiny’”. Low-ASD images (top row) exhibit completely missing strokes, while high-ASD samples (bottom row) ensure textual requirements. Abstract Diffusion models often exhibit inconsistent sample qual- ity due to stochastic variations inherent in their sam- pling trajectories. Although training-based fine-tuning and inference-time alignment techniques aim to improve sam- ple fidelity, they typically necessitate full denoising pro- cesses and external reward signals. This incurs substan- tial computational costs, hindering their broader applica- bility. In this work, we unveil an intriguing phenomenon: a previously unobserved yet exploitable link between sample quality and characteristics of the denoising trajectory dur- ing classifier-free guidance (CFG). Specifically, we iden- tify a strong correlation between high-density regions of the sample distribution and the Accumulated Score Differences (ASD)—the cumulative divergence between conditional and unconditional scores. Leveraging this insight, we introduce CFG-Rejection, an efficient, plug-and-play strategy that fil- ters low-quality samples at an early stage of the denoising process, crucially without requiring external reward sig- nals or model retraining. Importantly, our approach ne- cessitates no modifications to model architectures or sam- pling schedules and maintains full compatibility with ex- isting diffusion frameworks. We validate the effectiveness of CFG-Rejection in image generation through extensive experiments, demonstrating marked improvements on hu- man preference scores (HPSv2, PickScore) and challeng- ing benchmarks (GenEval, DPG-Bench). We anticipate that CFG-Rejection will offer significant advantages for diverse generative modalities beyond images, paving the way for more efficient and reliable high-quality sample generation. 1. Introduction Denoising diffusion models [13, 31, 33] have emerged as a powerful generative framework across modalities including image [6, 23, 25], video [39], and 3D generation [14, 36], This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 36030 leveraging iterative noise refinement through the reverse diffusion process [34] to model complex data distributions. Despite these remarkable per",
+      "authors": [
+        "Sixian Wang",
+        "Zhiwei Tang",
+        "Tsung-Hui Chang"
+      ],
+      "chunk_id": "paper:36aad2c94e5256fb1875376060f3168a1b30f65b78afa6fc3be2a616e5f6814b:0",
+      "extraction_record_id": "paper:36aad2c94e5256fb1875376060f3168a1b30f65b78afa6fc3be2a616e5f6814b",
+      "paper_title": "Diffusion Sampling Path Tells More: An Efficient Plug-and-Play Strategy for Sample Filtering",
+      "quote": "Paper Title: Diffusion Sampling Path Tells More: An Efficient Plug-and-Play Strategy for Sample Filtering Diffusion Sampling Path Tells More: An Efficient Plug-and-Play Strategy for Sample Filtering Sixian Wang1 Zhiwei Tang2 Tsung-Hui Chang1 1The Chinese University of Hong Kong, Shenzhen 2DAMO Academy, Alibaba Group <redacted:email> Figure 1. The qualitative comparison of filtering results demonstrates the effectiveness of our method in the text alignment of complex prompts. Prompt: ”A night sky with constellations forming the words ’Among the stars, we find our dreams and destiny’”. Low-ASD images (top row) exhibit completely missing strokes, while high-ASD samples (bottom row) e",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/36aad2c94e5256fb1875376060f3168a1b30f65b78afa6fc3be2a616e5f6814b.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Hierarchical Enhancement of Semantic Priors for Disentangled Text-Driven Motion Generation Hierarchical Enhancement of Semantic Priors for Disentangled Text-Driven Motion Generation Wenhan Lv1, Shaopan Wang3, Xiangyu Wu2, Tianchu Hang4, Zhongquan Jian5*, Qingqiang Wu1,2,6,7* 1School of Film, Xiamen University 2School of Informatics, Xiamen University 3The First Affiliated Hospital of Xiamen University, School of Medicine, Xiamen University 4Division of MHDDSUS, NC DHHS 5School of Computer and Data Science, Minjiang University 6Key Laboratory of Digital Protection and Intelligent Processing of Intangible Cultural Heritage of Fujian and Taiwan, Ministry of Culture and Tourism, Xiamen University 7Institute of Artificial Intelligence, Xiamen University Abstract Text-to-motion generation aims to synthesize realistic and semantically aligned 3D human motions from natural lan- guage descriptions. Existing diffusion-based methods of- ten rely on isotropic latent priors and shallow cross-modal supervision, which lead to semantic entanglement, limited controllability, and poor interpretability. We propose HESP , a unified diffusion framework that hierarchically enhances semantic priors for disentangled text-driven motion gener- ation. At its core, HESP introduces an Adaptive Gaussian Variational Autoencoder (AG-VAE) that structures the la- tent motion manifold into multiple semantically coherent submanifolds, enabling interpretable and controllable mo- tion representations. To further bridge linguistic and kine- matic semantics, we design a Dynamic Cross-Modal Mem- ory (DCMM) module for adaptive semantic fusion and a Hierarchical Cross-Modal Attention (HCA) mechanism to capture multi-level text–motion correspondences. Exten- sive experiments on HumanML3D and KIT-ML demonstrate that HESP consistently outperforms state-of-the-art base- lines such as SALAD, MoMask, and MDM, achieving im- provement while maintaining higher diversity and physical plausibility. Moreover, the structured latent space of HESP provides interpretable clusters that reveal clear semantic boundaries among different motion categories. 1. Introduction Across animation, virtual-human interaction, film special effects, and intelligent robotics, 3D human motion gener- ation offers vast application potential. With the emergence of large multimodal models [7, 29, 30] and cross-modal dif- *Corresponding Authors. fusion frameworks, text-conditioned motion generation has made notable progress in producing visually plausible se- quences. However, achieving fine-grained semantic con- sistency and controllable motion synthesis remains a major challenge [1, 2, 5, 6, 11, 12, 15, 36, 37, 43, 44]. Recent diffusion-based [32] approaches [11, 37, 43, 44] such as MDM [38], MoMask [13], and SALAD [16] primarily rely on isotropic Gaussian priors and frame-level cross-modal supervision. These assumptions often lead to semantic en- tanglement in the latent space [42, 49], where motions with distin",
+      "authors": [
+        "Wenhan Lv",
+        "Shaopan Wang",
+        "Xiangyu Wu",
+        "Tianchu Hang",
+        "Zhongquan Jian",
+        "Qingqiang Wu"
+      ],
+      "chunk_id": "paper:fe0fff46f94245dd6a38aae09e38faede6821e00e769363ce126b54045848d03:0",
+      "extraction_record_id": "paper:fe0fff46f94245dd6a38aae09e38faede6821e00e769363ce126b54045848d03",
+      "paper_title": "Hierarchical Enhancement of Semantic Priors for Disentangled Text-Driven Motion Generation",
+      "quote": "Paper Title: Hierarchical Enhancement of Semantic Priors for Disentangled Text-Driven Motion Generation Hierarchical Enhancement of Semantic Priors for Disentangled Text-Driven Motion Generation Wenhan Lv1, Shaopan Wang3, Xiangyu Wu2, Tianchu Hang4, Zhongquan Jian5*, Qingqiang Wu1,2,6,7* 1School of Film, Xiamen University 2School of Informatics, Xiamen University 3The First Affiliated Hospital of Xiamen University, School of Medicine, Xiamen University 4Division of MHDDSUS, NC DHHS 5School of Computer and Data Science, Minjiang University 6Key Laboratory of Digital Protection and Intelligent Processing of Intangible Cultural Heritage of Fujian and Taiwan, Ministry of Culture and Tourism, Xia",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/fe0fff46f94245dd6a38aae09e38faede6821e00e769363ce126b54045848d03.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration Venue: CVPR 2026 Findings LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration Wentao Ruan1, Xinhui Li1*, Zhan Cheng1, Cunhang Fan1, Libao Tian2, Zhao Lv1 1School of Computer Science and Technology, Anhui University 2College of Liberal Arts, Anhui University Abstract Ancient Chinese characters hold profound cultural and scholarly value, yet their images often suffer from erosion, abrasion, fractures, and noise due to aging, resulting in blurred strokes and missing edges. While deep learning- based image restoration has advanced significantly, the complex structures and unique configurations of ancient characters present distinct challenges. Specifically, the deep entanglement between noise and fine strokes makes it challenging to strike a balance between denoising and preserving subtle stroke details. Precisely separating these components remains a critical challenge, as conventional methods struggle to disentangle them effectively. To ad- dress these issues, we propose LWTformer, a novel architec- ture integrating learnable 2D Discrete Wavelet Transform (2D-DWT) for ancient character image restoration. Our key contribution lies in a learnable wavelet downsampling module (WaveDown), which precisely separates ancient character images into low-frequency approximate compo- nents that preserve overall character structures and high- frequency detail components that capture distinctive stroke features. Additionally, we introduce Spatial-Enhanced At- tention (SEA) and Wavelet-Aware Convolutional Gated At- tention (WACGA) to better capture fine strokes and dam- aged edges. Experiments on Oracle Bone Inscriptions and Warring States Bamboo Slips datasets show that LWT- former outperforms state-of-the-art methods both qualita- tively and quantitatively, providing a technical approach more aligned with the glyph structures for ancient Chinese character image restoration. Our code is publicly available athttps://github.com/INWLY/LWTformer. 1. Introduction Ancient Chinese characters are crucial carriers of Chi- nese civilization. However, due to their antiquity, their carriers often suffer severe degradation—including oracle *Corresponding author: <redacted:email> Input Fixed Algorithm Restored Character Skeleton Initial Predict Random Noise Sampled Correction ya yd yv yh 2D-DWT (a) Skeleton-based (b) Diffusion-based (c) Ours 2D-DWT-based Figure 1. Comparison of ancient character restoration pipelines: (a) Skeleton-based method using a fixed algorithm; (b) Diffusion- based method with noise injection and correction; (c) Our 2D- DWT-based method. Here,yarepresents low-frequency compo- nents for overall structure, whileyv,yh, andydare high-frequency components for stroke details. bone wear and fractures, bamboo slip mildew and damage, and carrier texture noise. Such degradation blurs slender",
+      "authors": [
+        "Wentao Ruan",
+        "Xinhui Li",
+        "Zhan Cheng",
+        "Cunhang Fan",
+        "Libao Tian",
+        "Zhao Lv"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_0cb0a7fdf685673c6155:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_0cb0a7fdf685673c6155",
+      "paper_title": "LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration",
+      "quote": "Paper Title: LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration Venue: CVPR 2026 Findings LWTformer: A Detail-Aware, Learnable Wavelet-Transformer for Ancient Chinese Character Image Restoration Wentao Ruan1, Xinhui Li1*, Zhan Cheng1, Cunhang Fan1, Libao Tian2, Zhao Lv1 1School of Computer Science and Technology, Anhui University 2College of Liberal Arts, Anhui University Abstract Ancient Chinese characters hold profound cultural and scholarly value, yet their images often suffer from erosion, abrasion, fractures, and noise due to aging, resulting in blurred strokes and missing edges. While deep learning- based image restoration has advan",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_0cb0a7fdf685673c6155.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Leveraging Multispectral Sensors for Color Correction in Mobile Cameras Leveraging Multispectral Sensors for Color Correction in Mobile Cameras Luca Cogo1 Marco Buzzelli1 Simone Bianco1 Javier Vazquez-Corral2,3 Raimondo Schettini1 1 University of Milano-Bicocca 2 Computer Vision Center 3 Universitat Aut`onoma de Barcelona {luca.cogo, marco.buzzelli, simone.bianco, raimondo.schettini}@unimib.it <redacted:email> Abstract Recent advances in snapshot multispectral (MS) imag- ing have enabled compact, low-cost spectral sensors for consumer and mobile devices. By capturing richer spectral information than conventional RGB sensors, these systems can enhance key imaging tasks, including color correction. However, most existing methods treat the color correction pipeline in separate stages, often discarding MS data early in the process. We propose a unified, learning-based frame- work that performs end-to-end color correction and jointly leverages data from a high-resolution RGB sensor and an auxiliary low-resolution MS sensor. Our approach inte- grates the full pipeline within a single model, producing co- herent and color-accurate outputs. We demonstrate the flex- ibility and generality of our framework by refactoring two different state-of-the-art image-to-image architectures. To support training and evaluation, we construct a dedicated dataset by aggregating and repurposing publicly available spectral datasets, rendering under multiple RGB camera sensitivities. Extensive experiments show that our approach improves color accuracy and stability, reducing error by up to 50% compared to RGB-only and MS-driven base- lines. Code, models and dataset available at:https:// lucacogo.github.io/Mobile-Spectral-CC/. 1. Introduction Color correction is a fundamental component of cam- era imaging pipelines, responsible for transforming raw sensor measurements into perceptually accurate, device- independent color representations within standard color spaces such as CIE XYZ [40] or ProPhoto RGB [28], typ- ically under a canonical illuminant (e.g., D65). This task is particularly challenging in consumer digital photography applications, where a wide variety of lighting conditions must be handled robustly. Traditional color correction pipelines rely on high- resolution RGB sensors and implement the process as a sequence of modular stages, namely automatic white bal- ancing (AWB) and color space transformation (CST). AWB MS Sensor RGB Sensor Color Corr ection Model Scene r aw RGB Image Multispectr al Image Camer a Module Corr ect ed XYZ Image Illumination Classic Corr ection Pr oposed Corr ection G T Figure 1.Top: Overview of the proposed color correction frame- work. A high-resolution RGB sensor is paired with a low- resolution multispectral sensor within a camera module. The two inputs are fused by a unified model that jointly performs illumi- nant estimation, illuminant discounting, and color correction to produce a color-accurate output.Bottom:",
+      "authors": [
+        "Luca Cogo",
+        "Marco Buzzelli",
+        "Simone Bianco",
+        "Javier Vazquez-Corral",
+        "Raimondo Schettini"
+      ],
+      "chunk_id": "paper:062f15ab2718f603c3b9d06cb97560fe077cd0b04e6a20a1f2d7a82d6fb6eafd:0",
+      "extraction_record_id": "paper:062f15ab2718f603c3b9d06cb97560fe077cd0b04e6a20a1f2d7a82d6fb6eafd",
+      "paper_title": "Leveraging Multispectral Sensors for Color Correction in Mobile Cameras",
+      "quote": "Paper Title: Leveraging Multispectral Sensors for Color Correction in Mobile Cameras Leveraging Multispectral Sensors for Color Correction in Mobile Cameras Luca Cogo1 Marco Buzzelli1 Simone Bianco1 Javier Vazquez-Corral2,3 Raimondo Schettini1 1 University of Milano-Bicocca 2 Computer Vision Center 3 Universitat Aut`onoma de Barcelona {luca.cogo, marco.buzzelli, simone.bianco, raimondo.schettini}@unimib.it <redacted:email> Abstract Recent advances in snapshot multispectral (MS) imag- ing have enabled compact, low-cost spectral sensors for consumer and mobile devices. By capturing richer spectral information than conventional RGB sensors, these systems can enhance key imaging tasks,",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/062f15ab2718f603c3b9d06cb97560fe077cd0b04e6a20a1f2d7a82d6fb6eafd.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Physics-Guided Multistep Deformation Reversal for Ancient Bamboo Slip Restoration Physics-Guided Multistep Deformation Reversal for Ancient Bamboo Slip Restoration Qianqian Tang1* Jinchi Zhu1* Xiaolu Zhou1 Yongchao Xu1,2† 1Institute of Artificial Intelligence, School of Computer Science, Wuhan University, China 2Intelligent Computing Laboratory for Cultural Heritage, Wuhan University, China {qianqian.tang, jinchi.zhu, xiaolu.zhou, yongchao.xu}@whu.edu.cn Abstract Bamboo slips are essential media for recording ancient East Asian civilizations, but excavated slips often suffer severe deformation due to dehydration and stress effects, creat- ing substantial challenges for restoration. Traditional man- ual restoration is time-consuming and risks damage, while existing generative models struggle with the complex non- linear deformations in bamboo materials. We propose a novel framework for inverse restoration of deformed bam- boo slips that provides a progressive physical deforma- tion modeling with stepwise inverse displacement predic- tion. Our approach establishes a computable mathemati- cal model of deformation based on wood fiber microstruc- ture and stress-diffusion coupling effects, enabling the for- ward process to simulate physically plausible deformation trajectories as a deterministic, physics-driven progressive evolution. The inverse process transforms from predict- ing abstract noise to learning physically meaningful inverse displacement fields that progressively restore deformations. Experimental results show substantial gains in restora- tion fidelity while preserving delicate textual features, en- abling the reliable correction of complex non-linear defor- mations that defeat traditional techniques. By integrating physical insights into bamboo material behavior with pro- gressive restoration modeling, this work establishes a new paradigm for digital archaeological restoration—one that holds significant potential to transform how deformed cul- tural relics are reconstructed and studied. Code is available at https://github.com/VillanelleQQ/PGDR-BambooSlips 1. Introduction Bamboo slips are crucial media for recording ancient East Asian civilizations [56], offering invaluable archaeologi- cal insights into historical societies. Predominantly dat- *Equal contribution. †Corresponding author. Initial State Displacement Vectors Final State Boundary Comparison Random Transformation Physics-Constrained Transformation Figure 1. Visualization of the physical deformation process. (a) Initial state with control points. (b) Computed displacement vec- tors. (c) Final state after physical deformation. (d) Boundary com- parison before and after deformation. ing from 500 BCE to 300 CE, these artifacts have pre- served philosophical texts, legal codes, medical knowledge, and records of daily social practices for over two millen- nia [34, 60, 66]. The natural durability of bamboo has en- abled these inscribed texts to survive millennia undergr",
+      "authors": [
+        "Qianqian Tang",
+        "Jinchi Zhu",
+        "Xiaolu Zhou",
+        "Yongchao Xu"
+      ],
+      "chunk_id": "paper:4c42d872cc08f959b0d8fadc526f52e8b7375f1d2488c8dc90285232020809d1:0",
+      "extraction_record_id": "paper:4c42d872cc08f959b0d8fadc526f52e8b7375f1d2488c8dc90285232020809d1",
+      "paper_title": "Physics-Guided Multistep Deformation Reversal for Ancient Bamboo Slip Restoration",
+      "quote": "Paper Title: Physics-Guided Multistep Deformation Reversal for Ancient Bamboo Slip Restoration Physics-Guided Multistep Deformation Reversal for Ancient Bamboo Slip Restoration Qianqian Tang1* Jinchi Zhu1* Xiaolu Zhou1 Yongchao Xu1,2† 1Institute of Artificial Intelligence, School of Computer Science, Wuhan University, China 2Intelligent Computing Laboratory for Cultural Heritage, Wuhan University, China {qianqian.tang, jinchi.zhu, xiaolu.zhou, yongchao.xu}@whu.edu.cn Abstract Bamboo slips are essential media for recording ancient East Asian civilizations, but excavated slips often suffer severe deformation due to dehydration and stress effects, creat- ing substantial challenges for restorati",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/4c42d872cc08f959b0d8fadc526f52e8b7375f1d2488c8dc90285232020809d1.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: NeAR: Coupled Neural Asset-Renderer Stack This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 29834 Ours Trellis GTInput ImageLight Condition HY3D-2.1 2527293133Forward Rendering Diff. RendererOurs2223242526Reconstruction DiLightNetOurs 2121.52222.523Relighting Diff. RendererOurs2121.52222.52323.524Novel View Hy3D-2.1Ours Ours wo/Neural Render+ 4.4 dB+ 1.23 dB + 0.48 dB+ 0.68 dB Metric (PSNR) Figure 2.Comparison of NeAR and Decoupled Paradigms. Left: Visual results under target illumination. Cols. 3–5 are rendered via Blender to evaluate asset quality. Insets (right of cols. 4&5) display PBR maps (top-down: Base Color, Metallic, Roughness). Baselines suffer from baked-in lighting (Trellis) or material ambiguity (HY3D-2.1). Notably, HY3D-2.1 wrongly assigns high metallic values to the bread (see Metallic map, Row 1) and exhibits inconsistent highlights on the robot (Row 3). While our intermediate PBR decomposition (col. 5) corrects materials, it struggles with complex effects like transparency (Helmet, Row 2) under standard rendering. Our full Neural Renderer (col. 6) resolves this, yielding photorealistic results closest to GT. Right: Quantitative results on the Glossy Synthetic dataset. NeAR achieves the highest PSNR across all four tasks, demonstrating the superiority of our coupled stack. Recent advances in neural graphics [3, 6, 16, 20, 28, 44, 45, 48, 52, 54, 55, 63] address these limitations from two com- plementary directions:neural asset authoringuses genera- tive models [3, 5, 6, 20, 44, 45, 48, 55, 63] to synthesize full 3D assets for traditional pipelines, reducing manual effort, whileneural renderersmap these assets—often converted into intermediate representations such as depth, normals, or shading buffers—directly to images [23, 52, 54], providing a data-driven alternative to analytic rendering and enabling more robust inverse inference. Fig. 1 shows a comparison between our method and previous single-image relighting frameworks. Despite recent progress in generating 3D assets with PBR materials [3, 5, 6, 20, 44, 45, 48, 55, 63], a fundamen- tal limitation remains: asset generation and neural rendering are typically developed in isolation, with assets created as- suming a fixed renderer and renderers trained on static asset distributions. This separation becomes problematic when errors in asset decomposition—such as misidentified albedo or incorrect normal maps—propagate through the rendering pipeline. Because rendering is a nonlinear process, small er- rors in asset decomposition compound into visible artifacts like baked-in shadows or lighting inconsistencies. Fig. 2 demonstrates this issue: existing methods rendered with tra- ditional physically-based renderers (e.g., Blender) exhibit lighting artifacts and fail to achieve faithful relighti",
+      "authors": [
+        "Hong Li",
+        "Chongjie Ye",
+        "Houyuan Chen",
+        "Weiqing Xiao",
+        "Ziyang Yan",
+        "Lixing Xiao",
+        "Zhaoxi Chen",
+        "Jianfeng Xiang",
+        "Shaocong Xu",
+        "Xuhui Liu",
+        "Yikai Wang",
+        "Baochang Zhang"
+      ],
+      "chunk_id": "paper:6db8fe39be75fcac2858e6a5261beaeafaff5fec10fe5a4d625250c6644ec5d9:1",
+      "extraction_record_id": "paper:6db8fe39be75fcac2858e6a5261beaeafaff5fec10fe5a4d625250c6644ec5d9",
+      "paper_title": "NeAR: Coupled Neural Asset-Renderer Stack",
+      "quote": "Paper Title: NeAR: Coupled Neural Asset-Renderer Stack This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 29834 Ours Trellis GTInput ImageLight Condition HY3D-2.1 2527293133Forward Rendering Diff. RendererOurs2223242526Reconstruction DiLightNetOurs 2121.52222.523Relighting Diff. RendererOurs2121.52222.52323.524Novel View Hy3D-2.1Ours Ours wo/Neural Render+ 4.4 dB+ 1.23 dB + 0.48 dB+ 0.68 dB Metric (PSNR) Figure 2.Comparison of NeAR and Decoupled Paradigms. Left: Visual results under target illumination. Cols. 3–5",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/6db8fe39be75fcac2858e6a5261beaeafaff5fec10fe5a4d625250c6644ec5d9.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems KLIP: localized distribution shift detection via KL-divergence with diffusion priors in Inverse Problems Alireza Kheirandish* Jihoon Hong* Sara Fridovich-Keil Georgia Institute of Technology School of Electrical and Computer Engineering {akheirandish3, jhong392, sfk}@gatech.edu Abstract Diffusion models have shown promising performance as data-driven priors for computational imaging, as well as some capacity to detect out-of-distribution (OOD) images. However, existing approaches to OOD detection often re- quire some knowledge of the shifted distribution, fail to de- tect subtle or localized distribution shifts, and operate on full images, rather than the indirect measurements avail- able in inverse problems. We propose an OOD detection metric based on the Kullback-Leibler divergence between the diffusion prior and the posterior distribution, that (i) does not require any calibration data or knowledge of the shifted distribution, and (ii) can detect whole images as OOD as well as localize OOD patches within an image. Experimentally, we show that this metric can detect sub- tle yet semantically meaningful distribution shifts, such as the shift from healthy liver CT scans to those with tumors, and generalizes across different types of diffusion models, datasets, and inverse problems. Our code can be found at https://github.com/voilalab/KLIP. 1. Introduction Distribution shift detection is a foundational problem in ma- chine learning and computational imaging, especially when models are to be deployed in an open world. In many ap- plications, the distribution shifts that are most important to catch are also some of the most difficult to detect, often in- volving subtle or localized changes in an image. In medical imaging, for example, out-of-distribution (OOD) features may consist of small lesions, tumors, or tears that are es- sential to the diagnostic value of the image. We propose to use diffusion models trained on in-distribution (ID) images to simultaneously perform underdetermined image recon- struction and detection of spatially localized OOD features. Many approaches have been proposed for OOD detec- tion using diffusion models. The most statistically rigor- *Equal contribution. Order of names was decided by a coin toss. Figure 1. KLIP (middle row) is able to identify the precise loca- tions of local distribution shifts from diffusion model samples ac- quired through posterior sampling in an inverse problem (here, un- derdetermined CT and Gaussian deblurring). The diffusion model is trained on only ID images (healthy CT scans and celebrity faces), and KLIP has no access to other OOD examples. ous OOD detection metrics are often based on conformal prediction [3, 4, 20], but these require access to a calibra- tion dataset of OOD images, which is impossible to ac- quire for the long tail of rare abnormalities that appear in open",
+      "authors": [
+        "Alireza Kheirandish",
+        "Jihoon Hong",
+        "Sara Fridovich-Keil"
+      ],
+      "chunk_id": "paper:6e08f85a27c145e66a4e0a16f5850015d499144c8223ed97deec33e0809ec517:0",
+      "extraction_record_id": "paper:6e08f85a27c145e66a4e0a16f5850015d499144c8223ed97deec33e0809ec517",
+      "paper_title": "KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems",
+      "quote": "Paper Title: KLIP: Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors in Inverse Problems KLIP: localized distribution shift detection via KL-divergence with diffusion priors in Inverse Problems Alireza Kheirandish* Jihoon Hong* Sara Fridovich-Keil Georgia Institute of Technology School of Electrical and Computer Engineering {akheirandish3, jhong392, sfk}@gatech.edu Abstract Diffusion models have shown promising performance as data-driven priors for computational imaging, as well as some capacity to detect out-of-distribution (OOD) images. However, existing approaches to OOD detection often re- quire some knowledge of the shifted distribution, fail to de- tect sub",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/6e08f85a27c145e66a4e0a16f5850015d499144c8223ed97deec33e0809ec517.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: UARE: A Unified Vision-Language Model for Image Quality Assessment, Restoration, and Enhancement UARE: A Unified Vision-Language Model for Image Quality Assessment, Restoration, and Enhancement Weiqi Li1, Xuanyu Zhang1,2, Bin Chen1,2, Jingfen Xie2, Yan Wang2, Kexin Zhang2, Junlin Li2, Li Zhang2, Jian Zhang1†, Shijie Zhao2♦† 1School of Electronic and Computer Engineering, Peking University, 2ByteDance Inc. Image A Image B Ref Image When comparing the two enhanced outputs to the reference image, key aspects such as clarity, detail, noise reduction, and sharpness are considered. Image A: Slightly clearer than the reference but lacks fine details. Some textures are visible, though noise and softness are present, reducing overall sharpness. Image B: Sharper and more detailed than Image A. Textures on rocks and grass are clearer, noise is lower, and the image retains fine details with balanced sharpness. Conclusion: Image B provides a clearer, more detailed, and cleaner enhancement than Image A, achieving higher visual quality overall. The image appears to have good contrast and color saturation. However, there seems to be some pixelation or slight blurring around the edges of the bird and cactus, which might slightly reduce the sharpness. The composition is clear, but the image does not appear to be overexposed or underexposed. The quality score of this image is 3.575. The user wants the image to be enhanced to improve its clarity and detail. The current observation is that the image is very blurry and lacks fine detail, making it difficult to discern specific features of the structure. The image appears to be of a tower with a dome, but the lack of focus and detail makes it hard to see the finer architectural elements. To address this, I would apply a combination of sharpening and noise reduction to enhance the image's clarity and detail. Additionally, a slight increase in contrast and color correction could improve the overall visibility and vibrancy of the image. The image would be clearer and more detailed. Image Comparison Image Scoring Image Dehazing Low-Light Enhancement Text Super-Resolution Image Super-Resolution The goal is to enhance the input image and improve its quality. First, briefly analyze the image quality and the enhancement target; then outline a processing plan. Finally, apply it and return only the enhanced image. User Input Reason-then-Restore Image Quality Assessment Image Restoration and Enhancement Assessment-Guided Restoration/Enhancement Figure 1.Showcase of UARE.It supports image quality assessment (image scoring and comparison), image restoration/enhancement (super-resolution, dehazing, and low-light enhancement, etc.), and assessment-guided restoration and enhancement inone unified model. Abstract Image quality assessment (IQA) and image restoration are fundamental problems in low-level vision. Although IQA and restoration are closely connected conceptually, most existing work treats them in isolation. Rece",
+      "authors": [
+        "Weiqi Li",
+        "Xuanyu Zhang",
+        "Bin Chen",
+        "Jingfen Xie",
+        "Yan Wang",
+        "Kexin Zhang",
+        "Junlin Li",
+        "Li zhang",
+        "Jian Zhang",
+        "Shijie Zhao"
+      ],
+      "chunk_id": "paper:80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e:0",
+      "extraction_record_id": "paper:80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e",
+      "paper_title": "UARE: A Unified Vision-Language Model for Image Quality Assessment, Restoration, and Enhancement",
+      "quote": "Paper Title: UARE: A Unified Vision-Language Model for Image Quality Assessment, Restoration, and Enhancement UARE: A Unified Vision-Language Model for Image Quality Assessment, Restoration, and Enhancement Weiqi Li1, Xuanyu Zhang1,2, Bin Chen1,2, Jingfen Xie2, Yan Wang2, Kexin Zhang2, Junlin Li2, Li Zhang2, Jian Zhang1†, Shijie Zhao2♦† 1School of Electronic and Computer Engineering, Peking University, 2ByteDance Inc. Image A Image B Ref Image When comparing the two enhanced outputs to the reference image, key aspects such as clarity, detail, noise reduction, and sharpness are considered. Image A: Slightly clearer than the reference but lacks fine details. Some textures are visible, though n",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: PhotoFramer: Multi-modal Image Composition Instruction priors accessible to everyday users. 1. Introduction Modern mobile cameras have become increasingly power- ful [8, 20, 39, 52]. Equipped with these cameras, the users could capture high-resolution, noise-free, and well-exposed photos. However, many casual users still struggle to cap- ture visually pleasing photos. As shown in the top images of Fig. 1, these photos appear visually unappealing due to their poor composition. For instance, in Fig. 1e, the sea hori- zon is tilted relative to the image border, and the foreground This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 10197 rocks dominate the frame excessively. Therefore, providing amateur photographers with composition guidance during photo capturing is of great importance [ 13, 31, 73]. Casual users can be guided more effectively through a combination of textual and visual instructions. Consider a captured farm scene in Fig. 1a, textual instruction “elimi- nates the fence posts and grass” provides concrete and ac- tionable operations, along with detailed reasons ( e.g., “cre- ating a cleaner and more balanced visual ﬂow”). Mean- while, in the bottom of Fig. 1a, the well-composed example photo capturing the same farm scene is intuitive and easy to follow, consistent with prior ﬁndings [ 13, 76]. To leverage the strengths of both modalities, we intro- duce PhotoFramer, a multi-modal image composition in- struction framework that provides detailed textual guidance paired with corresponding visual example photos. To build this composition instruction model, we design a hierarchical set of tasks inspired by how humans take pho- tos. Humans typically ﬁrst determine a suitable position and angle ( i.e., vantage point), choose an appropriate fo- cal length, and then ﬁnetune subject placement and align- ment [14, 26]. Accordingly, PhotoFramer consists of three sub-tasks: view-change (Fig. 1c), zoom-in (Fig. 1b), and shift (Fig. 1a) tasks. In addition, when the user does not specify a task type (as in Fig. 1de), PhotoFramer automat- ically determines suitable operations. We show that the model does not merely select one task type, but adaptively fuses multiple operations to achieve better composition. Under this task formulation, we construct a comprehen- sive multi-modal dataset containing “poor image, good im- age, text guidance” triplets. For the shift and zoom-in sub-tasks, we sample image pairs from existing cropping datasets [ 6, 58, 65, 66, 72]. For the view-change sub-task, we ﬁrst sample image pairs with different viewpoints from multi-view datasets [34], and then train a degradation model that converts well-composed photos into compositionally degraded ones. We then apply this model to expert-taken photos [ 10] to synthesize view-change examples",
+      "authors": [
+        "Zhiyuan You",
+        "Ke Wang",
+        "He Zhang",
+        "Xin Cai",
+        "Jinjin Gu",
+        "Tianfan Xue",
+        "Chao Dong",
+        "Zhoutong Zhang"
+      ],
+      "chunk_id": "paper:c8729545987f0caf12997ba7262e6964a2a72f2ee7979160e34feccbea026a6d:1",
+      "extraction_record_id": "paper:c8729545987f0caf12997ba7262e6964a2a72f2ee7979160e34feccbea026a6d",
+      "paper_title": "PhotoFramer: Multi-modal Image Composition Instruction",
+      "quote": "Paper Title: PhotoFramer: Multi-modal Image Composition Instruction priors accessible to everyday users. 1. Introduction Modern mobile cameras have become increasingly power- ful [8, 20, 39, 52]. Equipped with these cameras, the users could capture high-resolution, noise-free, and well-exposed photos. However, many casual users still struggle to cap- ture visually pleasing photos. As shown in the top images of Fig. 1, these photos appear visually unappealing due to their poor composition. For instance, in Fig. 1e, the sea hori- zon is tilted relative to the image border, and the foreground This CVPR paper is the Open Access version, provided by the Computer Vision Foundation. Except for this",
+      "source_artifact_path": "storage/download-corpus/artifacts/paper_pdf/c8729545987f0caf12997ba7262e6964a2a72f2ee7979160e34feccbea026a6d.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: Decoupled Scale-wise Autoregressive Modeling for Visual Generation Venue: CVPR 2026 Findings Decoupled Scale-wise Autoregressive Modeling for Visual Generation Sucheng Ren1, Yaodong Yu 2, Nataniel Ruiz 3, Feng Wang 1, Cihang Xie 4 1 Johns Hopkins University 2 University of California, Berkeley 3 Google 4 UC Santa Cruz Figure 1.Generated 512×512 and 256×256 samples from our M-V AR trained on ImageNet. Abstract There exists recent work in computer vision, named VAR, that proposes a new autoregressive paradigm for image generation. Diverging from the vanilla next-token predic- tion, VAR structurally reformulates the image generation into a coarse to fine next-scale prediction. In this paper, we show that this scale-wise autoregressive framework can be effectively decoupled into intra-scale modeling, which captures local spatial dependencies within each scale, and inter-scale modeling, which models cross-scale relation- ships progressively from coarse-to-fine scales. This de- coupling structure allows to rebuild VAR in a more com- putationally efficient manner. Specifically, for intra-scale modeling — crucial for generating high-fidelity images — we retain the original bidirectional self-attention design to ensure comprehensive modeling; for inter-scale modeling, which semantically connects different scales but is com- putationally intensive, we apply linear-complexity mecha- nisms like Mamba to substantially reduce computational overhead. We term this new framework M-VAR. Extensive experiments demonstrate that our method outperforms ex- isting models in both image quality and generation speed. For example, our 1.5B model outperforms the largest VAR- d30-2B with fewer parameters and faster inference speed and popular diffusion model DiT with 35×faster infer- This CVPR Findings paper is the Open Access version, provided by the Computer Vision Foundation. Except for this watermark, it is identical to the accepted version; the final published version of the proceedings is available on IEEE Xplore. 4506 ence speed. Moreover, our largest model M-VAR-H im- pressively registers 1.78 FID on ImageNet 256×256 and outperforms the prior-art autoregressive models Llama- Gen/VAR by 0.4/0.19 and popular diffusion models DiT by 0.49. Code is available athttps://github.com/ OliverRensu/MVAR. 1. Introduction Autoregressive models [4, 26] have been instrumental in advancing the field of natural language processing (NLP). By modeling the probability distribution of a token given the preceding ones, these models can generate coherent and contextually relevant text. Prominent examples like GPT- 3 [4] and its successors [23, 24] have demonstrated remark- able capabilities in language understanding and generation, setting new benchmarks across various NLP applications. Building upon the success in NLP, the autoregressive modeling paradigm [38, 41, 44] has also been extended to computer vision for image generation tasks, aiming to gen- erate high-fidelity images",
+      "authors": [
+        "Sucheng Ren",
+        "Yaodong Yu",
+        "Nataniel Ruiz",
+        "Feng Wang",
+        "Cihang Xie"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_e2f4ec7dbd90d0c76b50:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_e2f4ec7dbd90d0c76b50",
+      "paper_title": "Decoupled Scale-wise Autoregressive Modeling for Visual Generation",
+      "quote": "Paper Title: Decoupled Scale-wise Autoregressive Modeling for Visual Generation Venue: CVPR 2026 Findings Decoupled Scale-wise Autoregressive Modeling for Visual Generation Sucheng Ren1, Yaodong Yu 2, Nataniel Ruiz 3, Feng Wang 1, Cihang Xie 4 1 Johns Hopkins University 2 University of California, Berkeley 3 Google 4 UC Santa Cruz Figure 1.Generated 512×512 and 256×256 samples from our M-V AR trained on ImageNet. Abstract There exists recent work in computer vision, named VAR, that proposes a new autoregressive paradigm for image generation. Diverging from the vanilla next-token predic- tion, VAR structurally reformulates the image generation into a coarse to fine next-scale prediction. In t",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_e2f4ec7dbd90d0c76b50.pdf"
+    },
+    {
+      "abstract_window": "Paper Title: GeneFlow: Modeling Heredity and Variation via Flow Matching Transformers for Kinship Verification Venue: CVPR 2026 Findings GeneFlow: Modeling Heredity and Variation via Flow Matching Transformers for Kinship Verification Yihang Wu1, Xianxu Hou2,∗, Linlin Shen1,3,4,∗ 1College of Computer Science and Software Engineering, Shenzhen University 2School of AI and Advanced Computing, Xi’an Jiaotong-Liverpool University 3Computer Vision Institute, School of Artificial Intelligence, Shenzhen University 4Guangdong Provincial Key Laboratory of Intelligent Information Processing <redacted:email>; <redacted:email>; <redacted:email> Abstract Kinship verification aims to determine whether two faces share a familial relationship, yet remains challenging due to limited and low-quality parent–child data and subtle hered- itary variations. Existing approaches largely emphasize feature discriminability, while neglecting the underlying ge- netic correspondence that governs facial resemblance. We propose GeneFlow, a flow matching transformer that mod- els heredity and variation within a latent facial gene space. GeneFlow learns a conditional flow field that predicts a child’s gene representation from parental genes, effectively capturing the process of hereditary transfer. To mimic bi- ological diversity, we introduce a gene importance guided mutation module that adaptively perturbs latent genes ac- cording to their perceived importance, enhancing robust- ness and realism. Finally, we perform kinship verification by measuring the similarity between the predicted and ac- tual child representations. Extensive experiments on multi- ple public benchmarks show that GeneFlow achieves state- of-the-art accuracy, demonstrating its effectiveness for kin- ship verification. 1. Introduction Kinship verification aims to determine whether two fa- cial images belong to biologically related individuals. Rooted in biological evidence that genetically related peo- ple—particularly parents and their children—share distinc- tive facial traits [5], this task extends face recognition from identity identification to relationship reasoning. It has at- tracted increasing research attention due to its wide range of real-world applications, including finding missing chil- dren [31], organizing family photo collections [45], sup- *Corresponding author Kin Facial Genes SpaceNon-Kin Predict PredictExistingOurs Figure 1. Comparison between existing kinship verification meth- ods and the proposed GeneFlow.Left:Existing methods directly measure feature similarity between parent and child faces.Right: Our method predicts a child’s latent gene representation condi- tioned on parental genes, then verifies kinship by comparing this prediction with the ground-truth child representation. porting children adoption [51], and enabling social and be- havioral analysis [6]. Despite recent progress, kinship verification remains challenging, often more difficult than conventional face",
+      "authors": [
+        "Yihang Wu",
+        "Xianxu Hou",
+        "Linlin Shen"
+      ],
+      "chunk_id": "proceedings_paper:cvf_findings:cvf_2ad2c3b942e291655ce1:0",
+      "extraction_record_id": "proceedings_paper:cvf_findings:cvf_2ad2c3b942e291655ce1",
+      "paper_title": "GeneFlow: Modeling Heredity and Variation via Flow Matching Transformers for Kinship Verification",
+      "quote": "Paper Title: GeneFlow: Modeling Heredity and Variation via Flow Matching Transformers for Kinship Verification Venue: CVPR 2026 Findings GeneFlow: Modeling Heredity and Variation via Flow Matching Transformers for Kinship Verification Yihang Wu1, Xianxu Hou2,∗, Linlin Shen1,3,4,∗ 1College of Computer Science and Software Engineering, Shenzhen University 2School of AI and Advanced Computing, Xi’an Jiaotong-Liverpool University 3Computer Vision Institute, School of Artificial Intelligence, Shenzhen University 4Guangdong Provincial Key Laboratory of Intelligent Information Processing <redacted:email>; <redacted:email>; <redacted:email> Abstract Kinship verification aims to determin",
+      "source_artifact_path": "storage/papers/proceedings/cvf_findings/cvf_2ad2c3b942e291655ce1.pdf"
+    },
+    {
+      "abstract_window": "Presentation: PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks Timestamp: 0.48-119.27s Welcome. We are excited to present PETA, a visual paraphrase attacks safe and distortion-free image watermarking technique specifically designed for AI generated images. This work is a collaborative effort across Pittspilani, TripleI, Dilly, Stanford University, Amazon AI and Meta AI. To the best of our knowledge, Pavi is the first ever watermarking technique proposed to resist automated AI based paraphrase attacks on images. But wait, watermarking for images is a wellstudied paradigm. Researchers have been studying it for three to four decades and dozens of watermarking techniques already exist in the literature. So why do we need a new method? What has changed? In our previous paper titled the brittleleness of AI generated image watermarking techniques examining their robustness against visual paraphrasing attacks, we introduced and categorically demonstrated the potential risks posed by visual paraphrase attacks. These attacks are fundamentally different from traditional watermark removal techniques such as brightness adjustment, JPEG compression, Gaussian noise addition, and adversarial purification. introduced the idea of visual paraphrasing previously in our paper. Modern Genai systems are capable of producing slight variations of a given image that maintain the duplicate semantic content while differing in visual presentation. In our proposed visual paraphrase method, we introduce two key parameters to control the degree of paraphrasing. Paraphrasing strength denoted as S and guidance scale denoted as GS. The paraphrasing strength S determines how much the image deviates from the original. A higher S allows for greater changes while a lower S preserves more of the original image details. The guidance scale GS controls how closely the paraphrased image aligns with the",
+      "chunk_id": "event_media_caption:-4oS_yo7MY4:0",
+      "extraction_record_id": "event_media_caption:-4oS_yo7MY4",
+      "paper_title": "PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks",
+      "quote": "Presentation: PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks Timestamp: 0.48-119.27s Welcome. We are excited to present PETA, a visual paraphrase attacks safe and distortion-free image watermarking technique specifically designed for AI generated images. This work is a collaborative effort across Pittspilani, TripleI, Dilly, Stanford University, Amazon AI and Meta AI. To the best of our knowledge, Pavi is the first ever watermarking technique proposed to resist automated AI based paraphrase attacks on images. But wait, watermarking for images is a wellstudied paradigm. Researchers have been studying it for three to four decades and dozens of wa",
+      "source_artifact_path": "storage/download-corpus/event-media/captions/-4oS_yo7MY4.en.vtt",
+      "title": "PECCVAI: Overcoming the Brittleness of AI Image Watermarking Under Visual Paraphrasing Attacks"
+    },
+    {
+      "abstract_window": "Presentation: Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution Timestamp: 1.20-120.79s Hello everyone. Today I will present our work time without time. In this work we propose a novel pseudo tempmporal pre-training framework for spac-time video super resolution. The main question of this work is how to design an effective pre-training strategy for spac-time video super resolution where both spatial and temporal resolutions must be enhanced. While prior CVSR studies mainly focus on task specific architectures, pre-training strategies remain underexplored. Our key idea is that even without real video motion, we can learn useful STVSR representations by converting single images into pseudo temporal videos. As shown here, our method better restores fine structures such as fingers and crosswalk regions compared to existing video self-supervised learning methods. Our method is conceptually simple. First, we duplicate a single image into multiple frames to construct a pseudo temporal input. Then, we apply independent random zero masking to each frame. Although there is no real motion, different regions are visible across frames, which encourages the model to aggregate information across frames. Second, instead of adding a separate pre-training head, we directly pre-train the target STVSR network to reconstruct clean, highresolution, and high frame rate outputs. Finally, we introduce a difficulty adaptive pixel loss based on visibility count. Regions that are visible in fewer input frames are more difficult to reconstruct, so they receive larger loss weights. We now evaluate whether this design learns effective representations. The results show that our method learns stronger representations than existing",
+      "chunk_id": "event_media_caption:-6zdbx3bN6g:0",
+      "extraction_record_id": "event_media_caption:-6zdbx3bN6g",
+      "paper_title": "Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution",
+      "quote": "Presentation: Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution Timestamp: 1.20-120.79s Hello everyone. Today I will present our work time without time. In this work we propose a novel pseudo tempmporal pre-training framework for spac-time video super resolution. The main question of this work is how to design an effective pre-training strategy for spac-time video super resolution where both spatial and temporal resolutions must be enhanced. While prior CVSR studies mainly focus on task specific architectures, pre-training strategies remain underexplored. Our key idea is that even without real video motion, we can learn useful STVSR representations by converti",
+      "source_artifact_path": "storage/download-corpus/event-media/captions/-6zdbx3bN6g.en.vtt",
+      "title": "Time Without Time: Pseudo-Temporal Representation for Space-Time Super-Resolution"
+    }
+  ],
+  "corpus_inventory_sha256": "bc6f10978199147f425a459c9462079dbbd4f5aedb11d5ffd0f10a9fafc8a98b",
+  "extraction_record_ids": [
+    "event_media_caption:-4oS_yo7MY4",
+    "event_media_caption:-6zdbx3bN6g",
+    "event_media_caption:0qJ_FROgcSc:segment:00001",
+    "event_media_caption:6okpLAfBfcc:segment:00015",
+    "event_media_caption:9ku-FzR9vGc:segment:00005",
+    "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00059",
+    "event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00061",
+    "event_media_caption:yt-organizer-channels-20260917-caption:Uuy9arZwWaM:segment:00013",
+    "event_media_caption:yt-organizer-channels-20260917-caption:VY_ukM6gIuM:segment:00069",
+    "event_media_caption:yt-organizer-channels-20260917-caption:rnAjRWq3ukw:segment:00018",
+    "event_media_caption:yt-site-backlog-20260917-gemini:ENMY8fVFM9A:segment:00000",
+    "event_media_caption:yt-site-backlog-20260917-gemini:NeXm4dkH_-k:segment:00000",
+    "paper:062f15ab2718f603c3b9d06cb97560fe077cd0b04e6a20a1f2d7a82d6fb6eafd",
+    "paper:069f4758546f63db2ff81d69ed351bcb4a438579eff178d3569cdf9a784c4de5",
+    "paper:0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+    "paper:12ff465af2dc4ae0b8b1e083a4a8439aa7d6f042b34fbc05af845202d42dd503",
+    "paper:240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642",
+    "paper:36aad2c94e5256fb1875376060f3168a1b30f65b78afa6fc3be2a616e5f6814b",
+    "paper:4c42d872cc08f959b0d8fadc526f52e8b7375f1d2488c8dc90285232020809d1",
+    "paper:58ead4ba13b9c41ccad2e6c171b161195185a291b3fa47d2d84fad1a3b04b999",
+    "paper:5eea2b962c686364d6e913de80dff51fc91ae6af5fb9d710db74b8d268497b26",
+    "paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56",
+    "paper:6db8fe39be75fcac2858e6a5261beaeafaff5fec10fe5a4d625250c6644ec5d9",
+    "paper:6e08f85a27c145e66a4e0a16f5850015d499144c8223ed97deec33e0809ec517",
+    "paper:717881f54abb7bb73d2d9e0a9791e27799320c06dbecaace60da5536b016f04f",
+    "paper:74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22",
+    "paper:79ee73621776ca543547bf687ad2b59a70dd265e3dfe59d3c4da5d3eb7de9132",
+    "paper:80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e",
+    "paper:86ac91295bef6abb8c3107eb5faf63b3187f28528d076180fac7dcb1a74bd531",
+    "paper:8f5cf7a3a5eea0e1d9d968eda3c56569c51cffe82cea0681d647786a647e56ee",
+    "paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a",
+    "paper:c8729545987f0caf12997ba7262e6964a2a72f2ee7979160e34feccbea026a6d",
+    "paper:e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c",
+    "paper:fb62fe985ed81b47ed508705ceb296e0854ac006c328ee34a7d48fe909a72e1f",
+    "paper:fe0fff46f94245dd6a38aae09e38faede6821e00e769363ce126b54045848d03",
+    "paper_abstract:27b432422a7733ef65695bb1b99d8f2fd38f42e5a733673d1b42794f0c70421e",
+    "paper_abstract:296a1b1d7f266423a479078f3441f18c01a5cdf36e1a38abaf7a12084efef42c",
+    "paper_abstract:6c1bb432728fb094ba1c39dffb3f7d03a5411005e099fcaaf4a8bc5f0a910fc6",
+    "paper_abstract:7e30584cd2595e7729b1cc49798c4f54348b6bea92d4b54e13de2d9e8139724f",
+    "paper_abstract:98e34d0b1c24c22bf78aa2d69e704052aa629fc2a5b7e04031d2f56902e3ec70",
+    "paper_abstract:cvf_findings_cvf_a586f4ca1a952b6873da",
+    "paper_abstract:cvf_findings_cvf_f372f92320f6db9f19cc",
+    "paper_abstract:d24c33d9aa4884ae046c9ea9722bd9c1b69f91218149189e56d44098e0f47599",
+    "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_1a13903dae5fae1690a4",
+    "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_ead702179b5f55d2c62b",
+    "proceedings_paper:cvf_findings:cvf_0cb0a7fdf685673c6155",
+    "proceedings_paper:cvf_findings:cvf_2ad2c3b942e291655ce1",
+    "proceedings_paper:cvf_findings:cvf_e2f4ec7dbd90d0c76b50"
+  ],
+  "finding_text": "Deterministic Phase 7 query planning selected 28 source chunks for Computational Imaging, Physical Modeling, and Vision for Society & Arts from the final Stage 6 paper and artifact sidecars and paired them with the completed Qwen full-read evidence for 801 topic-assigned transcript windows and paper abstracts. The source pack is intended for governed deep narrative synthesis and preserves chunk ids, full-read unit ids, extraction record ids, and source artifact paths for citation validation.",
+  "generated_at": "2026-09-23T20:01:06Z",
+  "index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+  "live_provider_calls_made": false,
+  "llm_full_read_evidence": {
+    "completed_unit_count": 23899,
+    "completion_state": "complete",
+    "expected_unit_count": 23899,
+    "failed_count": 0,
+    "input_kind_counts": {
+      "paper_abstract": 247,
+      "transcript_segment": 554
+    },
+    "model": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit",
+    "receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+    "receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+    "scope": "all",
+    "selected_importance_counts": {
+      "matched_rank": 0,
+      "program_tier": 2,
+      "talk_corroborated": 0
+    },
+    "selected_items": [
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/download-corpus/event-media/captions/6okpLAfBfcc.en.vtt",
+        "summary": "The talk presents a study on using conversational AI to enhance visitor engagement, emotional response, and reflection when interacting with art in museums, comparing it to traditional audio guides.",
+        "talk_id": "talk_002",
+        "talk_speaker": "",
+        "talk_title": "Conversational AI for Art Engagement in Museums",
+        "timestamp_end": 2036.24,
+        "timestamp_start": 1856.24,
+        "unit_id": "event_media_caption:6okpLAfBfcc:segment:00015",
+        "workshop_id": "36095",
+        "workshop_title": "The 3rd AI for Visual Arts Workshop and Challenges"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-site-backlog-20260917-gemini/transcripts/NeXm4dkH_-k.json",
+        "summary": "The paper presents CanonCGT, a novel algorithm for reference-based color grading that extracts tonal styles and applies them to images while preserving scene structure, utilizing a dual-phase training approach.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:yt-site-backlog-20260917-gemini:NeXm4dkH_-k:segment:00000",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/download-corpus/event-media/captions/0qJ_FROgcSc.en.vtt",
+        "summary": "The speaker discusses video reconstruction in photon-limited conditions, proposing innovations to advance imaging capabilities under interphon-limited scenarios.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:0qJ_FROgcSc:segment:00001",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-site-backlog-20260917-gemini/transcripts/ENMY8fVFM9A.json",
+        "summary": "The talk presents a novel method for training unrolled networks for large-scale 3D inverse problems in computational imaging (CT and MRI) using domain partitioning and efficient operator approximation to reduce memory and compute costs.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:yt-site-backlog-20260917-gemini:ENMY8fVFM9A:segment:00000",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/Uuy9arZwWaM.json",
+        "summary": "The talk presents Metaspectral+, a compact broadband metasurface camera that uses a hybrid optical design with two-layer metasurfaces and conventional lenses to perform snapshot hyperspectral imaging by decomposing modulation across multiple optical channels.",
+        "talk_id": "talk_003",
+        "talk_speaker": "",
+        "talk_title": "Metaspectral+: A Compact Broadband Metasurface Camera for Snapshot Hyperspectral+ Imaging",
+        "timestamp_end": 1704.159,
+        "timestamp_start": 1524.159,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:Uuy9arZwWaM:segment:00013",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/cvpr2026/r7-caption-recovery/captions/DJ5zUeSHqB0.en.vtt",
+        "summary": "The speaker benchmarks Vision Language Models on computational imaging tasks such as lensless reconstruction, compressive sensing, and aberration correction, highlighting structural hallucinations in model outputs.",
+        "talk_id": "talk_003",
+        "talk_speaker": "Dr. Jen",
+        "talk_title": "Benchmarking Frontier Vision Language Models for Computational Imaging Tasks",
+        "timestamp_end": 7280.88,
+        "timestamp_start": 7100.88,
+        "unit_id": "event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00059",
+        "workshop_id": "36098",
+        "workshop_title": "The 8th UG2+ Workshop and Challenge: Bridging the Gap between Computational Photography and Visual Perception"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/QsUUquWD9eY.json",
+        "summary": "The speaker discusses recent advances in physics-based differentiable and inverse rendering, focusing on inferring physical parameters from images.",
+        "talk_id": "talk_007",
+        "talk_speaker": "",
+        "talk_title": "Recent Advances in Physics-Based Differentiable and Inverse Rendering",
+        "timestamp_end": 7528.32,
+        "timestamp_start": 7348.32,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00061",
+        "workshop_id": "36046",
+        "workshop_title": "See the World in a Different Light: Physical Appearance Modeling and Relighting in the Age of Generative AI"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/download-corpus/event-media/captions/9ku-FzR9vGc.en.vtt",
+        "summary": "The speaker presents a physically plausible Image Signal Processor (ISP) module that models camera-specific effects like exposure, vignetting, color correction, and response functions.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "event_media_caption:9ku-FzR9vGc:segment:00005",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/VY_ukM6gIuM.json",
+        "summary": "The talk presents a fast spectral imaging algorithm using chromatic focal stacks and simple optics to reconstruct full spectra from blurry measurements, demonstrating material identification capabilities beyond RGB.",
+        "talk_id": "talk_014",
+        "talk_speaker": "Kareem Aiden and Echong Hung",
+        "talk_title": "Spectrum from Defocus: Fast Spectral Imaging with a Chromatic Focal Stack",
+        "timestamp_end": 23401.6,
+        "timestamp_start": 23221.6,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:VY_ukM6gIuM:segment:00069",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "transcript_segment",
+        "paper_id": "",
+        "paper_title": "",
+        "reason": "",
+        "source_artifact_path": "storage/transcription-ocr/evidence-lanes/yt-organizer-channels-20260917-caption/transcripts/rnAjRWq3ukw.json",
+        "summary": "The speaker discusses neural materials and light transport, arguing that rendering is evolving into image synthesis for computers using physically based ray tracing and neural representations for material compression.",
+        "talk_id": "talk_002",
+        "talk_speaker": "Ravi Ramamoorthi",
+        "talk_title": "Neural Materials and Light Transport",
+        "timestamp_end": 2389.48,
+        "timestamp_start": 2209.48,
+        "unit_id": "event_media_caption:yt-organizer-channels-20260917-caption:rnAjRWq3ukw:segment:00018",
+        "workshop_id": "36104",
+        "workshop_title": "Appearance Understanding and Generation"
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:98e34d0b1c24c22bf78aa2d69e704052aa629fc2a5b7e04031d2f56902e3ec70",
+        "paper_title": "Spectrum from Defocus: Fast Spectral Imaging with Chromatic Focal Stack",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-98e34d0b1c24c22bf78aa2d69e704052aa629fc2a5b7e04031d2f56902e3ec70-d4461aa4abfc.txt",
+        "summary": "The paper presents Spectrum from Defocus (SfD), a computational imaging method for fast hyperspectral imaging using chromatic focal stacks and physics-based reconstruction.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:98e34d0b1c24c22bf78aa2d69e704052aa629fc2a5b7e04031d2f56902e3ec70",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:7e30584cd2595e7729b1cc49798c4f54348b6bea92d4b54e13de2d9e8139724f",
+        "paper_title": "MetaSpectra+: A Compact Broadband Metasurface Camera for Snapshot Hyperspectral+ Imaging",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-7e30584cd2595e7729b1cc49798c4f54348b6bea92d4b54e13de2d9e8139724f-b6990cd5a446.txt",
+        "summary": "The paper introduces MetaSpectra+, a compact camera using a novel metasurface-refractive assembly for snapshot hyperspectral, HDR, and polarization imaging across a broad visible spectrum.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:7e30584cd2595e7729b1cc49798c4f54348b6bea92d4b54e13de2d9e8139724f",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:296a1b1d7f266423a479078f3441f18c01a5cdf36e1a38abaf7a12084efef42c",
+        "paper_title": "HFR and HDR Video from Multi-Attenuated Spikes Using a Rapidly Rotating SpokeND Filter",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-296a1b1d7f266423a479078f3441f18c01a5cdf36e1a38abaf7a12084efef42c-9872b42ffee9.txt",
+        "summary": "The paper proposes a novel computational imaging system using a rotating SpokeND filter and a spike camera to reconstruct high-frame-rate HDR video, addressing physical limitations of conventional sensors.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:296a1b1d7f266423a479078f3441f18c01a5cdf36e1a38abaf7a12084efef42c",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:d24c33d9aa4884ae046c9ea9722bd9c1b69f91218149189e56d44098e0f47599",
+        "paper_title": "gQIR: Generative Quanta Image Reconstruction",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-d24c33d9aa4884ae046c9ea9722bd9c1b69f91218149189e56d44098e0f47599-f9a4562d3a68.txt",
+        "summary": "The paper presents gQIR, a method adapting large text-to-image latent diffusion models for high-quality image reconstruction from sparse, noisy photon detections in single-photon avalanche diode (SPAD) sensors, addressing challenges in computational imaging.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:d24c33d9aa4884ae046c9ea9722bd9c1b69f91218149189e56d44098e0f47599",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "proceedings_paper:cvf_findings:cvf_f372f92320f6db9f19cc",
+        "paper_title": "Guided Lensless Polarization Imaging",
+        "reason": "",
+        "source_artifact_path": "storage/papers/proceedings/cvf_findings/text/proceedings-cvf_findings-cvf_f372f92320f6db9f19cc-a1f44e04325f.txt",
+        "summary": "The paper presents a guided lensless polarization imaging system that uses a Transformer-based fusion network to improve reconstruction quality by leveraging RGB structural guidance.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:cvf_findings_cvf_f372f92320f6db9f19cc",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "workshop_paper:openaccess.thecvf.com/CVPR2026_workshops/NTIRE:cvf_1a13903dae5fae1690a4",
+        "paper_title": "Physical Exposure-Prior and Gradual-Patch Network for Burst HDR Reconstruction",
+        "reason": "",
+        "source_artifact_path": "storage/workshops/papers/openaccess-thecvf-com_cvpr2026_workshops_ntire/text/cvpr2026-workshop-openaccess-thecvf-com_cvpr2026_workshops_ntire-cvf_1a13903dae5fae1690a4-1909149932cc.txt",
+        "summary": "The paper proposes a physical exposure-prior and gradual-patch network for high dynamic range (HDR) image reconstruction, addressing noise and alignment issues in burst imaging.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_1a13903dae5fae1690a4",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "proceedings_paper:cvf_findings:cvf_a586f4ca1a952b6873da",
+        "paper_title": "Evaluating Low-Light Image Enhancement Across Multiple Intensity Levels",
+        "reason": "",
+        "source_artifact_path": "storage/papers/proceedings/cvf_findings/text/proceedings-cvf_findings-cvf_a586f4ca1a952b6873da-eeedc8c22ac2.txt",
+        "summary": "The paper introduces the MILL dataset and proposes improvements for low-light image enhancement, addressing challenges in sensor noise and color saturation across varying illumination intensities.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:cvf_findings_cvf_a586f4ca1a952b6873da",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:27b432422a7733ef65695bb1b99d8f2fd38f42e5a733673d1b42794f0c70421e",
+        "paper_title": "Learning Latent Transmission and Glare Maps for Lens Veiling Glare Removal",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-27b432422a7733ef65695bb1b99d8f2fd38f42e5a733673d1b42794f0c70421e-2202586ebf60.txt",
+        "summary": "The paper proposes a generative model for simulating and removing veiling glare in optical systems, addressing physical imaging degradation through computational methods.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:27b432422a7733ef65695bb1b99d8f2fd38f42e5a733673d1b42794f0c70421e",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "workshop_paper:openaccess.thecvf.com/CVPR2026_workshops/NTIRE:cvf_ead702179b5f55d2c62b",
+        "paper_title": "NTIRE 2026 The First Challenge on Blind Computational Aberration Correction: Methods and Results",
+        "reason": "",
+        "source_artifact_path": "storage/workshops/papers/openaccess-thecvf-com_cvpr2026_workshops_ntire/text/cvpr2026-workshop-openaccess-thecvf-com_cvpr2026_workshops_ntire-cvf_ead702179b5f55d2c62b-804074ab6419.txt",
+        "summary": "The paper presents results from the NTIRE 2026 challenge on blind computational aberration correction, focusing on recovering high-fidelity images from degraded observations with unknown lens aberrations and spatially varying PSFs.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_ead702179b5f55d2c62b",
+        "workshop_id": "",
+        "workshop_title": ""
+      },
+      {
+        "confidence": 0.95,
+        "evidence_phrases": [],
+        "input_kind": "paper_abstract",
+        "paper_id": "paper:6c1bb432728fb094ba1c39dffb3f7d03a5411005e099fcaaf4a8bc5f0a910fc6",
+        "paper_title": "Coded-E2LF: Coded Aperture Light Field Imaging from Events",
+        "reason": "",
+        "source_artifact_path": "storage/corpus/paper-text/cvpr2026-main-paper-6c1bb432728fb094ba1c39dffb3f7d03a5411005e099fcaaf4a8bc5f0a910fc6-c6478b7242fb.txt",
+        "summary": "The paper presents Coded-E2LF, a computational imaging method for reconstructing 4-D light fields from event camera data using coded apertures.",
+        "talk_id": "",
+        "talk_speaker": "",
+        "talk_title": "",
+        "timestamp_end": null,
+        "timestamp_start": null,
+        "unit_id": "paper_abstract:6c1bb432728fb094ba1c39dffb3f7d03a5411005e099fcaaf4a8bc5f0a910fc6",
+        "workshop_id": "",
+        "workshop_title": ""
+      }
+    ],
+    "status": "succeeded",
+    "topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/12_imaging_society_arts.json",
+    "topic_sha256": "8bfd26b70f7255767948e425fb72c87c24fb5b3ead1626a75f5293a2d7bbacfd",
+    "unit_count": 801
+  },
+  "matched_papers": [
+    {
+      "evidence_snippet": "Fair human-centric image dataset for ethical ai benchmarking. Nature, 2025.",
+      "paper_id": "5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "SALMUBench: A Benchmark for Sensitive Association-Level Multimodal Unlearning",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Efficient unlearning of visual-textual associations in CLIP. ACL 2025.",
+      "paper_id": "5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "CLIPErase: Efficient unlearning of visual-textual associations in CLIP",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "A general unlearning method for any class-centric tasks. CVPR 2025.",
+      "paper_id": "5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Decoupled distillation to erase: A general unlearning method for any class-centric tasks",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Scalable and practical concept erasure for text-to-image diffusion models.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Erasing Thousands of Concepts: Towards Scalable and Practical Concept Erasure for Text-to-Image Diffusion Models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Adversarially robust concept erasing from text-to-image diffusion models. CVPR 2025.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Stereo: A two-stage framework for adversarially robust concept erasing from text-to-image diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Reliability of concept removal methods for diffusion models. ICLR 2024.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Ring-a-bell! how reliable are concept removal methods for diffusion models?",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Training-free and adaptive guard for safe text-to-image and video generation. ICLR 2025.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Safree: Training-free and adaptive guard for safe text-to-image and video generation",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Learning to forget in text-to-image diffusion models. arXiv 2023.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Forget-me-not: Learning to forget in text-to-image diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Defensive unlearning with adversarial training for robust concept erasure. NeurIPS 2024.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Defensive unlearning with adversarial training for robust concept erasure in diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Investigating data replication in diffusion models. CVPR 2023.",
+      "paper_id": "0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Diffusion art or digital forgery? investigating data replication in diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Challenging benchmark for multi-reference text-to-image generation.",
+      "paper_id": "240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "MultiBanana: A Challenging Benchmark for Multi-Reference Text-to-Image Generation",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Manually annotated dataset for instruction-guided image editing. NeurIPS 2023.",
+      "paper_id": "240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Magicbrush: A manually annotated dataset for instruction-guided image editing",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Multi-instance generation controller for text-to-image synthesis. CVPR 2024.",
+      "paper_id": "240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Migc: Multi-instance generation controller for text-to-image synthesis",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "A tale of two unets for image editing. CVPR 2023.",
+      "paper_id": "240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Tryondiffusion: A tale of two unets",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Rewarding structural anomaly quantification for enhancing visual text rendering.",
+      "paper_id": "74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "TextPecker: Rewarding Structural Anomaly Quantification for Enhancing Visual Text Rendering",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Rethinking text generation via scalable high-quality data synthesis. arXiv 2025.",
+      "paper_id": "74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Lex-art: Rethinking text generation via scalable high-quality data synthesis",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Unified framework for high-quality text synthesis in arbitrary images. ECCV 2024.",
+      "paper_id": "74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Udifftext: A unified framework for high-quality text synthesis in arbitrary images via character-aware diffusion models",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Empirical evaluation of state-of-the-art generative models for ocr. arXiv 2025.",
+      "paper_id": "74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Aesthetics is cheap, show me the text: An empirical evaluation of state-of-the-art generative models for ocr",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Solid benchmark for evaluating human preferences of text-to-image synthesis. arXiv 2023.",
+      "paper_id": "e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Human preference score v2: A solid benchmark for evaluating human preferences of text-to-image synthesis",
+      "url": ""
+    },
+    {
+      "evidence_snippet": "Learning and evaluating human preferences for text-to-image generation. NeurIPS 2023.",
+      "paper_id": "e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c",
+      "source_research_path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/paper_gpt_researcher_findings.md",
+      "title": "Imagereward: Learning and evaluating human preferences for text-to-image generation",
+      "url": ""
+    }
+  ],
+  "owner_ref": "analysis.gpt_researcher_stage",
+  "paper_matching_evidence": {
+    "paper_count": 20,
+    "path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/matched_papers.json",
+    "sha256": "4d68d79dc95d4a85b351b17e87b3042d0cf1a5e47f79f83e8a4d77d11ec56ad1",
+    "status": "available"
+  },
+  "provider_calls_made": false,
+  "research_id": "cvpr2026-live-production:12_imaging_society_arts:1fe998128598",
+  "research_path": "analysis/provenance/query_plans/12_imaging_society_arts.json",
+  "run_id": "cvpr2026-live-production",
+  "schema_version": 1,
+  "secrets_copied": false,
+  "status": "deep-narrative-v1",
+  "title": "Computational Imaging, Physical Modeling, and Vision for Society & Arts",
+  "topic_id": "12_imaging_society_arts",
+  "topic_reconciliation": {
+    "deep_dive_paths": [
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd01_how_is_hardware_software_co_desi__global.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd01_how_is_hardware_software_co_desi__heuristic.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd02_how_are_physical_laws_diffractio__global.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd02_how_are_physical_laws_diffractio__heuristic.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd03_how_do_neuromorphic_and_extreme__global.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd03_how_do_neuromorphic_and_extreme__heuristic.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd04_how_is_computer_vision_transform__global.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd04_how_is_computer_vision_transform__heuristic.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd05_how_are_generative_diffusion_pri__global.md",
+      "analysis/deep_dive_topics/12_imaging_society_arts__dd05_how_are_generative_diffusion_pri__heuristic.md"
+    ],
+    "deep_dive_report_count": 10,
+    "generated_at": "2026-09-23T18:54:15Z",
+    "input_digest_sha256": "7ae077df67a04922471f9eaf58519d76fac2c29ce0a3d9e639f37a2e09c46012",
+    "input_token_estimate": 63170,
+    "json_path": "analysis/topic_reconciliations/12_imaging_society_arts.json",
+    "markdown_path": "analysis/topic_reconciliations/12_imaging_society_arts.md",
+    "markdown_sha256": "f778b60a118c94d0e87198232e6bbf1edb92be7a8473ef9cd1d0dfa56c8303e1",
+    "model": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit",
+    "owner_id": "analysis.topic_reconciliation",
+    "paper_summary_path": "analysis/exhaustive_summaries/12_imaging_society_arts__papers.md",
+    "reconciliation_text": "# Topic Evidence Reconciliation\n\n## Consensus Thesis\nThe field of Computational Imaging, Physical Modeling, and Vision for Society & Arts is undergoing a fundamental paradigm shift from **passive, data-driven black-box restoration** to **active, physics-informed co-design**. This shift is driven by three converging trends:\n1.  **Hardware-Software Co-Design:** Breaking optical limits through metasurfaces, event/spike cameras, and differentiable acquisition pipelines to enable miniaturization and extreme dynamic range.\n2.  **Physics-Grounded Generative Priors:** Using diffusion models and neural representations not just for generation, but as regularizers for inverse problems (e.g., turbulence, deblurring), constrained by physical laws to prevent hallucination.\n3.  **Societal & Cultural Application:** Moving beyond digitization to active reconstruction of cultural heritage (fragments, inscriptions) and transforming museum engagement through conversational AI, while grappling with epistemic biases in documentation infrastructures.\n\n## Evidence Map\n\n### Papers\n*   **Computational Imaging & Sensing:**\n*   `paper_abstract:98e34d0b1c24c22bf78aa2d69e704052aa629fc2a5b7e04031d2f56902e3ec70`: **Spectrum from Defocus** – Fast spectral imaging using chromatic focal stacks, outperforming systems with 20+ optical elements.\n*   `paper_abstract:7e30584cd2595e7729b1cc49798c4f54348b6bea92d4b54e13de2d9e8139724f`: **MetaSpectra+** – Compact broadband metasurface camera for snapshot hyperspectral+ imaging.\n*   `paper_abstract:296a1b1d7f266423a479078f3441f18c01a5cdf36e1a38abaf7a12084efef42c`: **HFR and HDR Video from Multi-Attenuated Spikes** – Using rapidly rotating SpokeND filters with spike cameras.\n*   `paper_abstract:d24c33d9aa4884ae046c9ea9722bd9c1b69f91218149189e56d44098e0f47599`: **gQIR** – Generative Quanta Image Reconstruction using diffusion models for SPAD sensors.\n*   `paper_abstract:6c1bb432728fb094ba1c39dffb3f7d03a5411005e099fcaaf4a8bc5f0a910fc6`: **Coded-E2LF** – Coded aperture light field imaging from events.\n*   `paper_abstract:27b432422a7733ef65695bb1b99d8f2fd38f42e5a733673d1b42794f0c70421e`: **Learning Latent Transmission and Glare Maps** – Lens veiling glare removal via generative simulation.\n*   `paper_abstract:cvf_findings_cvf_f372f92320f6db9f19cc`: **Guided Lensless Polarization Imaging** – Transformer-based fusion for lensless reconstruction.\n*   `paper_abstract:cvf_findings_cvf_a586f4ca1a952b6873da`: **Evaluating Low-Light Image Enhancement** – MILL dataset for multi-intensity level enhancement.\n*   `paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_1a13903dae5fae1690a4`: **Physical Exposure-Prior for Burst HDR** – NTIRE workshop paper on burst HDR reconstruction.\n*   `paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_ead702179b5f55d2c62b`: **NTIRE 2026 Blind Computational Aberration Correction** – Challenge results on unknown lens aberrations.\n\n*   **Physical Modeling & Inverse Rendering:**\n*   `paper_abstract:4c42d872cc08f959b0d8fadc526f52e8b7375f1d2488c8dc90285232020809d1`: **Physics-Guided Multistep Deformation Reversal** – Ancient bamboo slip restoration (Workshop).\n*   `paper_abstract:6db8fe39be75fcac2858e6a5261beaeafaff5fec10fe5a4d625250c6644ec5d9`: **NeAR** – Coupled Neural Asset-Renderer Stack.\n*   `paper_abstract:6e08f85a27c145e66a4e0a16f5850015d499144c8223ed97deec33e0809ec517`: **KLIP** – Localized Distribution Shift Detection via KL-Divergence with Diffusion Priors.\n*   `paper_abstract:80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e`: **UARE** – Unified Vision-Language Model for Image Quality Assessment, Restoration, and Enhancement.\n\n*   **Society, Arts & Cultural Heritage:**\n*   `paper_abstract:819518626aa4b045afd3b8352178dc64f224bf732f23be5a70cefedc326b0093`: **EpiAgent** – Agent-centric ancient inscription restoration (Workshop).\n*   `paper_abstract:f3fb0d915ccc6b5831e1e7764dfebc82b0858dbc2187b705e6faa06f47a3c9ae`: **Workshop Paper** – Cultural heritage restoration (Workshop).\n*   `paper_abstract:abf6dd73af9b8d523dd4c69b80e800caf68efb7454b5fd8c51c578a3eaf7ea12`: **Workshop Paper** – Speckle vibrometry/audio recovery (Workshop).\n*   `paper_abstract:6c3535dc46f45d4d46410a6994484324162659c374544d9506044a314054d6bd`: **Workshop Paper** – Optical interferometry (Workshop).\n\n*   **Generative Control & Unlearning (Relevant to Artistic Integrity):**\n*   `paper_abstract:0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84`: **Erasing Thousands of Concepts (ETC)** – Scalable concept erasure for T2I diffusion models.\n*   `paper_abstract:8f5cf7a3a5eea0e1d9d968eda3c56569c51cffe82cea0681d647786a647e56ee`: **Prototype-Guided Concept Erasure** – Training-free erasure for broad concepts.\n*   `paper_abstract:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56`: **SALMUBench** – Benchmark for sensitive association-level multimodal unlearning.\n*   `paper_abstract:12ff465af2dc4ae0b8b1e083a4a8439aa7d6f042b34fbc05af845202d42dd503`: **SplitFlux** – Decoupling content and style from a single image.\n*   `paper_abstract:240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642`: **MultiBanana** – Benchmark for multi-reference text-to-image generation.\n*   `paper_abstract:74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22`: **TextPecker** – Structural anomaly quantification for visual text rendering.\n*   `paper_abstract:e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c`: **Parallel Jacobi Decoding** – Fast autoregressive image generation.\n*   `paper_abstract:069f4758546f63db2ff81d69ed351bcb4a438579eff178d3569cdf9a784c4de5`: **Otil** – Communication-efficient multi-GPU parallelism for diffusion.\n\n### Transcripts And Talks\n*   **Hardware/Imaging:**\n*   `speech_transcript:yt-organizer-channels-20260917-caption_Uuy9arZwWaM:segment:00013`: **Metaspectral+ Talk** – Compact broadband metasurface camera for snapshot hyperspectral+ imaging.\n*   `speech_transcript:yt-organizer-channels-20260917-caption_VY_ukM6gIuM:segment:00069`: **Spectrum from Defocus Talk** – Fast spectral imaging with chromatic focal stack.\n*   `speech_transcript:yt-organizer-channels-20260917-caption_QsUUquWD9eY:segment:00061`: **Differentiable Rendering Talk** – Recent advances in physics-based differentiable and inverse rendering.\n*   `speech_transcript:yt-organizer-channels-20260917-caption_rnAjRWq3ukw:segment:00018`: **Neural Materials Talk** – Neural materials and light transport (Ravi Ramamoorthi).\n* `speech_transcript:r7-caption-recovery_DJ5zUeSHqB0:segment:00059`: **VLM Benchmarking Talk** – Benchmarking Frontier VLMs for Computational Imaging Tasks (Dr. Jen).\n*   `speech_transcript:0qJ_FROgcSc:segment:00001`: **Photon-Limited Video Talk** – Video reconstruction in photon-limited conditions.\n*   `speech_transcript:yt-site-backlog-20260917-gemini_ENMY8fVFM9A:segment:00000`: **Unrolled Networks Talk** – Training unrolled networks for large-scale 3D inverse problems.\n*   `speech_transcript:9ku-FzR9vGc:segment:00005`: **ISP Module Talk** – Physically plausible Image Signal Processor module.\n\n*   **Society/Arts:**\n*   `speech_transcript:6okpLAfBfcc:segment:00015`: **Conversational AI in Museums** – The 3rd AI for Visual Arts Workshop and Challenges.\n\n### Deep-Dive Research\n*   **Hardware-Software Co-Design:**\n*   **MetaTele:** Achieves telephoto ratio of 0.44, breaking the 0.5 limit of conventional optics.\n*   **Lumosaic:** Active hyperspectral video via coded-exposure pixels and LED arrays.\n*   **Differentiable Acquisition:** Joint optimization of hardware (projectors/cameras) and software decoders.\n*   **Physics-Informed Models:**\n*   **TMFS:** Physically-grounded turbulence mitigation using frame-shared degradation parameters.\n*   **DeblurSDI:** Self-diffusion driven blind imaging without hardware calibration.\n*   **WildCap:** Hybrid inverse rendering (data-driven + differentiable) to correct shadow baking.\n*   **Optical Diffraction Convolution:** Embedding diffraction integrals as complex convolution layers for lithography.\n*   **Neuromorphic/Extreme Sensing:**\n*   **gQIR:** Adapting diffusion models for SPAD quanta sensors.\n*   **Neuroflux Fields:** Inter-photon-limited videography.\n*   **DeSpike:** Defocus removal in spike cameras.\n*   **Nope-SGS:** 3D Gaussian Splatting from unposed spike streams.\n*   **BICMP Stereo:** Bidirectional cross-modal prompting for event-frame asymmetric stereo.\n*   **Cultural Heritage & Society:**\n*   **EpiAgent:** Agent-centric restoration of ancient inscriptions.\n*   **Missing GAP:** VAE-based reconstruction of irregular archaeological fragments.\n*   **Conversational AI:** Shift from audio guides to inquiry-driven museum engagement (risks: object salience bias).\n*   **Epistemic Bias:** Ethical challenges stem from documentation infrastructures (ontologies) rather than just algorithms.\n\n## Agreements Across Sources\n*   **Physics is the New Regularizer:** Both exhaustive summaries and deep dives agree that embedding physical laws (diffraction, turbulence, radiative transfer) into neural networks is the primary method to suppress generative hallucination and improve generalization in inverse problems.\n*   **Hardware-Software Co-Design is Dominant:** There is strong consensus that miniaturization (metasurfaces) and extreme sensing (events/spikes) require joint optimization of optics and algorithms, moving away from passive optics.\n*   **Cultural Heritage is Active, Not Passive:** Sources agree that CV in heritage is moving from static 3D scanning to active reconstruction (fragments, inscriptions) and interactive engagement (conversational AI).\n*   **Evaluation Crisis:** Multiple sources (NTIRE challenges, HalluGen, Bridging the Perception Gap) agree that PSNR/SSIM are decoupling from human perception and physical fidelity, especially with diffusion models.\n\n## Tensions And Disagreements\n*   **Data-Driven vs. Physics-First:** While physics-informed models are preferred for scientific accuracy, some generative approaches (e.g., gQIR, InstantViR) rely heavily on foundation model priors (diffusion) which are data-driven. The tension lies in whether these priors respect physical laws or hallucinate.\n*   **Unpaired vs. Paired Data:** NTIRE challenges are pushing for unpaired data (UP-ISP), but many high-fidelity restoration methods still rely on paired data or synthetic data that may not capture real-world physics (e.g., flash illumination shifts).\n* **VLMs for Low-Level Vision:** The VLM benchmarking talk (`speech_transcript:r7-caption-recovery_DJ5zUeSHqB0:segment:00059`, `paper_abstract:80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e`) highlights that VLMs struggle with low-level computational imaging tasks (hallucinations), yet other papers (UARE) propose VLMs for image quality assessment. This suggests a gap between VLM capability in semantic reasoning vs. low-level pixel fidelity.\n*   **Epistemic Bias Source:** Some sources focus on algorithmic bias (debiasing models), while others (SINT4CH workshop) argue the primary bias is in the *documentation infrastructure* (ontologies, classification schemas) that feeds the data.\n\n## Strongest Slide-Worthy Claims\n1.  **Metasurfaces Break Optical Limits:** MetaTele achieves a telephoto ratio of 0.44, enabling smartphone-sized telephoto cameras, breaking the 0.5 limit of conventional refractive optics.\n2.  **Physics-Embedded Diffusion:** Diffusion models are no longer just generative; they are used as physical priors (e.g., gQIR for SPADs, TMFS for turbulence) to solve inverse problems without hallucination.\n3.  **Event/Spike Cameras Enable Extreme Dynamics:** Neuromorphic sensors (events, spikes) provide microsecond temporal resolution, enabling reconstruction in photon-limited and high-speed regimes where conventional cameras fail.\n4.  **Cultural Heritage Requires Active Reconstruction:** Systems like EpiAgent and Missing GAP move beyond digitization to actively reconstructing irregular fragments and inscriptions, addressing real-world archaeological challenges.\n5.  **Conversational AI Transforms Museum Engagement:** AI shifts museum interactions from passive audio guides to active, reflective dialogues, though risks include \"object salience bias\" and epistemic bias in documentation infrastructures.\n\n## Evidence To Preserve In Final Narrative\n*   **MetaTele** (telephoto ratio 0.44) and **MetaSpectra+** (snapshot hyperspectral) as key examples of hardware-software co-design.\n*   **gQIR** and **Neuroflux Fields** as examples of generative priors in extreme sensing (SPADs/Quanta).\n*   **EpiAgent** and **Missing GAP** as examples of active cultural heritage reconstruction.\n*   **Conversational AI in Museums** (speech_transcript:6okpLAfBfcc:segment:00015) for societal impact.\n*   **Epistemic Bias** argument from SINT4CH workshop regarding documentation infrastructures.\n*   **NTIRE 2026 Trends** (Unpaired ISP, Efficiency) highlighting the shift in evaluation benchmarks.\n\n## Caveats And Source Gaps\n*   **VLM Limitations:** VLMs are not yet reliable for low-level restoration evaluation (HalluGen, VLM Benchmarking talk).\n*   **Synthetic Data Gaps:** Synthetic data often fails to capture complex real-world physics (e.g., flash illumination, turbulence), limiting generalization.\n*   **Calibration Challenges:** Event cameras require new calibration methods (fiducial tags) as standard checkerboards fail.\n*   **Hallucination Risks:** Diffusion priors can introduce \"detrimental aliens\" in 3D reconstruction (HAD), requiring hallucination-aware filtering.\n*   **Cultural Gaps:** Text-to-image models exhibit cultural gaps, potentially misrepresenting specific cultural contexts in heritage applications.\n\n## Recommended Final Narrative Emphasis\n1.  **Paradigm Shift:** Emphasize the move from \"Optics First\" to \"Differentiable Acquisition\" and \"Physics-Informed Generative Priors.\"\n2.  **Hardware Innovation:** Highlight metasurfaces and neuromorphic sensors as key enablers of miniaturization and extreme sensing.\n3.  **Societal Impact:** Focus on the active role of CV in cultural heritage (reconstruction, not just digitization) and the transformative potential (and risks) of conversational AI in museums.\n4.  **Evaluation Crisis:** Note the decoupling of metrics from perception and the need for new benchmarks (NTIRE, unpaired data, hallucination-aware metrics).\n5.  **Ethical Considerations:** Highlight epistemic bias in heritage data and the need for robust unlearning/concept erasure techniques to maintain artistic and cultural integrity.\n",
+    "reference_repair": {
+      "applied": true,
+      "applied_markdown_path": "analysis/topic_reconciliations/12_imaging_society_arts.md",
+      "bare_reference_warning_count_after": 0,
+      "deterministic_reference_fix_count": 9,
+      "generated_at": "2026-09-23T19:38:14Z",
+      "invalid_reference_count_after": 0,
+      "invalid_reference_count_before": 3,
+      "model": "mlx-community/Qwen3.6-35B-A3B-OptiQ-4bit",
+      "owner_id": "analysis.topic_reference_repair",
+      "repair_action": "dry_run_no_mutation",
+      "repair_json_path": "analysis/topic_reference_repairs/12_imaging_society_arts.json",
+      "repair_markdown_path": "analysis/topic_reference_repairs/12_imaging_society_arts.md",
+      "status": "succeeded",
+      "validation_json_path": "analysis/topic_reference_repairs/12_imaging_society_arts__validation.json"
+    },
+    "reference_validation": {
+      "bare_reference_warning_count": 0,
+      "citation_count": 35,
+      "invalid_reference_count": 0,
+      "ledger_entry_count": 80,
+      "ledger_path": "analysis/topic_reference_ledgers/12_imaging_society_arts.json",
+      "owner_id": "analysis.topic_reference_validation",
+      "status": "succeeded",
+      "title_mismatch_count": 0,
+      "unknown_reference_count": 0,
+      "validation_json_path": "analysis/topic_reference_validation/12_imaging_society_arts.json",
+      "validation_markdown_path": "analysis/topic_reference_validation/12_imaging_society_arts.md"
+    },
+    "status": "succeeded",
+    "transcript_summary_path": "analysis/exhaustive_summaries/12_imaging_society_arts__transcripts.md"
+  }
+}

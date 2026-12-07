@@ -1,0 +1,139 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 0,
+"program_tier": 2,
+"talk_corroborated": 0
+}
+},
+"generated_at": "2026-09-23T20:01:06Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"computational imaging",
+"computational",
+"imaging",
+"physical modeling",
+"physical",
+"modeling",
+"and vision for society & arts",
+"and",
+"vision",
+"for",
+"society",
+"arts",
+"12 imaging society arts",
+"cvpr 2026 computational imaging cameras displays relighting materials",
+"cvpr",
+"cameras",
+"displays",
+"relighting",
+"materials",
+"cvpr 2026 low-level vision restoration enhancement appearance modeling",
+"low-level",
+"restoration",
+"enhancement",
+"appearance",
+"cvpr 2026 computer vision for society cultural heritage accessibility and arts",
+"computer",
+"cultural",
+"heritage",
+"accessibility"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 247,
+"transcript_segment": 554
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:6okpLAfBfcc:segment:00015",
+"event_media_caption:yt-site-backlog-20260917-gemini:NeXm4dkH_-k:segment:00000",
+"event_media_caption:0qJ_FROgcSc:segment:00001",
+"event_media_caption:yt-site-backlog-20260917-gemini:ENMY8fVFM9A:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:Uuy9arZwWaM:segment:00013",
+"event_media_caption:r7-caption-recovery:DJ5zUeSHqB0:segment:00059",
+"event_media_caption:yt-organizer-channels-20260917-caption:QsUUquWD9eY:segment:00061",
+"event_media_caption:9ku-FzR9vGc:segment:00005",
+"event_media_caption:yt-organizer-channels-20260917-caption:VY_ukM6gIuM:segment:00069",
+"event_media_caption:yt-organizer-channels-20260917-caption:rnAjRWq3ukw:segment:00018",
+"paper_abstract:98e34d0b1c24c22bf78aa2d69e704052aa629fc2a5b7e04031d2f56902e3ec70",
+"paper_abstract:7e30584cd2595e7729b1cc49798c4f54348b6bea92d4b54e13de2d9e8139724f",
+"paper_abstract:296a1b1d7f266423a479078f3441f18c01a5cdf36e1a38abaf7a12084efef42c",
+"paper_abstract:d24c33d9aa4884ae046c9ea9722bd9c1b69f91218149189e56d44098e0f47599",
+"paper_abstract:cvf_findings_cvf_f372f92320f6db9f19cc",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_1a13903dae5fae1690a4",
+"paper_abstract:cvf_findings_cvf_a586f4ca1a952b6873da",
+"paper_abstract:27b432422a7733ef65695bb1b99d8f2fd38f42e5a733673d1b42794f0c70421e",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_NTIRE_cvf_ead702179b5f55d2c62b",
+"paper_abstract:6c1bb432728fb094ba1c39dffb3f7d03a5411005e099fcaaf4a8bc5f0a910fc6"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/12_imaging_society_arts.json",
+"topic_sha256": "8bfd26b70f7255767948e425fb72c87c24fb5b3ead1626a75f5293a2d7bbacfd",
+"unit_count": 801
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 20,
+"path": "storage/paper-matching/cvpr2026-live-production/12_imaging_society_arts/matched_papers.json",
+"priority_paper_count": 16,
+"sha256": "4d68d79dc95d4a85b351b17e87b3042d0cf1a5e47f79f83e8a4d77d11ec56ad1",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:5f85fbb91637a1f02fa64a0b140b9f6a51e7275657fd34b732eb5cc28f0a4b56:0",
+"paper:0e166c3a3d46afbe7788dfa94edfbabdc5d7af43465fbc833eeace4662b13f84:0",
+"paper:240074df67e6cc3fa2b282bf3f53ed4f6b79c8a208870738372b2f9123437642:0",
+"paper:74826aaa2c5d92c7f63478bba721ec07e5934a8c2428418ccaea4baf36916b22:0",
+"paper:e25e8e9a4216b03c7cef8d1850cd6bc7c9112993bdb050a3e536cd70ba2e703c:0",
+"paper:12ff465af2dc4ae0b8b1e083a4a8439aa7d6f042b34fbc05af845202d42dd503:0",
+"paper:79ee73621776ca543547bf687ad2b59a70dd265e3dfe59d3c4da5d3eb7de9132:0",
+"paper:717881f54abb7bb73d2d9e0a9791e27799320c06dbecaace60da5536b016f04f:0",
+"paper:5eea2b962c686364d6e913de80dff51fc91ae6af5fb9d710db74b8d268497b26:0",
+"paper:aaef09c6d7c3c295a5407e9cfb0d9ab04b1ee7481b12f5b9ffab11677f982a7a:0",
+"paper:8f5cf7a3a5eea0e1d9d968eda3c56569c51cffe82cea0681d647786a647e56ee:0",
+"paper:069f4758546f63db2ff81d69ed351bcb4a438579eff178d3569cdf9a784c4de5:0",
+"paper:fb62fe985ed81b47ed508705ceb296e0854ac006c328ee34a7d48fe909a72e1f:0",
+"paper:86ac91295bef6abb8c3107eb5faf63b3187f28528d076180fac7dcb1a74bd531:0",
+"paper:58ead4ba13b9c41ccad2e6c171b161195185a291b3fa47d2d84fad1a3b04b999:0",
+"paper:36aad2c94e5256fb1875376060f3168a1b30f65b78afa6fc3be2a616e5f6814b:0",
+"paper:fe0fff46f94245dd6a38aae09e38faede6821e00e769363ce126b54045848d03:0",
+"proceedings_paper:cvf_findings:cvf_0cb0a7fdf685673c6155:0",
+"paper:062f15ab2718f603c3b9d06cb97560fe077cd0b04e6a20a1f2d7a82d6fb6eafd:0",
+"paper:4c42d872cc08f959b0d8fadc526f52e8b7375f1d2488c8dc90285232020809d1:0",
+"paper:6db8fe39be75fcac2858e6a5261beaeafaff5fec10fe5a4d625250c6644ec5d9:1",
+"paper:6e08f85a27c145e66a4e0a16f5850015d499144c8223ed97deec33e0809ec517:0",
+"paper:80b1241b6fec64d60fb0a579fd55a5e51f24ee0dc9528be0ca8477d023c0b67e:0",
+"paper:c8729545987f0caf12997ba7262e6964a2a72f2ee7979160e34feccbea026a6d:1",
+"proceedings_paper:cvf_findings:cvf_e2f4ec7dbd90d0c76b50:0",
+"proceedings_paper:cvf_findings:cvf_2ad2c3b942e291655ce1:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Computational Imaging, Physical Modeling, and Vision for Society & Arts",
+"topic_id": "12_imaging_society_arts"
+}

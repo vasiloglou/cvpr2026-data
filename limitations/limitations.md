@@ -1,6 +1,6 @@
 # Limitations
 
-Release `cvpr2026-v1.0.0`. Each item comes from the conference's close record.
+Release `cvpr2026-v1.1.0`. Each item comes from the conference's close record.
 
 - **accepted_gap** (cvpr2026-caption-audio-gap): Some CVPR 2026 talks published no captions, and their audio could not be fetched from a public source. They were accepted as explicit coverage gaps: those talks have no transcript in this release, and they are counted in the talk statistics.
 - **refused_support_label** (cvpr2026-refused-acquisition-label): The acquisition stages (discover, download, transcribe) ran under earlier run ids and were admitted by Stage 6, so the production run does not certify them; that support label was refused at close.

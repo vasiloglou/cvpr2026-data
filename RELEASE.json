@@ -1,10 +1,11 @@
 {
-  "bundle_id": "cvpr2026-v1.0.0",
+  "bundle_id": "cvpr2026-v1.1.0",
   "cdn_base_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026",
   "checksum_file": "CHECKSUMS.json",
   "conference": "cvpr2026",
-  "export_manifest_sha256": "3adbd06a28d620046f8e710ee0b3485df4f289000eddc818351e24a305dba554",
+  "export_manifest_sha256": "991584c4652183ea346c0c6d1135b179d8035a69e5dc34fd8443fb91d1cedbd5",
   "family_licenses": {
+    "analysis_reports": "CC-BY-4.0",
     "podcasts": "MIT",
     "presentation_control": "MIT",
     "presentation_manifest": "MIT",
@@ -13,10 +14,12 @@
     "presentation_pdfs": "MIT",
     "reader_catalog": "CC-BY-4.0",
     "reader_text": "MIT",
+    "redistributed_papers": "as stated at the source (per item in each folder's index.jsonl)",
     "transcripts": "CC-BY-NC-ND-4.0"
   },
   "hf_dataset_url": "https://huggingface.co/datasets/vasiloglou/cvpr2026-data",
   "included_families": [
+    "analysis_reports",
     "podcasts",
     "presentation_control",
     "presentation_manifest",
@@ -25,6 +28,7 @@
     "presentation_pdfs",
     "reader_catalog",
     "reader_text",
+    "redistributed_papers",
     "transcripts"
   ],
   "public_repo_url": "https://github.com/vasiloglou/cvpr2026-data",

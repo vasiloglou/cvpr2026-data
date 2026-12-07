@@ -1,0 +1,137 @@
+{
+"chunk_limit": 28,
+"evidence_importance": {
+"program_prominence": {
+"sources": [
+{
+"path": "cache/source-discovery/cvpr2026-live-production-r10-main-paper-corpus/program-schedule/program-schedule-e6aaad15bf519906/body.bin",
+"sha256": "e6aaad15bf5199061d69082392ec31d94b6cd477706c9b168115d09837ee5b84",
+"title_count": 140
+}
+],
+"titles_by_tier": {
+"2": 140
+}
+},
+"selected_importance_counts": {
+"matched_rank": 1,
+"program_tier": 4,
+"talk_corroborated": 4
+}
+},
+"generated_at": "2026-09-23T20:01:06Z",
+"index_digest_sha256": "181ca80ebd412032de95ddc5c895b74ae04a0edbbd71932870580457a34f20b0",
+"keywords": [
+"real-world vision",
+"real-world",
+"vision",
+"driving",
+"remote sensing",
+"remote",
+"sensing",
+"and industrial verticals",
+"and",
+"industrial",
+"verticals",
+"11 realworld domain deployment",
+"realworld",
+"domain",
+"deployment",
+"cvpr 2026 foundation models autonomous driving simulation",
+"cvpr",
+"foundation",
+"models",
+"autonomous",
+"simulation",
+"cvpr 2026 remote sensing agriculture maritime industrial inspection vision",
+"agriculture",
+"maritime",
+"inspection",
+"cvpr 2026 open-world real-world domain deployment",
+"open-world"
+],
+"live_provider_calls_made": false,
+"llm_full_read": {
+"input_kind_counts": {
+"paper_abstract": 680,
+"transcript_segment": 1687
+},
+"receipt_path": "storage/workflow-runs/cvpr2026-live-production/14A-llm-full-read-extraction-receipt.json",
+"receipt_sha256": "10aa2c415ddb5560e8745043c48e00cd2d6e9ec01a1e13607c342776850c2765",
+"selected_unit_ids": [
+"event_media_caption:yt-organizer-channels-20260917-caption:ZsnE_1bwfeU:segment:00001",
+"event_media_caption:yt-organizer-channels-20260917-caption:KZNItbQMFrk:segment:00001",
+"event_media_caption:7yopMOFDlFQ:segment:00014",
+"event_media_caption:yt-organizer-channels-20260917-gemini:vlTTg1puPo4:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:OZNlhfIKoec:segment:00011",
+"event_media_caption:r6-asr-fallback:vS5BtNxXTbM:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:8MgX61rXzU4:segment:00005",
+"event_media_caption:yt-organizer-channels-20260917-caption:RjE87W3xqg8:segment:00035",
+"event_media_caption:yt-organizer-channels-20260917-caption:T8Z1Og8S_Xs:segment:00000",
+"event_media_caption:yt-organizer-channels-20260917-caption:TeGwJLExWpY:segment:00069",
+"paper_abstract:5a53d162a22a89fa6f95eb5250e1f3cbf3fe100240e69ffc8dbf2115d900de83",
+"paper_abstract:293c218dd6aa8d17c362d72d018cc33ac3324b3dde3cbe638e4f8c10d9fc41a7",
+"paper_abstract:b914232083f69a145ef887823394c68586db202dd910b1abe027e80663439e2a",
+"paper_abstract:376e46469f98d2b250c4eead2040dbcffc1d64fec94190d704fb998eae3521f4",
+"paper_abstract:283312251a6396154ff001d807fb3f853b0efb903c096a9c6ceaa216a55b06a4",
+"paper_abstract:openaccess.thecvf.com_CVPR2026_workshops_DriveX_cvf_d1a9bed2a988fa06c740",
+"paper_abstract:452f064409e6212dea40069ac7772bbfdaf087d84cd14f647daf3a3ee9951cbc",
+"paper_abstract:thecvf.com_CVPR_2026_Workshop_MONTI_ungimIbh95",
+"paper_abstract:thecvf.com_CVPR_2026_Workshop_WDFM-EAI_8U9k9P9gHL",
+"paper_abstract:febe0d966d1e42ee93853eeed466a0a089c312ba115f7b62953219a49efa96eb"
+],
+"status": "succeeded",
+"topic_path": "storage/extractions/cvpr2026-live-production/llm-full-read/by-topic/11_realworld_domain_deployment.json",
+"topic_sha256": "417911d28b05737cb29fe470706a4e0ddaa5fbf37eddf76dcceaa194cf2432c2",
+"unit_count": 2367
+},
+"owner_ref": "analysis.gpt_researcher_stage",
+"paper_matching": {
+"paper_count": 3,
+"path": "storage/paper-matching/cvpr2026-live-production/11_realworld_domain_deployment/matched_papers.json",
+"priority_paper_count": 9,
+"sha256": "efc043b5634c887dfc0bc7ba62526527ce18c2892890d8c1db9de668d9e8e326",
+"status": "available"
+},
+"provider_calls_made": false,
+"retrieval_mode": "deterministic_keyword_sidecar_scan",
+"run_id": "cvpr2026-live-production",
+"schema_version": 1,
+"secrets_copied": false,
+"selected_chunk_ids": [
+"paper:e77a73075e91d23257a762be21426ceebed9049d1f01f2cbc8e714fa2d75c340:0",
+"paper:b60cf5110a2189ba6005a4d6fdddc793d2fa48ee3704116e640725630c97edb2:0",
+"paper:607d867f0a323270300d494cf49bedc265204ccb398062b4cb26755e448ab61f:0",
+"paper:283312251a6396154ff001d807fb3f853b0efb903c096a9c6ceaa216a55b06a4:0",
+"paper:0bdd98819b920a0da67e9ea270b308ef9fdd051d232b53ad16e06266c737bd46:0",
+"paper:561bdb82e728eee8a11edf347aa8f55c34df6636c7b125bea11cadacec87b999:0",
+"paper:e0f2865aae1291c1c5715f3f263efd5cdebb4617f7134f3d530695db94b13ae3:0",
+"paper:79ee73621776ca543547bf687ad2b59a70dd265e3dfe59d3c4da5d3eb7de9132:0",
+"paper:540aa33c552e4f0acd8ef4a9b2a376c6addca690f619c3681c71853f38cd5784:0",
+"paper:723c0f07487ce777ab7300e6eebfa5d5da77455c2c90b6475159915cb1f4f23a:0",
+"paper:83ad3f5f6f4b3a662b5de61ab82efa91a6c5f0fcb3d628a6b8b242695fa699ee:0",
+"paper:975c25b242df592769852182b408435d1efe09476b7f095f57bdb2cf7b998430:0",
+"proceedings_paper:cvf_findings:cvf_8ef3adff1e454fc21288:0",
+"proceedings_paper:cvf_findings:cvf_e39db836dcc2480f1d4f:0",
+"proceedings_paper:cvf_findings:cvf_22ede4844e6d4f58af23:0",
+"proceedings_paper:cvf_findings:cvf_87c0804fba7f3ef62d36:0",
+"proceedings_paper:cvf_findings:cvf_867b284f76f86707276e:0",
+"proceedings_paper:cvf_findings:cvf_dde237814cb7a90ebfab:0",
+"proceedings_paper:cvf_findings:cvf_f372f92320f6db9f19cc:0",
+"paper:05be118d42fde34d80274d7e4d3141215e6ef3ce61b6491e7a56ac8d0c0db104:0",
+"paper:109b78b9417a1101cfc430e416a04c0c8d2351dd6f9d43124596c7aceae7af3f:0",
+"paper:2d6c7896320da62d8b6b68aca67f4f2d6fa17b52720184fd8f7b2f2f0d6942c6:0",
+"paper:5c37c60e355baffd7c47c25a02d3c69d7ce6324f026df669a78feeb16c440099:0",
+"paper:860b92c1c41be4ea92bb05087050a2f28d4d7cac000bf159b9d54fc1a33ce50a:1",
+"paper:8f40dbeea02ec7e9dc8bb76094f46eee805977647eadbe70cdafbf34c36ee83e:1",
+"paper:9ee3fa824cfb4c0097f10992d955a987ac75573a8b835279b634ababaf2ba846:0",
+"event_media_caption:-4oS_yo7MY4:0",
+"event_media_caption:-6zdbx3bN6g:0"
+],
+"source_families": {
+"main_conference": 26,
+"workshop": 0
+},
+"title": "Real-World Vision: Driving, Remote Sensing, and Industrial Verticals",
+"topic_id": "11_realworld_domain_deployment"
+}

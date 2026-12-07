@@ -1,0 +1,659 @@
+{
+  "analysis_feed": {
+    "representative_examples": [
+      "Hawk, V2DROP, and ZOO Prune for aggressive, semantic-aware MLLM token pruning.",
+      "MVP for neural-centric, decode-free video processing that bypasses traditional RGB pipelines.",
+      "SEELE and Foundry for extreme compression and mobile rendering of 3D point clouds and Gaussians.",
+      "ViT3 and CATS for linear-complexity Test-Time Training and confidence-driven Test-Time Scaling.",
+      "Space Edge AI Computer for hardware-validated extreme edge deployment in Low Earth Orbit."
+    ],
+    "risks_or_caveats": [
+      "Hardware fragmentation: Optimizations tailored for specific NPUs or TPUs may not generalize across the broader edge ecosystem.",
+      "Aggressive token pruning can inadvertently remove task-critical visual details if the importance metric is too coarse or context-agnostic.",
+      "Test-time optimization can severely degrade model calibration (overconfidence) if sharpness minimization is not enforced.",
+      "Naive early-exit methods can suffer from confident-but-wrong predictions because deep networks consolidate semantic decisions in their final layers."
+    ],
+    "what_to_emphasize": [
+      "The critical shift toward 'NPU-first' model design, where hardware constraints dictate architecture from the ground up.",
+      "The rapid maturation of Test-Time Scaling, Test-Time Training (TTT), and dynamic compute allocation as primary methods for boosting edge model reasoning.",
+      "The success of extreme token reduction and KV cache pruning strategies in making long-context video and MLLMs viable on edge devices.",
+      "Real-world validations of extreme edge AI, such as nanosatellite deployments and real-time mobile 3D Gaussian Splatting."
+    ]
+  },
+  "category": "transcripts",
+  "chunk_count": 5,
+  "chunk_summaries": [
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "Hawk and COM for MLLM token/parameter pruning.",
+          "MVP for neural-centric, decode-free video processing.",
+          "Foundry and SGI for extreme compression of 3D point clouds and 2D Gaussians.",
+          "FPP for calibrated test-time prompt tuning.",
+          "Taskit and CRAFT for memory-constrained, surrogate-based fine-tuning."
+        ],
+        "risks_or_caveats": [
+          "Aggressive token pruning can inadvertently remove task-critical visual details if the importance metric is too coarse or context-agnostic.",
+          "Test-time optimization can severely degrade model calibration (overconfidence) if sharpness minimization is not enforced.",
+          "Memory prior models that assume linear growth with depth break down for Transformer architectures due to parallel Q/K/V branches.",
+          "Fixed pruning orders in progressive pruning often lead to suboptimal solutions; dynamic, adaptive scheduling is required."
+        ],
+        "what_to_emphasize": [
+          "The transition from human-centric to machine-centric media pipelines (e.g., bypassing RGB decoding for direct feature extraction).",
+          "The critical role of KV cache reduction in MLLMs through head-aware visual token pruning.",
+          "The use of physics-inspired optimization (Hamiltonian dynamics) and surrogate models to stabilize and accelerate training.",
+          "Hardware-validated efficiency gains, specifically benchmarks run on edge devices like the Jetson Orin Nano."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 5,
+      "chunk_index": 1,
+      "key_points": [
+        "Token and parameter pruning are critical for MLLM efficiency; methods like Hawk prune over 80% of visual tokens to reduce KV cache and latency, while COM jointly prunes parameters and tokens to meet strict FLOPs budgets.",
+        "Edge-specific distillation enables 3D and spatial models to run on-device, exemplified by Foundry compressing 3D foundation models into just 16 'super tokens'.",
+        "Traditional video processing pipelines are being replaced by machine-centric, neural-native representations (e.g., MVP) that skip full RGB decoding, reducing latency by up to 89%.",
+        "Test-time optimization and scaling require careful calibration; methods like FPP pre-train prompts to start in flatter loss regions, preventing the overconfidence seen in standard test-time tuning.",
+        "Algorithmic optimizations, such as the physics-inspired Hamiltonian optimizer (Hamiposi) and REFTA (which avoids explicit tensor weight reconstruction), stabilize training and drastically cut memory overhead.",
+        "Continual learning on edge devices (e.g., Jetson Orin Nano) is made feasible by task-aware sparse prompting (CPS Prompt), which cuts peak memory by 1.6x compared to baselines."
+      ],
+      "narrative": "The deployment of large-scale vision and multimodal models is increasingly constrained by memory, computation, and latency limits, particularly on edge devices. To bridge this gap, the research community is moving beyond simple quantization toward holistic, hardware-aware algorithmic redesigns. A major theme is the elimination of redundant computation. For instance, in video analytics, the MVP framework abandons human-centric RGB decoding in favor of a neural-centric pipeline that reuses Implicit Neural Representation (INR) features, slashing latency by up to 89%. Similarly, in Multimodal Large Language Models (MLLMs), visual tokens dominate the KV cache and attention costs. Methods like Hawk and COM address this by dynamically pruning up to 80% of visual tokens based on attention-head importance and task relevance, proving that not all visual information is necessary for downstream reasoning.\n\nFurthermore, test-time scaling and adaptation are evolving to be more robust. While test-time prompt tuning improves accuracy, it often destroys model calibration, making models overconfident. Solutions like FPP mitigate this by pre-training prompts to settle in flatter minima, ensuring reliable test-time adaptation without extra computational cost. In the 3D domain, models like Foundry and SGI (Structured 2D Gaussians) are compressing massive spatial representations into compact formats—such as 16 super tokens or seed-based Gaussians—enabling gigapixel and 3D scene rendering on low-end devices. Ultimately, these innovations highlight a paradigm shift: efficiency is no longer just a post-training afterthought, but a foundational design principle integrated into the architecture, training dynamics, and test-time execution of modern vision systems.",
+      "notable_evidence": [
+        {
+          "claim": "Hawk prunes 80.2% of visual tokens, retains 96.0% of original performance, and achieves a 1.34x end-to-end speedup while reducing KV cache from 668 MB to 148 MB.",
+          "source_labels": [
+            "event_media_caption:4b6uJ0LLX_w"
+          ],
+          "unit_ids": [
+            "event_media_caption:4b6uJ0LLX_w:segment:00000",
+            "event_media_caption:4b6uJ0LLX_w:segment:00008"
+          ]
+        },
+        {
+          "claim": "The MVP neural-centric video pipeline achieves up to 89% lower latency compared to CPU codec pipelines and 78% lower latency than full INR decoding by avoiding full RGB frame reconstruction.",
+          "source_labels": [
+            "event_media_caption:1w1dWhU1T-g"
+          ],
+          "unit_ids": [
+            "event_media_caption:1w1dWhU1T-g:segment:00007",
+            "event_media_caption:1w1dWhU1T-g:segment:00008"
+          ]
+        },
+        {
+          "claim": "Foundry distills 3D foundation models into a compact student model using only 16 super tokens, preserving geometric structures for edge deployment.",
+          "source_labels": [
+            "event_media_caption:0IFY3aNXg9A"
+          ],
+          "unit_ids": [
+            "event_media_caption:0IFY3aNXg9A:segment:00004",
+            "event_media_caption:0IFY3aNXg9A:segment:00007"
+          ]
+        },
+        {
+          "claim": "CPS Prompt enables continual learning on Jetson Orin Nano edge hardware, achieving 1.6x less peak memory and 1.5x shorter training times compared to baselines.",
+          "source_labels": [
+            "event_media_caption:3U_KpEJf8LQ"
+          ],
+          "unit_ids": [
+            "event_media_caption:3U_KpEJf8LQ:segment:00006"
+          ]
+        },
+        {
+          "claim": "CRAFT utilizes a 0.5B surrogate language model to fine-tune LVLMs, reducing GPU memory usage by over half and cutting training time by almost 80%.",
+          "source_labels": [
+            "event_media_caption:2kjiDazOkW8"
+          ],
+          "unit_ids": [
+            "event_media_caption:2kjiDazOkW8:segment:00007"
+          ]
+        },
+        {
+          "claim": "NSC Merging combines LoRA adapters with a constant cost regardless of generation length, requiring only 13.3 minutes for optimization compared to 104 minutes for ADA merging.",
+          "source_labels": [
+            "event_media_caption:3DIgdq8pxIo"
+          ],
+          "unit_ids": [
+            "event_media_caption:3DIgdq8pxIo:segment:00006",
+            "event_media_caption:3DIgdq8pxIo:segment:00007"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can dynamic token pruning algorithms optimally balance exploitation (pruning known redundant tokens) and exploration (re-evaluating pruned tokens) without adding significant overhead?",
+        "Can neural-centric video pipelines (like MVP) completely replace traditional non-differentiable codecs (like H.264) across all downstream machine-centric tasks?",
+        "What are the theoretical limits of compressing 3D foundation models into 'super tokens' before critical geometric and semantic structures are irreversibly lost?",
+        "How can test-time scaling mechanisms dynamically allocate compute (NFE) to heterogeneous image regions without requiring a heavy secondary predictor network?"
+      ],
+      "summary": "Recent advancements in efficient, scalable, and on-device vision systems demonstrate a concerted shift toward optimizing massive foundation models for resource-constrained environments. Researchers are tackling computational bottlenecks through a multi-pronged approach: aggressive token and parameter pruning (e.g., Hawk, COM, CRAFT), knowledge distillation tailored for edge deployment (e.g., Foundry for 3D point clouds, SKD), and fundamental architectural redesigns that bypass traditional inefficiencies (e.g., MVP's neural-centric video pipeline, REFTA's tensorized fine-tuning). Test-time scaling and optimization are also prominent, with methods like FPP addressing calibration issues during test-time prompt tuning, and adaptive compute allocation strategies dynamically routing resources to difficult image regions. These innovations collectively achieve dramatic reductions in memory footprint, KV cache size, and inference latency—often validating performance on edge hardware like the Jetson Orin Nano—without significantly compromising state-of-the-art accuracy.",
+      "tensions_or_contrasts": [
+        "Accuracy vs. Efficiency: Methods like ADA merging achieve high accuracy but suffer from prohibitive per-token costs (104 minutes), whereas NSC merging drops this to 13.3 minutes by leveraging null space compression.",
+        "Test-Time Scaling Depth vs. Width: In multimodal models, increasing Chain-of-Thought depth without sufficient width (exploration) can cause accuracy to collapse, as seen with Llama 3.2 Vision dropping to 7% accuracy due to narrow exploration.",
+        "Parameter Pruning vs. Token Pruning: While complementary, applying parameter pruning masks directly to weight matrices can cause redundant heads to produce uniform attention maps, which dominates and corrupts token importance estimation if not decoupled.",
+        "Test-Time Tuning vs. Calibration: Standard test-time prompt tuning via entropy minimization improves accuracy but makes models overconfident (increasing calibration error); FPP resolves this by pre-training prompts to start in flatter minima."
+      ],
+      "topic_id": "08_efficient_edge_vision",
+      "unit_count": 148
+    },
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "Space Edge AI Computer (EAC) for 12W orbital deployment.",
+          "I-Shift and SpecTem for adaptive, dual-model (draft/target) reasoning.",
+          "Higheredit for 4K image editing via low-res proxies.",
+          "Otto for communication-efficient multi-GPU diffusion."
+        ],
+        "risks_or_caveats": [
+          "Aggressive pruning or thresholding in circuit discovery can lead to the loss of essential computational edges, hurting model sufficiency.",
+          "Naive inpainting and local editing often fail to account for global context like shadows and lighting, resulting in unnatural artifacts.",
+          "Upcycling dense models to MoE without breaking expert symmetry can lead to unstable training and routing collapse."
+        ],
+        "what_to_emphasize": [
+          "The shift from static model compression to dynamic, test-time scaling and adaptive compute allocation (e.g., slow-fast reasoning).",
+          "The critical role of KV cache optimization and token pruning in making long-context video understanding and high-res image generation viable.",
+          "Real-world validations of extreme edge AI, such as nanosatellite deployments and neuromorphic SNN tracking."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 5,
+      "chunk_index": 2,
+      "key_points": [
+        "Test-time scaling and adaptive reasoning (e.g., CATS, I-Shift, SpecTem) dynamically allocate compute based on task difficulty or model confidence, allowing smaller models to match or outperform larger counterparts.",
+        "KV cache compression via multi-head SVD and attention-aware partial decompression achieves up to 5x memory reduction in Vision-Language Models (VLMs) without retraining.",
+        "Generative model inference is accelerated through multiscale speculative decoding, second-order caching (D2 Cache), and low-resolution proxy editing (Higheredit) that scales 1K training to 4K inference.",
+        "The Otto framework reduces cross-GPU communication latency in parallel diffusion inference by transmitting only highly dynamic latent subblocks.",
+        "Extreme edge deployment is validated by the Space Edge AI Computer (EAC), running LLMs and vision pipelines on a 12W, 32 TOPS nanosatellite payload without active cooling.",
+        "Cluster-aware upcycling transforms pre-trained dense models into sparse Mixture-of-Experts (MoE) architectures, using SVD and self-distillation to prevent routing collapse and reduce training costs.",
+        "Spiking Neural Networks (SNNs) provide an ultra-low-power baseline (SDTrack) for event-based visual tracking, outperforming traditional ANNs on neuromorphic hardware.",
+        "Automated circuit discovery and Boolean pruning masks isolate critical model substructures, enabling up to 70% weight pruning while improving accuracy and bias invariance."
+      ],
+      "narrative": "The trajectory of computer vision and multimodal AI is increasingly defined by the tension between scaling laws and deployment constraints. As models grow to tens of billions of parameters, deploying them for real-time, on-device, or high-resolution tasks becomes prohibitive. To bridge this gap, researchers are pioneering adaptive 'slow-fast' architectures. Systems like the I-Shift GUI agent and the SpecTem long-video understanding framework utilize lightweight draft models for dense, rapid perception, invoking heavy target models only for sparse, complex reasoning. This paradigm is mirrored in test-time scaling approaches like CATS, which uses confidence-driven reinforcement learning to calibrate model uncertainty and route difficult queries to expert models, achieving a highly efficient scaling slope.\n\nIn the generative domain, the sequential bottleneck of autoregressive models and the iterative cost of diffusion models are being dismantled. Multiscale speculative decoding leverages low-resolution drafters to predict high-resolution outputs, while the D2 Cache method refines diffusion steps using stable second-order data. For distributed generation, the Otto framework minimizes PCIe bottlenecks by dynamically polling and transmitting only the most informative latent subblocks across GPUs. Meanwhile, Higheredit circumvents the quadratic cost of high-resolution attention by editing a low-resolution proxy and using local window attention, enabling 4K inference from 1K training data.\n\nAt the hardware level, the push for extreme edge AI is yielding remarkable results. The Space Edge AI Computer successfully ran concurrent vision and LLM workloads in Low Earth Orbit within a strict 12W power envelope, utilizing decoupled hardware and zero-virtualization middleware. Similarly, neuromorphic computing is being harnessed via SNNs for event-based tracking, offering massive energy savings. Ultimately, whether through KV cache compression, MoE upcycling, or hardware-aware OpenVINO deployments, the field is proving that massive scale is not a prerequisite for state-of-the-art performance if computation is allocated intelligently.",
+      "notable_evidence": [
+        {
+          "claim": "A 12-watt, 32 TOPS edge AI computer can successfully run generative AI and concurrent vision workloads on a nanosatellite in Low Earth Orbit without active cooling.",
+          "source_labels": [
+            "talk_008"
+          ],
+          "unit_ids": [
+            "event_media_caption:5rXaVh64G5U:segment:00052",
+            "event_media_caption:5rXaVh64G5U:segment:00055",
+            "event_media_caption:5rXaVh64G5U:segment:00057"
+          ]
+        },
+        {
+          "claim": "Adaptive slow-fast reasoning allows a 2.5B parameter GUI agent (I-Shift) to match or outperform 12B and 27B parameter models by allocating compute only when precise visual grounding is required.",
+          "source_labels": [
+            "event_media_caption:719r5yWxbtI"
+          ],
+          "unit_ids": [
+            "event_media_caption:719r5yWxbtI:segment:00000",
+            "event_media_caption:719r5yWxbtI:segment:00009",
+            "event_media_caption:719r5yWxbtI:segment:00010"
+          ]
+        },
+        {
+          "claim": "KV cache compression using multi-head SVD and attention-aware partial decompression achieves up to 5x memory reduction in VLMs without significant performance loss.",
+          "source_labels": [
+            "event_media_caption:4vSqtnzo3NQ"
+          ],
+          "unit_ids": [
+            "event_media_caption:4vSqtnzo3NQ:segment:00002",
+            "event_media_caption:4vSqtnzo3NQ:segment:00007"
+          ]
+        },
+        {
+          "claim": "Competence Aware Test-time Scaling (CATS) achieves a steep scaling slope of 3.65 by using confidence-driven RL to calibrate uncertainty and dynamically route tough problems.",
+          "source_labels": [
+            "event_media_caption:9Tb52KJgu0g"
+          ],
+          "unit_ids": [
+            "event_media_caption:9Tb52KJgu0g:segment:00000",
+            "event_media_caption:9Tb52KJgu0g:segment:00001"
+          ]
+        },
+        {
+          "claim": "The Otto framework drastically reduces inter-GPU data exchange in parallel diffusion inference by transmitting only subblocks with large activation feature deviations.",
+          "source_labels": [
+            "event_media_caption:9FmY2tyx1sI"
+          ],
+          "unit_ids": [
+            "event_media_caption:9FmY2tyx1sI:segment:00001",
+            "event_media_caption:9FmY2tyx1sI:segment:00004"
+          ]
+        },
+        {
+          "claim": "Cluster-aware upcycling of dense models into Mixture-of-Experts (MoE) architectures prevents routing collapse and preserves pre-trained knowledge better than sparse upcycling.",
+          "source_labels": [
+            "event_media_caption:7g0eyIBZ_u0"
+          ],
+          "unit_ids": [
+            "event_media_caption:7g0eyIBZ_u0:segment:00005",
+            "event_media_caption:7g0eyIBZ_u0:segment:00011",
+            "event_media_caption:7g0eyIBZ_u0:segment:00013"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can interactive visual agents seamlessly partition compute between extreme edge devices (like smart glasses) and cloud servers without introducing latency or privacy risks?",
+        "Can automated circuit discovery methods completely eliminate the need for manual threshold tuning while guaranteeing the retention of complex, multi-step reasoning behaviors?",
+        "How can spatial and temporal consistency be maintained in 3D and long-video models when aggressive token pruning and KV cache eviction strategies are applied?",
+        "Will diffusion-based decoding fully replace autoregressive generation in LLMs and VLMs to overcome sequential hardware bottlenecks?"
+      ],
+      "summary": "Recent advancements in efficient, scalable, and on-device vision demonstrate a concerted shift toward overcoming the computational bottlenecks of large foundation models, particularly in generative media, video understanding, and embodied agents. Key innovations include test-time scaling and adaptive reasoning frameworks, such as SpecTem and I-Shift, which decouple fast, lightweight perception from heavy, slow reasoning to drastically reduce latency and memory usage. In generative AI, techniques like multiscale speculative decoding, D2 Cache (second-order data caching), and the Otto multi-GPU framework significantly accelerate diffusion and autoregressive models while minimizing communication overhead. Furthermore, extreme edge deployments are becoming viable through hardware-aware optimizations, exemplified by the 12-watt Space Edge AI Computer validated in Low Earth Orbit and ultra-low-power Spiking Neural Networks (SNNs) for event-based tracking. Architectural efficiency is also being pushed via cluster-aware Mixture-of-Experts (MoE) upcycling and targeted KV cache compression, enabling massive parameter reductions without sacrificing zero-shot or fine-tuned performance.",
+      "tensions_or_contrasts": [
+        "Dense vs. Sparse Scaling: While dense models scale predictably, their training and inference costs grow linearly/quadratically, driving the need for sparse architectures (MoE) which suffer from initialization symmetry and routing collapse if not upcycled carefully.",
+        "Cloud vs. Edge Compute: Running highly interactive agents on wearables (e.g., smart glasses) faces severe battery and latency trade-offs, often forcing reliance on standalone edge servers or cloud offloading rather than pure on-device processing.",
+        "Autoregressive vs. Diffusion Decoding: Autoregressive models are bottlenecked by sequential token generation, whereas diffusion-based LLMs and speculative decoding attempt to process blocks of tokens in parallel to unlock hardware utilization.",
+        "Full-Image vs. Proxy Rendering: High-resolution (4K) image editing causes OOM errors and quadratic attention costs, contrasting with methods that edit low-resolution proxies first to guide high-resolution generation."
+      ],
+      "topic_id": "08_efficient_edge_vision",
+      "unit_count": 164
+    },
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "Mobile AI Challenge winners achieving sub-40ms latency for high-resolution image enhancement on smartphone NPUs.",
+          "SegQuant enabling hardware-native INT4/INT8 inference for diffusion models deployed in production at Kuaishou.",
+          "ParallelVLM and D-Flash demonstrating how speculative decoding can eliminate mutual-waiting bottlenecks in VLMs."
+        ],
+        "risks_or_caveats": [
+          "Over-optimizing for specific mobile chipsets (e.g., Snapdragon vs. Dimensity) risks fragmenting model development and reducing cross-platform portability.",
+          "Aggressive token pruning and merging, if not carefully guided by sensitivity metrics, can destroy fine-grained spatial context necessary for dense prediction tasks.",
+          "Relying heavily on test-time scaling increases the variance in inference latency, which may violate strict real-time deadlines in applications like autonomous driving or robotics."
+        ],
+        "what_to_emphasize": [
+          "The critical shift toward 'NPU-first' model design, where hardware constraints dictate architecture from the ground up.",
+          "The rapid maturation of test-time scaling and speculative decoding as primary methods for accelerating autoregressive generation.",
+          "The success of extreme token reduction and caching strategies (e.g., SenseCache, MetaCompress) in making video and 3D generation viable on edge devices."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 5,
+      "chunk_index": 3,
+      "key_points": [
+        "NPU-first architectural design is proving superior to mobile GPUs for edge inference, with dedicated accelerators achieving nearly 4x speedups when models are restricted to hardware-native operators.",
+        "Token pruning and merging techniques, such as ZOO Prune (zeroth-order gradient estimation) and MetaCompress, are reducing VLM FLOPs by over 90% while maintaining accuracy in long-context and multi-turn scenarios.",
+        "Parallel and speculative decoding frameworks (e.g., ParallelVLM, D-Flash, Flash mesh) are eliminating autoregressive mutual-waiting bottlenecks, achieving up to 8x speedups in video and 3D generation.",
+        "Advanced quantization methods, including SegQuant for diffusion models and Quad for multi-LoRA dynamic switching, are bridging the gap between high-fidelity generation and the strict memory limits of edge devices.",
+        "Test-time scaling is being leveraged to improve model robustness and reasoning, utilizing techniques like Self-Critical Inference (SCI) and adaptive Chain of Thought (REGION) to dynamically allocate compute based on task difficulty."
+      ],
+      "narrative": "As vision and multimodal foundation models scale to process high-resolution images, long videos, and 3D environments, they hit a severe 'memory and compute wall' that precludes practical deployment. In response, the CVPR 2026 landscape demonstrates a concerted pivot toward extreme efficiency and on-device execution. Instead of treating hardware as an afterthought, researchers are adopting an 'NPU-first' mentality. By restricting architectures to operators natively supported by mobile Neural Processing Units (NPUs) and utilizing aggressive INT8/INT4 quantization, models are achieving real-time performance on consumer smartphones—such as 4K image super-resolution in 5 milliseconds and high-fidelity video reenactment at 15 FPS. Concurrently, the algorithmic frontier is dominated by dynamic compute allocation. Methods like 'Thinking Width' and 'Slimmable ConvNeXt' allow models to adjust their capacity on the fly based on input difficulty or battery constraints. For autoregressive bottlenecks, parallel speculative decoding and sensitivity-based caching (e.g., SenseCache) are drastically cutting latency. Finally, test-time scaling is redefining how small models compete with massive cloud counterparts; by generating multiple reasoning traces or using consensus entropy to route uncertain queries, edge models can punch far above their weight class, ensuring privacy, low latency, and high reliability in real-world applications.",
+      "notable_evidence": [
+        {
+          "claim": "Designing models exclusively with NPU-native primitives allows dedicated mobile accelerators to outperform general-purpose mobile GPUs by nearly 4x in inference speed.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-lost-recordings-20260917-caption:9CW6fEbMEf0:segment:00074",
+            "event_media_caption:yt-lost-recordings-20260917-caption:9CW6fEbMEf0:segment:00075"
+          ]
+        },
+        {
+          "claim": "Zeroth-order gradient estimation for token pruning (ZOO Prune) can reduce VLM computation from 11.8 TeraFLOPs to just 0.9 TeraFLOPs while maintaining strong performance.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:r6-asr-fallback:hcISrGVxFhY:segment:00000",
+            "event_media_caption:r6-asr-fallback:hcISrGVxFhY:segment:00001"
+          ]
+        },
+        {
+          "claim": "Binarizing QK attention to 1-bit preserves directional similarity and achieves a 1.51x throughput speedup over FlashAttention-2 for vision and diffusion transformers.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:r6-asr-fallback:dJY4toAW6nQ:segment:00000"
+          ]
+        },
+        {
+          "claim": "Parallel speculative decoding using block diffusion models as drafters (D-Flash) can achieve up to 8x speedups in autoregressive decoding without loss of accuracy.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:IjwaqrGb670:segment:00065",
+            "event_media_caption:yt-organizer-channels-20260917-caption:IjwaqrGb670:segment:00066"
+          ]
+        },
+        {
+          "claim": "The Pico learned image codec runs on an iPhone 17 faster than most state-of-the-art ML codecs run on a V100 GPU, achieving 2.3x to 3x bitrate savings over HEIC and AV1.",
+          "source_labels": [
+            "talk"
+          ],
+          "unit_ids": [
+            "event_media_caption:r6-asr-fallback:clZFZ4hJ_5M:segment:00000"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can the community standardize NPU evaluation metrics when hardware compatibility and operator support vary so drastically between vendors like Qualcomm, MediaTek, and Apple?",
+        "Can test-time scaling and dynamic compute allocation fully bridge the reasoning and generalization gap between small, edge-deployed models and massive, cloud-based foundation models?",
+        "What are the optimal strategies for maintaining cross-modal alignment geometry when aggressively compressing or continually updating Vision-Language Models on resource-constrained devices?"
+      ],
+      "summary": "The CVPR 2026 discourse on efficient, scalable, and on-device vision highlights a paradigm shift from cloud-dependent parameter scaling to hardware-aware edge deployment and test-time scaling. Researchers are aggressively tackling the quadratic complexity of attention and the memory bottlenecks of autoregressive decoding through innovations like 1-bit QK attention, zeroth-order token pruning, and parallel speculative decoding. A major theme is the 'NPU-first' design philosophy, where models are constrained to hardware-native primitives (e.g., standard 3x3 convolutions and ReLUs) to achieve extreme latency reductions on mobile chipsets like Snapdragon and Dimensity, often outperforming mobile GPUs. Furthermore, test-time scaling—via dynamic compute allocation, counterfactual logit aggregation, and adaptive reasoning traces—is emerging as a critical mechanism to boost the robustness and reasoning capabilities of small, edge-deployed Vision-Language Models (VLMs) without requiring massive parameter increases.",
+      "tensions_or_contrasts": [
+        "Cloud-scale architectural complexity vs. Edge hardware constraints: Advanced operators like deformable convolutions and complex attention mechanisms fail to compile or run efficiently on mobile NPUs, forcing a return to basic 3x3 convolutions and ReLUs for deployment.",
+        "Static vs. Dynamic Graphs: Deploying multi-LoRA models on edge devices clashes with the static graph requirements of mobile chipsets, necessitating novel workarounds like treating LoRA weights as dynamic inputs.",
+        "Accuracy vs. Quantization Degradation: While INT8/INT4 quantization is necessary for mobile memory limits, it often causes severe color shifts and artifacts in iterative models (like UNets in diffusion), requiring deployment-aware quantization and teacher-guided distillation to mitigate."
+      ],
+      "topic_id": "08_efficient_edge_vision",
+      "unit_count": 330
+    },
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "Sana and ReHyAt for linear and recurrent hybrid attention in video diffusion.",
+          "NNGPT and Whittle for LLM-driven, closed-loop Neural Architecture Search.",
+          "Quant Experts and Trunk Quant for advanced, hardware-friendly quantization.",
+          "GridAR for test-time scaling in autoregressive image generation."
+        ],
+        "risks_or_caveats": [
+          "Many efficient architectures (e.g., linear attention) still struggle to match the raw expressiveness and quality of full softmax attention on complex tasks.",
+          "Test-time adaptation and early-exit methods can suffer from instability, catastrophic forgetting, or confident-but-wrong predictions if not carefully calibrated.",
+          "Highly specialized quantization or pruning methods may require custom hardware kernels (e.g., Flash K-Means) to realize actual wall-clock speedups, as standard GPUs are optimized for dense matrix multiplications."
+        ],
+        "what_to_emphasize": [
+          "The shift from quadratic attention to linear, sparse, and recurrent hybrid attention for video and high-resolution image processing.",
+          "The integration of hardware-aware metrics (latency, energy) directly into Neural Architecture Search (NAS) and AutoML pipelines.",
+          "The use of dynamic computation (patch scheduling, token merging, early exits) to adapt inference costs to the complexity of the input data."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 5,
+      "chunk_index": 4,
+      "key_points": [
+        "Architectural innovations like linear attention, state-space models, and recurrent hybrid attention (e.g., ReHyAt, VIT cubed) are replacing quadratic softmax attention to enable real-time video and image processing on edge devices.",
+        "Advanced quantization methods, such as Dense and Additive Sparse Quantization (DASQ) and Quant Experts, exploit hidden weight symmetries and token-dependent channel importance to preserve accuracy at ultra-low bitwidths (e.g., INT8, W4A6).",
+        "Dynamic computation techniques, including early-exit mechanisms (Blend-Skip), dynamic patch scheduling (DDiT), and query-guided token pruning (QuietPrune, FocusUI), adapt computational load based on input complexity and temporal redundancy.",
+        "Hardware-aware Neural Architecture Search (NAS) frameworks (e.g., HWGPT-Bench, NNGPT, Whittle) utilize LLMs and evolutionary search to automatically design networks optimized for specific latency, energy, and memory constraints.",
+        "Test-time scaling and adaptation methods (e.g., GridAR, DOCO) allow models to scale compute during inference for better quality or adapt to continuous domain shifts without requiring full retraining.",
+        "Generative model acceleration is achieved through feature caching (SeeCache), step distillation (Any Flow), and pyramidal resolution scaling (Pyramidal Wan), drastically reducing the latency of video diffusion models."
+      ],
+      "narrative": "The drive to bring artificial intelligence out of the data center and into the physical world has made efficient, scalable, and on-device vision a central theme at CVPR 2026. As foundation models for image and video generation grow to billions of parameters, their deployment on edge devices—such as smartphones, AR glasses, and nano-drones—faces severe bottlenecks in compute, memory, and power. To overcome this, researchers are fundamentally rethinking model architectures. We see a strong shift away from standard quadratic self-attention toward linear, sparse, and recurrent hybrid attention mechanisms that maintain constant memory footprints and scale linearly with sequence length.\n\nSimultaneously, the field of model compression has matured. Simple uniform quantization is being replaced by sophisticated, hardware-aware techniques. Methods like 'Trunk Quant' leverage truncation operations instead of floating-point rounding to save energy, while 'Quant Experts' dynamically routes token-dependent quantization errors to specialized low-rank adapters. This allows models that previously required server-class GPUs to run efficiently on mobile NPUs.\n\nAnother major breakthrough is the automation of efficient model design. Neural Architecture Search (NAS) is no longer just about maximizing accuracy; it is now a multi-objective optimization problem that balances accuracy with latency, energy consumption, and even fairness. Ecosystems like NNGPT demonstrate that LLMs can act as closed-loop designers, generating executable PyTorch code, profiling it on target hardware, and using the execution traces to self-improve. Finally, the paradigm of test-time scaling—allocating more compute at inference for harder problems—is being adapted for vision. However, researchers caution that naive approaches, such as simple early-exits, often fail because deep networks consolidate semantic decisions in their final layers. Instead, adaptive patch scheduling, grid-structured verification, and topology-guided test-time adaptation are proving to be the robust paths forward for dynamic, on-device intelligence.",
+      "notable_evidence": [
+        {
+          "claim": "Linear and hybrid attention mechanisms can drastically reduce the quadratic complexity of video diffusion models, enabling real-time on-device generation with constant memory usage.",
+          "source_labels": [
+            "Efficient Visual Generation on the Edge Device",
+            "Recurrent Hybrid Attention for Video Diffusion Transformers"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:IjwaqrGb670:segment:00079",
+            "event_media_caption:yt-site-backlog-20260917-gemini:GQLTBA97OoY:segment:00000"
+          ]
+        },
+        {
+          "claim": "Token-aware and truncation-based quantization methods preserve model accuracy at ultra-low bitwidths better than traditional uniform quantization, significantly reducing memory footprint and energy cost.",
+          "source_labels": [
+            "One Model, Many Precisions: Towards Flexible and Adaptive Compression for Edge Vision",
+            "Quant Experts"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:ge9SUr72ukQ:segment:00041",
+            "event_media_caption:yt-site-backlog-20260917-gemini:QeWpbFcY_HM:segment:00000"
+          ]
+        },
+        {
+          "claim": "Large Language Models can be utilized as automated, closed-loop designers for Neural Architecture Search (NAS), generating and refining executable neural networks based on hardware execution feedback.",
+          "source_labels": [
+            "NNGPT: A Closed-Loop AutoML System",
+            "From Memorization to Creativity: An LLM as a Neural Network Designer"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-organizer-channels-20260917-caption:r_NHe8wS1uU:segment:00055",
+            "event_media_caption:yt-organizer-channels-20260917-caption:r_NHe8wS1uU:segment:00068"
+          ]
+        },
+        {
+          "claim": "Naive early-exit strategies for efficient inference often fail because deep neural networks consolidate semantic decisions in their final layers, requiring more calibrated gating mechanisms.",
+          "source_labels": [
+            "When Does a Network Commit to a Prediction?"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-caption:uZUR_ryVerc:segment:00000",
+            "event_media_caption:yt-site-backlog-20260917-caption:uZUR_ryVerc:segment:00001"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can deep inner models in Test-Time Training (TTT) overcome severe optimization difficulties, such as vanishing or exploding gradients, during fast online learning?",
+        "What are the definitive scaling laws for initialization and extraction strategies when distilling small language and vision models from massive foundation models?",
+        "How can we effectively manage the memory bandwidth bottleneck for KV caches in long-context video generation on mobile devices without sacrificing temporal consistency?"
+      ],
+      "summary": "The CVPR 2026 proceedings highlight a massive industry and academic push toward deploying highly capable vision, multimodal, and generative models on resource-constrained edge devices. Researchers are aggressively tackling the quadratic complexity of transformers and diffusion models through architectural innovations such as linear attention, recurrent hybrid attention, and dynamic patch scheduling. Advanced quantization techniques—including truncation-based quantization, mixed-precision allocation, and token-aware error reconstruction—are pushing the boundaries of model compression, allowing massive foundation models to run on mobile NPUs and microcontrollers. Furthermore, Neural Architecture Search (NAS) has evolved significantly; modern frameworks now explicitly incorporate hardware constraints (latency, energy, memory) and leverage Large Language Models (LLMs) for automated, closed-loop model design and sub-network extraction. Test-time scaling and adaptation are also prominent, with methods enabling models to dynamically adjust compute budgets at inference or adapt to shifting domains without catastrophic forgetting, bridging the gap between cloud-scale capabilities and edge-scale realities.",
+      "tensions_or_contrasts": [
+        "Early-Exit vs. Semantic Consolidation: While early-exit strategies save compute by halting inference on 'easy' inputs, forensic analysis reveals that semantic decisions often consolidate only in the final layers, making naive early-exit highly prone to confident but incorrect predictions.",
+        "Cloud Scaling vs. Edge Constraints: The industry trend of scaling models with massive datasets and parameters (the 'bitter lesson') directly conflicts with the strict power, memory, and latency budgets of edge devices, forcing a pivot toward distillation, quantization, and specialized architectures.",
+        "Pruning vs. Quantization: There is an ongoing debate over whether structural pruning or ultra-low-bit quantization yields better hardware efficiency, with some researchers arguing that sparsification is essentially a form of quantization when brought down to the bit level."
+      ],
+      "topic_id": "08_efficient_edge_vision",
+      "unit_count": 459
+    },
+    {
+      "analysis_feed": {
+        "representative_examples": [
+          "LLMind (bio-inspired adaptive sampling for VLMs)",
+          "SEELE (mobile-optimized 3D Gaussian Splatting)",
+          "MasQuant (W8A8 quantization for multimodal LLMs)",
+          "ViT3 (linear complexity Test-Time Training)"
+        ],
+        "risks_or_caveats": [
+          "Hardware fragmentation: Optimizations tailored for specific NPUs or TPUs may not generalize across the broader edge ecosystem.",
+          "Error accumulation in Continual Test-Time Adaptation (CTTA) remains a risk if structural or semantic constraints (like those in SPEGC) are not perfectly tuned.",
+          "Over-reliance on synthetic data or dataset condensation (PRISM) might introduce subtle biases that are hard to detect until edge deployment."
+        ],
+        "what_to_emphasize": [
+          "The shift from static model pruning to dynamic, input-conditional computation (routing, patching, token dropping).",
+          "The critical role of algorithm-system co-design, ensuring that theoretical FLOP reductions translate to actual latency improvements on hardware (e.g., FlashAttention compatibility).",
+          "The rise of Test-Time Adaptation (TTA) and Test-Time Training (TTT) as viable, efficient alternatives to full fine-tuning for real-world robustness."
+        ]
+      },
+      "category": "transcripts",
+      "chunk_count": 5,
+      "chunk_index": 5,
+      "key_points": [
+        "Dynamic token and patch routing (e.g., V2DROP, Points-Long, DynaPatch) drastically reduces inference latency for long-video and high-resolution VLMs by allocating compute only to semantically important regions.",
+        "Hardware-algorithm co-design is critical, with methods explicitly targeting NPU/TPU constraints, such as MasQuant's W8A8 quantization for MLLMs and NanoSD's hardware-aware search for image restoration.",
+        "Test-Time Adaptation (TTA) and Test-Time Training (TTT) are maturing, with frameworks like CD-Buffer and SPEGC mitigating catastrophic forgetting in continuous deployment, and ViT3 unlocking linear-complexity TTT for vision.",
+        "3D and spatial computing are reaching the edge, exemplified by SEELE, which achieves real-time 3D Gaussian Splatting on mobile devices via view-dependent scene representation and contribution-aware rasterization.",
+        "Training efficiency is accelerating through innovations like GR-Gauge (gradient redundancy for HPO), PRISM (sparse video dataset condensation), and Heterogeneous Decentralized Diffusion Models (cutting compute by 16x)."
+      ],
+      "narrative": "The transition from cloud-bound massive models to edge-deployable systems is accelerating, driven by the unsustainable compute and memory demands of modern vision-language and diffusion models. A major theme in CVPR 2026 is 'dynamic computation'—models that adapt their resource usage based on input complexity. For instance, Points-Long introduces a dual-mode (focus/standby) architecture for long videos, while LLMind uses bio-inspired Möbius transformations to retain 97% of VQA performance using only 5% of the pixels. Token compression has evolved from static pooling to semantic-aware dropping, as seen in V2DROP and SegMo, which eliminate redundant visual tokens without retraining.\n\nAt the hardware level, researchers are tackling the 'memory wall' head-on. MasQuant resolves smoothing misalignment in MLLMs to enable lossless W8A8 quantization, and SEELE optimizes 3D Gaussian Splatting for mobile NPUs by filtering out low-contribution Gaussians. Furthermore, the community is rethinking fundamental operations: Derf proposes a normalization-free transformer paradigm to reduce memory access overhead, and Attention Surgery linearizes video diffusion models by combining Softmax and linear attention.\n\nFinally, adaptation at the edge is becoming highly robust. Test-Time Adaptation (TTA) frameworks like CD-Buffer use complementary additive and subtractive buffers to handle adverse weather in autonomous driving, while SPEGC uses graph clustering to prevent error accumulation in medical imaging. Together, these advancements signal a maturation of efficient deep learning, moving from simple parameter reduction to holistic, system-aware, and dynamically adaptive architectures.",
+      "notable_evidence": [
+        {
+          "claim": "Bio-inspired adaptive sampling can retain up to 97% of full-resolution VLM performance using only 5% of the pixels.",
+          "source_labels": [
+            "LLMind"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:VJ4t-UOlpLQ:segment:00000",
+            "event_media_caption:yt-site-backlog-20260917-gemini:VJ4t-UOlpLQ:segment:00001"
+          ]
+        },
+        {
+          "claim": "Dual-mode token compression (focus and standby) can increase LLM generation throughput by up to 6.2 times for long-video understanding.",
+          "source_labels": [
+            "Points-Long"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:idcmDkPApEo:segment:00000"
+          ]
+        },
+        {
+          "claim": "Real-time 3D Gaussian Splatting on mobile devices is achievable, yielding up to 6.3x speedup and 39.1% model reduction via contribution-aware rasterization.",
+          "source_labels": [
+            "SEELE"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:_QcFJ2sC-EA:segment:00000",
+            "event_media_caption:yt-site-backlog-20260917-gemini:_QcFJ2sC-EA:segment:00001"
+          ]
+        },
+        {
+          "claim": "Modality-aware smoothing quantization achieves lossless W8A8 quantization for MLLMs, delivering a 2.5x speedup over FP16.",
+          "source_labels": [
+            "MasQuant"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:ZY03Ag4Q0os:segment:00000"
+          ]
+        },
+        {
+          "claim": "Test-Time Training (TTT) with convolutional inner models achieves linear complexity for long-sequence vision tasks, outperforming standard vision transformers in throughput.",
+          "source_labels": [
+            "ViT3"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:_BofQ4IgcdE:segment:00000",
+            "event_media_caption:yt-site-backlog-20260917-gemini:_BofQ4IgcdE:segment:00001"
+          ]
+        },
+        {
+          "claim": "Heterogeneous decentralized training of diffusion models cuts compute requirements by 16x, enabling training on single GPUs.",
+          "source_labels": [
+            "Heterogeneous Decentralized Diffusion Models"
+          ],
+          "unit_ids": [
+            "event_media_caption:yt-site-backlog-20260917-gemini:e8pB04_aJ44:segment:00000"
+          ]
+        }
+      ],
+      "open_questions": [
+        "How can deep inner models in Test-Time Training (TTT) be scaled without suffering from vanishing or exploding gradients during fast inner-loop updates?",
+        "Can quantum-classical hybrid models (like QuCNet) scale beyond remote sensing to general high-resolution vision tasks while maintaining their extreme parameter efficiency?",
+        "How can hardware-aware neural architecture search (like NanoSD) be standardized across the highly fragmented landscape of mobile NPUs and edge accelerators?"
+      ],
+      "summary": "CVPR 2026 showcases a massive paradigm shift toward deploying foundation models, high-resolution video architectures, and 3D rendering pipelines on resource-constrained edge devices. Researchers are moving beyond naive compression, favoring dynamic, context-aware computation such as semantic token dropping, hybrid attention mechanisms, and biologically-inspired adaptive sampling. Key breakthroughs include real-time 3D Gaussian Splatting on mobile devices, lossless W8A8 quantization for Multimodal LLMs, and linear-complexity Test-Time Training (TTT) for long-sequence vision tasks. Furthermore, training efficiency is being revolutionized by decentralized expert routing, dataset condensation, and gradient-guided hyperparameter optimization, ensuring that both the creation and deployment of state-of-the-art vision models are scalable and cost-effective.",
+      "tensions_or_contrasts": [
+        "Uniform Compression vs. Semantic-Aware Compression: Naive downsampling or uniform token dropping destroys fine-grained reasoning, whereas semantic-aware methods (V2DROP, LLMind, DynaPatch) preserve accuracy by dynamically allocating budget to complex regions.",
+        "Softmax Attention vs. Linear Attention: Softmax is highly expressive but quadratically expensive; linear attention is efficient but under-expressive. Hybrid models (Attention Surgery) and Test-Time Training (ViT3) are emerging as middle-ground solutions.",
+        "Cloud Inference vs. Edge Inference: While cloud models offer maximum accuracy, latency and privacy concerns are driving split-inference architectures (DeDelayed) and extreme on-device optimization (AdaBet, NanoSD)."
+      ],
+      "topic_id": "08_efficient_edge_vision",
+      "unit_count": 56
+    }
+  ],
+  "generated_at": "2026-09-22T04:58:14Z",
+  "input_chars": 5714706,
+  "input_sha256": "0adf17b3841db5488a84adc93c1ddc3c17a4986ae6b314d1a27d8f646a8938bd",
+  "input_tokens": 1650808,
+  "key_points": [
+    "NPU-first architectural design is proving superior to mobile GPUs for edge inference, with dedicated accelerators achieving nearly 4x speedups when models are restricted to hardware-native operators.",
+    "Dynamic compute and Test-Time Scaling (e.g., CATS, I-Shift, ViT3) allow models to allocate resources based on task difficulty, enabling smaller edge models to match larger counterparts through adaptive reasoning and linear-complexity Test-Time Training.",
+    "Semantic-aware token pruning and KV cache compression (e.g., Hawk, V2DROP, ZOO Prune) are reducing VLM FLOPs and memory footprints by over 80% while maintaining accuracy in long-context and multi-turn scenarios.",
+    "Architectural innovations like linear attention, state-space models, and neural-centric video pipelines (e.g., MVP) are replacing traditional quadratic attention and RGB decoding to enable real-time video processing.",
+    "Generative model inference is being drastically accelerated through parallel speculative decoding (D-Flash), multi-GPU communication optimization (Otto), and low-resolution proxy editing.",
+    "3D and spatial computing are reaching the edge, exemplified by frameworks like SEELE and Foundry, which compress 3D foundation models and enable real-time 3D Gaussian Splatting on mobile devices.",
+    "Advanced quantization methods, such as MasQuant (W8A8 for MLLMs) and Quant Experts, exploit hidden weight symmetries and token-dependent channel importance to preserve accuracy at ultra-low bitwidths.",
+    "Hardware-aware Neural Architecture Search (NAS) frameworks are utilizing LLMs as closed-loop designers to automatically generate networks optimized for specific latency, energy, and memory constraints."
+  ],
+  "markdown_sha256": "2ec9f8dfbe98acca3765e24e8d3a780ed64ff7b7823132f33b4cf6f66dd4aa41",
+  "mode": "live",
+  "model": "gemini-3.1-pro-preview",
+  "narrative": "The trajectory of computer vision and multimodal AI is increasingly defined by the tension between scaling laws and deployment constraints. As foundation models grow to billions of parameters to process high-resolution images, long videos, and 3D environments, they hit a severe 'memory and compute wall' that precludes practical deployment on edge devices like smartphones, AR glasses, and drones. To bridge this gap, the research community is moving beyond simple post-training quantization toward holistic, hardware-aware algorithmic redesigns. A foundational shift is the adoption of an 'NPU-first' mentality, where architectures are built from the ground up using operators natively supported by mobile Neural Processing Units, often outperforming general-purpose mobile GPUs by significant margins.\n\nSimultaneously, the algorithmic frontier is dominated by dynamic computation. Instead of static inference costs, modern systems adapt their resource usage to the complexity of the input. This is realized through semantic-aware token dropping—which can prune up to 80% of visual tokens to save KV cache memory—and sophisticated Test-Time Scaling and Training (TTT) mechanisms. By generating multiple reasoning traces or updating deep inner models on the fly, edge models can punch far above their weight class. However, researchers caution that naive approaches, such as simple early-exits, often fail because deep networks consolidate semantic decisions in their final layers, necessitating more calibrated gating mechanisms.\n\nIn the generative and spatial domains, the sequential bottlenecks of autoregressive models and the rendering costs of 3D scenes are being dismantled. Parallel speculative decoding, neural-centric video pipelines that bypass traditional RGB codecs, and mobile-optimized 3D Gaussian Splatting are making high-fidelity generation viable on-device. Ultimately, these innovations—validated by extreme deployments like a 12-watt AI computer running in Low Earth Orbit—highlight that massive scale is no longer a strict prerequisite for state-of-the-art performance if computation is allocated intelligently and co-designed with target hardware.",
+  "notable_evidence": [
+    {
+      "claim": "Hawk prunes 80.2% of visual tokens, retains 96.0% of original performance, and achieves a 1.34x end-to-end speedup while reducing KV cache from 668 MB to 148 MB.",
+      "source_labels": [
+        "event_media_caption:4b6uJ0LLX_w"
+      ],
+      "unit_ids": [
+        "event_media_caption:4b6uJ0LLX_w:segment:00000",
+        "event_media_caption:4b6uJ0LLX_w:segment:00008"
+      ]
+    },
+    {
+      "claim": "The MVP neural-centric video pipeline achieves up to 89% lower latency compared to CPU codec pipelines and 78% lower latency than full INR decoding by avoiding full RGB frame reconstruction.",
+      "source_labels": [
+        "event_media_caption:1w1dWhU1T-g"
+      ],
+      "unit_ids": [
+        "event_media_caption:1w1dWhU1T-g:segment:00007",
+        "event_media_caption:1w1dWhU1T-g:segment:00008"
+      ]
+    },
+    {
+      "claim": "A 12-watt, 32 TOPS edge AI computer can successfully run generative AI and concurrent vision workloads on a nanosatellite in Low Earth Orbit without active cooling.",
+      "source_labels": [
+        "talk_008"
+      ],
+      "unit_ids": [
+        "event_media_caption:5rXaVh64G5U:segment:00052",
+        "event_media_caption:5rXaVh64G5U:segment:00055",
+        "event_media_caption:5rXaVh64G5U:segment:00057"
+      ]
+    },
+    {
+      "claim": "Competence Aware Test-time Scaling (CATS) achieves a steep scaling slope of 3.65 by using confidence-driven RL to calibrate uncertainty and dynamically route tough problems.",
+      "source_labels": [
+        "event_media_caption:9Tb52KJgu0g"
+      ],
+      "unit_ids": [
+        "event_media_caption:9Tb52KJgu0g:segment:00000",
+        "event_media_caption:9Tb52KJgu0g:segment:00001"
+      ]
+    },
+    {
+      "claim": "Designing models exclusively with NPU-native primitives allows dedicated mobile accelerators to outperform general-purpose mobile GPUs by nearly 4x in inference speed.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:yt-lost-recordings-20260917-caption:9CW6fEbMEf0:segment:00074",
+        "event_media_caption:yt-lost-recordings-20260917-caption:9CW6fEbMEf0:segment:00075"
+      ]
+    },
+    {
+      "claim": "Zeroth-order gradient estimation for token pruning (ZOO Prune) can reduce VLM computation from 11.8 TeraFLOPs to just 0.9 TeraFLOPs while maintaining strong performance.",
+      "source_labels": [
+        "talk"
+      ],
+      "unit_ids": [
+        "event_media_caption:r6-asr-fallback:hcISrGVxFhY:segment:00000",
+        "event_media_caption:r6-asr-fallback:hcISrGVxFhY:segment:00001"
+      ]
+    },
+    {
+      "claim": "Real-time 3D Gaussian Splatting on mobile devices is achievable, yielding up to 6.3x speedup and 39.1% model reduction via contribution-aware rasterization.",
+      "source_labels": [
+        "SEELE"
+      ],
+      "unit_ids": [
+        "event_media_caption:yt-site-backlog-20260917-gemini:_QcFJ2sC-EA:segment:00000",
+        "event_media_caption:yt-site-backlog-20260917-gemini:_QcFJ2sC-EA:segment:00001"
+      ]
+    },
+    {
+      "claim": "Test-Time Training (TTT) with convolutional inner models achieves linear complexity for long-sequence vision tasks, outperforming standard vision transformers in throughput.",
+      "source_labels": [
+        "ViT3"
+      ],
+      "unit_ids": [
+        "event_media_caption:yt-site-backlog-20260917-gemini:_BofQ4IgcdE:segment:00000",
+        "event_media_caption:yt-site-backlog-20260917-gemini:_BofQ4IgcdE:segment:00001"
+      ]
+    }
+  ],
+  "open_questions": [
+    "How can the community standardize NPU evaluation metrics and hardware-aware NAS when hardware compatibility and operator support vary so drastically between vendors like Qualcomm, MediaTek, and Apple?",
+    "How can deep inner models in Test-Time Training (TTT) be scaled without suffering from vanishing or exploding gradients during fast inner-loop updates?",
+    "How can dynamic token pruning algorithms optimally balance exploitation (pruning known redundant tokens) and exploration (re-evaluating pruned tokens) without adding significant overhead?",
+    "What are the theoretical limits of compressing 3D foundation models into 'super tokens' before critical geometric and semantic structures are irreversibly lost?"
+  ],
+  "owner_id": "analysis.exhaustive_topic_summarization",
+  "provider": "gemini",
+  "run_id": "cvpr2026-live-production",
+  "schema_version": 1,
+  "summary": "Recent advancements in efficient, scalable, and on-device vision systems demonstrate a concerted paradigm shift from cloud-dependent parameter scaling to hardware-aware edge deployment and dynamic computation. Researchers are aggressively tackling the quadratic complexity of attention and the memory bottlenecks of autoregressive decoding through a multi-pronged approach: 'NPU-first' architectural designs that restrict models to hardware-native primitives, advanced quantization techniques (e.g., lossless W8A8, truncation-based quantization), and the replacement of standard softmax with linear or recurrent hybrid attention. A major theme is the maturation of dynamic compute allocation, where techniques like semantic-aware token pruning, early exits, and Test-Time Scaling/Training (TTT) allow models to adjust their resource usage based on input difficulty. These innovations—alongside breakthroughs in speculative decoding, neural-centric video pipelines, and mobile-optimized 3D Gaussian Splatting—are enabling massive foundation models to run in real-time on resource-constrained devices, from consumer smartphones to 12-watt nanosatellites in Low Earth Orbit, without significantly compromising state-of-the-art accuracy.",
+  "tensions_or_contrasts": [
+    "Softmax Attention vs. Linear Attention: Softmax is highly expressive but quadratically expensive; linear attention is efficient but under-expressive, driving the adoption of hybrid models and Test-Time Training as middle-ground solutions.",
+    "Early-Exit vs. Semantic Consolidation: While early-exit strategies save compute by halting inference on 'easy' inputs, forensic analysis reveals that semantic decisions often consolidate only in the final layers, making naive early-exit highly prone to confident but incorrect predictions.",
+    "Test-Time Tuning vs. Calibration: Standard test-time prompt tuning via entropy minimization improves accuracy but makes models overconfident (increasing calibration error), requiring methods like FPP to pre-train prompts to start in flatter minima.",
+    "Cloud-scale architectural complexity vs. Edge hardware constraints: Advanced operators like deformable convolutions fail to compile efficiently on mobile NPUs, forcing a return to basic 3x3 convolutions and ReLUs for deployment.",
+    "Dense vs. Sparse Scaling: While dense models scale predictably, their training and inference costs grow linearly/quadratically, driving the need for sparse architectures (MoE) which suffer from initialization symmetry and routing collapse if not upcycled carefully."
+  ],
+  "title": "Efficient, Scalable, On-Device, and Test-Time Scaling",
+  "topic_id": "08_efficient_edge_vision",
+  "unit_count": 1157
+}

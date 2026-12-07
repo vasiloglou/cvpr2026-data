@@ -1,7 +1,7 @@
 {
-  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.0.0/audio/07_medical_scientific_vision/notebooklm_podcast/podcast.m4a",
+  "cdn_url": "https://pub-0c8355dc0a634ac6985680523ed7f40f.r2.dev/conferences/cvpr2026/cvpr2026-v1.1.0/audio/07_medical_scientific_vision/notebooklm_podcast/podcast.m4a",
   "mime_type": "audio/mp4a-latm",
-  "object_key": "conferences/cvpr2026/cvpr2026-v1.0.0/audio/07_medical_scientific_vision/notebooklm_podcast/podcast.m4a",
+  "object_key": "conferences/cvpr2026/cvpr2026-v1.1.0/audio/07_medical_scientific_vision/notebooklm_podcast/podcast.m4a",
   "sha256": "bc6076739c97f7f3e1a23071ade77ae67c11f570435b623a75c5c7ef9a7891bc",
   "size_bytes": 98956355,
   "source_filename": "podcast.m4a"
